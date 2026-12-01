@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1796168422076,
+ "updatedAt": 1796168446379,
  "users": [
   {
    "id": "ammiel",
@@ -3888,16 +3888,11 @@
      "songId": "t23",
      "key": "",
      "notes": ""
-    },
-    {
-     "songId": "t39",
-     "key": "",
-     "notes": ""
     }
    ],
    "slug": "domingo-6-de-diciembre-2026",
    "slugDate": "2026-12-06",
-   "updatedAt": 1796168421277
+   "updatedAt": 1796168445720
   }
  ],
  "deleted": {}
