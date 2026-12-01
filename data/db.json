@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1796167784054,
+ "updatedAt": 1796167856766,
  "users": [
   {
    "id": "ammiel",
@@ -45,18 +45,19 @@
    "notes": "Servicio de prueba: borralo cuando cargues el real.",
    "songs": [
     {
-     "songId": "demo1",
-     "key": "A",
-     "notes": ""
-    },
-    {
      "songId": "demo2",
      "key": "",
      "notes": "Coro x2 al final"
+    },
+    {
+     "songId": "demo1",
+     "key": "",
+     "notes": ""
     }
    ],
    "slug": "domingo-6-de-diciembre-2026",
-   "slugDate": "2026-12-06"
+   "slugDate": "2026-12-06",
+   "updatedAt": 1796167732477
   }
  ],
  "deleted": {}
