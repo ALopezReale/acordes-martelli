@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1796167997987,
+ "updatedAt": 1796168236435,
  "users": [
   {
    "id": "ammiel",
@@ -15,6 +15,14 @@
    "role": "",
    "admin": false,
    "pass": "6f101538e98b05b03a946d52ffd51f90a99fa911d4eed32465d960d286fdec23"
+  },
+  {
+   "id": "mx5c6whmdb387",
+   "name": "Melanie",
+   "role": "Voz, Violín, Cajón, Guitarra",
+   "admin": true,
+   "pass": "6f101538e98b05b03a946d52ffd51f90a99fa911d4eed32465d960d286fdec23",
+   "updatedAt": 1796168235515
   }
  ],
  "songs": [
