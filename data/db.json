@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1796168244337,
+ "updatedAt": 1796168259512,
  "users": [
   {
    "id": "ammiel",
@@ -24,6 +24,14 @@
    "admin": true,
    "pass": "6f101538e98b05b03a946d52ffd51f90a99fa911d4eed32465d960d286fdec23",
    "updatedAt": 1796168235515
+  },
+  {
+   "id": "mx5c7egrjysnz",
+   "name": "Iván",
+   "role": "Bajo",
+   "admin": false,
+   "pass": "6f101538e98b05b03a946d52ffd51f90a99fa911d4eed32465d960d286fdec23",
+   "updatedAt": 1796168258811
   }
  ],
  "songs": [
