@@ -1,0 +1,1020 @@
+// Acordes Martelli — app principal (SPA, rutas por hash)
+import * as C from './chords.js';
+import * as S from './store.js';
+import { extractSongs } from './importer.js';
+
+export const APP_VERSION = '1.0.0';
+
+const app = document.getElementById('app');
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fold = (s) => String(s || '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+
+const state = {
+  db: null,
+  user: null,
+  prefs: S.getPrefs(S.getSession()),
+  live: { id: null, key: null, capo: null },
+  drafts: [],
+  sheet: null,
+  scroll: { on: false, raf: 0, acc: 0, last: 0 },
+  wake: null,
+  onKey: null,
+  onScroll: null,
+};
+let ACT = {};
+
+// ---------- Íconos ----------
+const svg = (d, extra = '') => `<svg viewBox="0 0 24 24" aria-hidden="true" ${extra}>${d}</svg>`;
+const I = {
+  back: svg('<path d="M15 18l-6-6 6-6"/>'),
+  next: svg('<path d="M9 18l6-6-6-6"/>'),
+  cal: svg('<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>'),
+  music: svg('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'),
+  gear: svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
+  plus: svg('<path d="M12 5v14M5 12h14"/>'),
+  edit: svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
+  trash: svg('<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>'),
+  play: svg('<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/>'),
+  pause: svg('<rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/>'),
+  down: svg('<path d="M12 4v15M5 12l7 7 7-7"/>'),
+  up: svg('<path d="M12 20V5M5 12l7-7 7 7"/>'),
+  x: svg('<path d="M18 6L6 18M6 6l12 12"/>'),
+  more: svg('<circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/>'),
+  search: svg('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'),
+  upload: svg('<path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>'),
+  cloud: svg('<path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/><path d="M12 12v6M9 15l3-3 3 3"/>'),
+  sparkle: svg('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'),
+};
+const LOGO = `<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3C17 3 5 8.5 5 20c0 14.5 14.5 33 27 41 12.5-8 27-26.5 27-41C59 8.5 47 3 32 3z" fill="var(--accent)"/><text x="32" y="34" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="20" fill="#fff">AM</text></svg>`;
+
+// ---------- Utilidades ----------
+const isAdmin = () => !!state.user?.admin;
+const ymd = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const fmtDate = (d, o = { weekday: 'long', day: 'numeric', month: 'long' }) => cap(new Date(d + 'T12:00:00').toLocaleDateString('es-AR', o));
+const initials = (n) => String(n || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+const songById = (id) => state.db.songs.find((s) => s.id === id);
+const keyLabel = (k) => (k ? (state.prefs.latin ? C.toLatin(k) : k) : '—');
+function nextSunday() {
+  const d = new Date();
+  d.setDate(d.getDate() + ((7 - d.getDay()) % 7 || 7));
+  return ymd(d);
+}
+
+function toast(msg, kind = '') {
+  let t = $('#toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.className = 'toast show ' + kind;
+  t.textContent = msg;
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove('show'), kind === 'err' ? 5000 : 2600);
+}
+
+function applyPrefs() {
+  const p = state.prefs;
+  document.documentElement.dataset.theme = p.theme;
+  document.documentElement.style.setProperty('--fs', p.fs + 'px');
+  const m = $('meta[name="theme-color"]');
+  if (m) m.content = p.theme === 'light' ? '#ffffff' : '#0e0e10';
+}
+function savePrefs(patch) {
+  state.prefs = { ...state.prefs, ...patch };
+  S.setPrefs(state.user?.id, state.prefs);
+  applyPrefs();
+}
+
+// ---------- Guardar / publicar ----------
+async function commit(okMsg = 'Guardado') {
+  S.saveLocal(state.db, true);
+  const cfg = S.getCfg();
+  if (!cfg.ghToken) { toast(okMsg + ' en este dispositivo (falta publicar)'); paintDirty(); return; }
+  try {
+    toast('Publicando…');
+    await S.publish(state.db, state.user?.name);
+    toast(okMsg + ' y publicado ✓', 'ok');
+  } catch (e) {
+    toast(e.message, 'err');
+  }
+  paintDirty();
+}
+async function publishNow() {
+  try {
+    toast('Publicando…');
+    await S.publish(state.db, state.user?.name);
+    toast('Publicado ✓ (los demás lo ven en ~1 min)', 'ok');
+  } catch (e) { toast(e.message, 'err'); }
+  paintDirty();
+}
+function dirtyBanner() {
+  if (!isAdmin() || !state.db._dirty) return '';
+  return `<div class="banner" id="dirty"><span>Hay cambios sin publicar</span><button class="btn sm primary" data-act="publish">${I.cloud}Publicar</button></div>`;
+}
+function paintDirty() {
+  const b = $('#dirty');
+  if (b && !state.db._dirty) b.remove();
+}
+
+// ---------- Hoja inferior (bottom sheet) ----------
+function openSheet(title, render, after) {
+  closeSheet(true);
+  const w = document.createElement('div');
+  w.className = 'sheet-wrap';
+  w.innerHTML = `<div class="sheet-bg" data-act="sheet-close"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="grab"></div><div class="sheet-h"><h2>${esc(title)}</h2><button class="ibtn" data-act="sheet-close" aria-label="Cerrar">${I.x}</button></div><div class="sheet-b"></div></div>`;
+  document.body.appendChild(w);
+  state.sheet = { w, render, after };
+  refreshSheet();
+  requestAnimationFrame(() => w.classList.add('open'));
+}
+function refreshSheet() {
+  if (!state.sheet) return;
+  $('.sheet-b', state.sheet.w).innerHTML = state.sheet.render();
+  state.sheet.after?.($('.sheet-b', state.sheet.w));
+}
+function closeSheet(now) {
+  const s = state.sheet;
+  if (!s) return;
+  state.sheet = null;
+  if (now) return s.w.remove();
+  s.w.classList.remove('open');
+  setTimeout(() => s.w.remove(), 220);
+}
+
+// ---------- Acciones globales ----------
+const GLOBAL = {
+  'sheet-close': () => closeSheet(),
+  publish: () => publishNow(),
+  logout: () => { S.clearSession(); state.user = null; location.hash = '#/login'; },
+};
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const fn = ACT[el.dataset.act] || GLOBAL[el.dataset.act];
+  if (fn) { e.preventDefault(); fn(el, e); }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && state.sheet) return closeSheet();
+  if (state.onKey && !e.target.closest('input,textarea,select')) state.onKey(e);
+});
+
+// ---------- Layout ----------
+function shell({ title = '', back = '', actions = '', body = '', tab = '', bar = '', cls = '' }) {
+  const tabs = tab
+    ? `<nav class="tabs" aria-label="Secciones">
+        <a href="#/" class="${tab === 'svc' ? 'on' : ''}">${I.cal}<span>Servicios</span></a>
+        <a href="#/songs" class="${tab === 'songs' ? 'on' : ''}">${I.music}<span>Canciones</span></a>
+        <a href="#/settings" class="${tab === 'set' ? 'on' : ''}">${I.gear}<span>Ajustes</span></a>
+      </nav>`
+    : '';
+  app.innerHTML = `
+    <header class="top">
+      ${back ? `<a class="ibtn" href="${back}" aria-label="Volver">${I.back}</a>` : `<a class="brand" href="#/">${LOGO}</a>`}
+      <h1 class="ttl">${title}</h1>
+      <div class="acts">${actions}</div>
+    </header>
+    <main class="view ${tab ? 'has-tabs' : ''} ${bar ? 'has-bar' : ''} ${cls}">${dirtyBanner()}${body}</main>
+    ${tabs}${bar}`;
+}
+
+// ---------- Router ----------
+function parseHash() {
+  const h = location.hash.replace(/^#/, '') || '/';
+  const [path, qs] = h.split('?');
+  return { parts: path.split('/').filter(Boolean), q: Object.fromEntries(new URLSearchParams(qs || '')) };
+}
+
+function leaveView() {
+  stopScroll();
+  releaseWake();
+  closeSheet(true);
+  ACT = {};
+  state.onKey = null;
+  if (state.onScroll) { window.removeEventListener('scroll', state.onScroll); state.onScroll = null; }
+}
+
+function route() {
+  leaveView();
+  const { parts, q } = parseHash();
+  if (!state.user && parts[0] !== 'login') { location.replace('#/login'); return; }
+  const [a, b, c] = parts;
+  window.scrollTo(0, 0);
+  try {
+    if (a === 'login') { if (state.user) { location.replace('#/'); return; } return viewLogin(); }
+    if (!a) return viewServices();
+    if (a === 's' && b === 'new') return isAdmin() ? viewServiceEdit(null) : viewServices();
+    if (a === 's' && c === 'edit') return isAdmin() ? viewServiceEdit(b) : viewService(b);
+    if (a === 's') return viewService(b);
+    if (a === 'songs') return viewSongs();
+    if (a === 'import') return isAdmin() ? viewImport() : viewSongs();
+    if (a === 'song' && b === 'new') return isAdmin() ? viewSongEdit(null, q) : viewSongs();
+    if (a === 'song' && c === 'edit') return isAdmin() ? viewSongEdit(b, q) : viewSong(b, q);
+    if (a === 'song' && c === 'mine') return viewMine(b, q);
+    if (a === 'song') return viewSong(b, q);
+    if (a === 'settings') return viewSettings();
+    viewServices();
+  } catch (e) {
+    console.error(e);
+    shell({ title: 'Error', back: '#/', body: `<div class="empty"><p>Algo salió mal: ${esc(e.message)}</p></div>` });
+  }
+}
+
+// =====================================================================
+// LOGIN
+// =====================================================================
+function viewLogin() {
+  const users = state.db.users || [];
+  if (!users.length) return viewSetup();
+  app.innerHTML = `
+  <main class="login">
+    <div class="login-hero">${LOGO}<h1>Acordes <span>Martelli</span></h1><p>¿Quién toca hoy?</p></div>
+    <div class="user-grid">
+      ${users.map((u) => `<button class="user-pill" data-act="pick" data-id="${u.id}"><span class="av">${esc(initials(u.name))}</span><span class="un"><b>${esc(u.name)}</b><small>${esc(u.role || '')}</small></span></button>`).join('')}
+    </div>
+    <form class="login-pass" id="lp" hidden>
+      <label for="pw">Contraseña de <b id="lpn"></b></label>
+      <input type="password" id="pw" autocomplete="current-password" autocapitalize="off" required>
+      <button class="btn primary big block">Entrar</button>
+    </form>
+  </main>`;
+  let picked = null;
+  ACT.pick = (el) => {
+    picked = users.find((u) => u.id === el.dataset.id);
+    $$('.user-pill').forEach((b) => b.classList.toggle('on', b === el));
+    $('#lp').hidden = false;
+    $('#lpn').textContent = picked.name;
+    $('#pw').value = '';
+    $('#pw').focus();
+  };
+  $('#lp').onsubmit = async (e) => {
+    e.preventDefault();
+    if (!picked) return;
+    if ((await S.hashPass($('#pw').value)) !== picked.pass) { toast('Contraseña incorrecta', 'err'); $('#pw').select(); return; }
+    login(picked);
+  };
+}
+
+function login(u) {
+  state.user = u;
+  S.setSession(u.id);
+  state.prefs = S.getPrefs(u.id);
+  applyPrefs();
+  location.hash = '#/';
+}
+
+function viewSetup() {
+  app.innerHTML = `
+  <main class="login">
+    <div class="login-hero">${LOGO}<h1>Acordes <span>Martelli</span></h1><p>Primer uso: creá el usuario administrador</p></div>
+    <form class="login-pass" id="su">
+      <label>Nombre<input id="sn" required></label>
+      <label>Instrumento / rol<input id="sr" placeholder="Guitarra"></label>
+      <label>Contraseña<input id="sp" type="password" required></label>
+      <button class="btn primary big block">Crear y entrar</button>
+    </form>
+  </main>`;
+  $('#su').onsubmit = async (e) => {
+    e.preventDefault();
+    const u = { id: S.uid(), name: $('#sn').value.trim(), role: $('#sr').value.trim(), admin: true, pass: await S.hashPass($('#sp').value) };
+    state.db.users.push(u);
+    S.saveLocal(state.db);
+    login(u);
+  };
+}
+
+// =====================================================================
+// SERVICIOS
+// =====================================================================
+function serviceCard(s, hero = false) {
+  const songs = (s.songs || []).map((x) => ({ ...x, song: songById(x.songId) })).filter((x) => x.song);
+  return `<a class="card svc ${hero ? 'hero' : ''}" href="#/s/${s.id}">
+    ${hero ? '<span class="eyebrow">Próximo servicio</span>' : ''}
+    <div class="svc-date"><b>${esc(fmtDate(s.date))}</b>${s.title ? `<small>${esc(s.title)}</small>` : ''}</div>
+    ${hero
+      ? `<ol class="mini">${songs.map((x) => `<li><span>${esc(x.song.title)}</span><em>${esc(keyLabel(x.key || x.song.key))}</em></li>`).join('')}</ol>`
+      : `<small class="muted">${songs.length} canción${songs.length === 1 ? '' : 'es'}</small>`}
+  </a>`;
+}
+
+function viewServices() {
+  const today = ymd();
+  const all = [...(state.db.services || [])];
+  const up = all.filter((s) => s.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+  const past = all.filter((s) => s.date < today).sort((a, b) => b.date.localeCompare(a.date));
+  const body = `
+    <div class="hello">Hola, <b>${esc(state.user.name)}</b></div>
+    ${up.length ? serviceCard(up[0], true) : `<div class="empty">${I.cal}<p>No hay servicios planificados.</p>${isAdmin() ? '<a class="btn primary" href="#/s/new">Planificar servicio</a>' : ''}</div>`}
+    ${up.length > 1 ? `<h2 class="h2">Próximos</h2><div class="list">${up.slice(1).map((s) => serviceCard(s)).join('')}</div>` : ''}
+    ${past.length ? `<details class="past"><summary>Anteriores (${past.length})</summary><div class="list">${past.slice(0, 30).map((s) => serviceCard(s)).join('')}</div></details>` : ''}
+    ${isAdmin() ? `<a class="fab" href="#/s/new" aria-label="Nuevo servicio">${I.plus}</a>` : ''}`;
+  shell({ title: 'Servicios', body, tab: 'svc' });
+}
+
+function viewService(id) {
+  const s = state.db.services.find((x) => x.id === id);
+  if (!s) return shell({ title: 'Servicio', back: '#/', body: '<div class="empty"><p>Servicio no encontrado.</p></div>' });
+  const items = (s.songs || []).map((x, i) => ({ ...x, i, song: songById(x.songId) }));
+  const body = `
+    <div class="svc-head">
+      <h2>${esc(fmtDate(s.date))}</h2>
+      ${s.title ? `<p class="muted">${esc(s.title)}</p>` : ''}
+      ${s.notes ? `<p class="note">${esc(s.notes)}</p>` : ''}
+    </div>
+    <ol class="setlist">
+      ${items.map((x) => x.song
+        ? `<li><a class="song-row" href="#/song/${x.song.id}?svc=${s.id}&i=${x.i}">
+            <span class="num">${x.i + 1}</span>
+            <span class="meta"><b>${esc(x.song.title)}</b><small>${esc([x.song.artist, x.notes].filter(Boolean).join(' · '))}</small></span>
+            <span class="keyb">${esc(keyLabel(x.key || x.song.key))}</span></a></li>`
+        : `<li class="song-row missing"><span class="num">${x.i + 1}</span><span class="meta"><b>Canción eliminada</b></span></li>`).join('')}
+    </ol>
+    ${items.some((x) => x.song) ? `<a class="btn primary big block start" href="#/song/${items.find((x) => x.song).song.id}?svc=${s.id}&i=${items.find((x) => x.song).i}">${I.play}Empezar</a>` : ''}`;
+  shell({
+    title: esc(fmtDate(s.date, { day: 'numeric', month: 'short' })),
+    back: '#/',
+    actions: isAdmin() ? `<a class="ibtn" href="#/s/${s.id}/edit" aria-label="Editar servicio">${I.edit}</a>` : '',
+    body,
+  });
+}
+
+function keyOptions(sel, minor, withOrig = '') {
+  const keys = minor ? C.MINOR_KEYS : C.MAJOR_KEYS;
+  return (withOrig ? `<option value="">${esc(withOrig)}</option>` : '') +
+    keys.map((k) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${esc(keyLabel(k))}</option>`).join('');
+}
+
+function viewServiceEdit(id) {
+  const orig = id ? state.db.services.find((x) => x.id === id) : null;
+  if (id && !orig) return viewServices();
+  const ed = orig ? structuredClone(orig) : { id: S.uid(), date: nextSunday(), title: 'Servicio dominical', notes: '', songs: [] };
+
+  const listHTML = () => ed.songs.length
+    ? ed.songs.map((x, i) => {
+      const song = songById(x.songId);
+      const minor = C.parseKey(song?.key)?.minor;
+      return `<li class="ed-row">
+        <div class="ed-main"><span class="num">${i + 1}</span><b>${esc(song?.title || 'Canción eliminada')}</b></div>
+        <div class="ed-ctrl">
+          <select data-i="${i}" class="ed-key" aria-label="Tono">${keyOptions(x.key, minor, 'Tono orig. (' + keyLabel(song?.key) + ')')}</select>
+          <button type="button" class="ibtn sm" data-act="mv" data-i="${i}" data-d="-1" aria-label="Subir" ${i === 0 ? 'disabled' : ''}>${I.up}</button>
+          <button type="button" class="ibtn sm" data-act="mv" data-i="${i}" data-d="1" aria-label="Bajar" ${i === ed.songs.length - 1 ? 'disabled' : ''}>${I.down}</button>
+          <button type="button" class="ibtn sm danger" data-act="rm" data-i="${i}" aria-label="Quitar">${I.x}</button>
+        </div>
+        <input class="ed-note" data-i="${i}" placeholder="Nota (ej.: solo coro al final)" value="${esc(x.notes || '')}">
+      </li>`;
+    }).join('')
+    : '<li class="muted pad">Todavía no agregaste canciones.</li>';
+
+  const body = `
+    <form class="form" id="sf">
+      <label>Fecha<input type="date" name="date" value="${esc(ed.date)}" required></label>
+      <label>Nombre<input name="title" value="${esc(ed.title)}" placeholder="Servicio dominical"></label>
+      <label>Notas para el equipo<textarea name="notes" rows="2" placeholder="Ensayo 9:00 · Cumpleaños de…">${esc(ed.notes)}</textarea></label>
+      <div class="lbl">Canciones</div>
+      <ol class="ed-list" id="edl">${listHTML()}</ol>
+      <button type="button" class="btn ghost block" data-act="add">${I.plus}Agregar canción</button>
+      <div class="form-actions">
+        ${orig ? `<button type="button" class="btn danger" data-act="del">${I.trash}Eliminar</button>` : ''}
+        <button class="btn primary grow">Guardar servicio</button>
+      </div>
+    </form>`;
+  shell({ title: orig ? 'Editar servicio' : 'Nuevo servicio', back: orig ? `#/s/${orig.id}` : '#/', body });
+
+  const form = $('#sf');
+  const repaint = () => { $('#edl').innerHTML = listHTML(); };
+  form.addEventListener('change', (e) => {
+    if (e.target.classList.contains('ed-key')) ed.songs[+e.target.dataset.i].key = e.target.value;
+  });
+  form.addEventListener('input', (e) => {
+    if (e.target.classList.contains('ed-note')) ed.songs[+e.target.dataset.i].notes = e.target.value;
+  });
+  ACT.mv = (el) => {
+    const i = +el.dataset.i, j = i + +el.dataset.d;
+    if (j < 0 || j >= ed.songs.length) return;
+    [ed.songs[i], ed.songs[j]] = [ed.songs[j], ed.songs[i]];
+    repaint();
+  };
+  ACT.rm = (el) => { ed.songs.splice(+el.dataset.i, 1); repaint(); };
+  ACT.add = () => {
+    let qy = '';
+    openSheet('Agregar canción', () => {
+      const list = [...state.db.songs].sort((a, b) => a.title.localeCompare(b.title, 'es'))
+        .filter((s) => !qy || fold(s.title + ' ' + s.artist).includes(fold(qy)));
+      return `<div class="search"><span>${I.search}</span><input id="aq" placeholder="Buscar canción" value="${esc(qy)}" autocomplete="off"></div>
+        <div class="pick-list">${list.map((s) => `<button class="pick" data-act="pickSong" data-id="${s.id}"><b>${esc(s.title)}</b><small>${esc(s.artist || '')}</small><em>${esc(keyLabel(s.key))}</em>${ed.songs.some((x) => x.songId === s.id) ? '<span class="tag">en lista</span>' : ''}</button>`).join('') || '<p class="muted pad">Sin resultados</p>'}</div>`;
+    }, (root) => {
+      const inp = $('#aq', root);
+      inp.oninput = () => { qy = inp.value; const pos = inp.selectionStart; refreshSheet(); const n = $('#aq'); n.focus(); n.setSelectionRange(pos, pos); };
+    });
+  };
+  ACT.pickSong = (el) => { ed.songs.push({ songId: el.dataset.id, key: '', notes: '' }); repaint(); closeSheet(); toast('Agregada'); };
+  ACT.del = async () => {
+    if (!confirm('¿Eliminar este servicio?')) return;
+    state.db.services = state.db.services.filter((x) => x.id !== orig.id);
+    location.hash = '#/';
+    await commit('Servicio eliminado');
+  };
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    ed.date = f.get('date');
+    ed.title = f.get('title').trim();
+    ed.notes = f.get('notes').trim();
+    const i = state.db.services.findIndex((x) => x.id === ed.id);
+    if (i >= 0) state.db.services[i] = ed; else state.db.services.push(ed);
+    location.hash = `#/s/${ed.id}`;
+    await commit('Servicio guardado');
+  };
+}
+
+// =====================================================================
+// CANCIONES
+// =====================================================================
+function viewSongs() {
+  let qy = sessionStorage.getItem('am_q') || '';
+  const body = `
+    <div class="search sticky"><span>${I.search}</span><input id="q" type="search" placeholder="Buscar por título, autor o letra" value="${esc(qy)}" autocomplete="off"></div>
+    <div class="list songs" id="sl"></div>
+    ${isAdmin() ? `<button class="fab" data-act="newMenu" aria-label="Agregar canción">${I.plus}</button>` : ''}`;
+  shell({ title: 'Canciones', body, tab: 'songs' });
+  const mine = S.getMineAll(state.user.id);
+  const paint = () => {
+    const all = [...state.db.songs].sort((a, b) => a.title.localeCompare(b.title, 'es'));
+    const f = fold(qy);
+    const list = f ? all.filter((s) => fold(s.title + ' ' + s.artist + ' ' + s.content.replace(/\[[^\]]*\]/g, '')).includes(f)) : all;
+    $('#sl').innerHTML = list.length
+      ? list.map((s) => `<a class="song-row" href="#/song/${s.id}">
+          <span class="av sq">${esc(s.title.charAt(0).toUpperCase())}</span>
+          <span class="meta"><b>${esc(s.title)}</b><small>${esc(s.artist || ' ')}${mine[s.id] ? ' · <i class="acc">mi versión</i>' : ''}</small></span>
+          <span class="keyb">${esc(keyLabel(mine[s.id]?.key || s.key))}</span></a>`).join('')
+      : `<div class="empty">${I.music}<p>${state.db.songs.length ? 'Sin resultados' : 'Todavía no hay canciones.'}</p>${isAdmin() && !state.db.songs.length ? '<a class="btn primary" href="#/import">Importar canciones</a>' : ''}</div>`;
+  };
+  paint();
+  $('#q').oninput = (e) => { qy = e.target.value; sessionStorage.setItem('am_q', qy); paint(); };
+  ACT.newMenu = () => openSheet('Agregar canción', () => `
+    <a class="menu-item" href="#/import">${I.sparkle}<span><b>Importar con Claude</b><small>Foto, captura, PDF o Word con acordes arriba de la letra</small></span></a>
+    <a class="menu-item" href="#/song/new">${I.edit}<span><b>Escribir / pegar</b><small>Pegá el texto o escribila a mano</small></span></a>`);
+}
+
+// ---------- Contexto de una canción (tono, capo, versión) ----------
+function songCtx(id, q) {
+  const song = songById(id);
+  if (!song) return null;
+  const svc = q.svc ? state.db.services.find((s) => s.id === q.svc) : null;
+  const idx = svc ? Math.max(0, +q.i || 0) : -1;
+  const mine = S.getMine(state.user.id, id);
+  const hasMineContent = !!mine?.content;
+  const content = hasMineContent ? mine.content : song.content;
+  const songKey = song.key || C.guessKey(song.content);
+  const contentKey = hasMineContent ? (mine.contentKey || songKey) : songKey;
+  const liveId = id + '|' + (q.svc || '') + '|' + idx;
+  if (state.live.id !== liveId) state.live = { id: liveId, key: null, capo: null };
+  const svcKey = svc?.songs[idx]?.key || '';
+  const target = state.live.key || svcKey || mine?.key || songKey;
+  const capo = state.live.capo ?? mine?.capo ?? 0;
+  const k = C.parseKey(target) || { idx: 0, minor: false };
+  const ck = C.parseKey(contentKey) || k;
+  const semis = (k.idx - ck.idx - capo + 24) % 12;
+  const shapeKey = C.keyName(k.idx - capo, k.minor);
+  const flat = C.prefersFlat(k.idx - capo, k.minor);
+  return { song, svc, idx, mine, content, songKey, contentKey, svcKey, target, capo, semis, flat, shapeKey, minor: k.minor };
+}
+
+function songHTML(ctx) {
+  const p = state.prefs;
+  return C.renderSong(ctx.content, { semis: ctx.semis, flat: ctx.flat, latin: p.latin, mode: p.mode });
+}
+
+function viewSong(id, q) {
+  const ctx0 = songCtx(id, q);
+  if (!ctx0) return shell({ title: 'Canción', back: '#/songs', body: '<div class="empty"><p>Canción no encontrada.</p></div>' });
+  const { song, svc, idx } = ctx0;
+  const total = svc ? svc.songs.length : 0;
+  const link = (j) => {
+    const x = svc?.songs[j];
+    return x && songById(x.songId) ? `#/song/${x.songId}?svc=${svc.id}&i=${j}` : '';
+  };
+  const prev = svc ? link(idx - 1) : '';
+  const next = svc ? link(idx + 1) : '';
+  const nextSong = next ? songById(svc.songs[idx + 1].songId) : null;
+  const back = svc ? `#/s/${svc.id}` : '#/songs';
+
+  const bar = `
+    <nav class="bar" aria-label="Controles">
+      ${svc ? `<a class="bbtn ${prev ? '' : 'off'}" href="${prev || '#'}" ${prev ? '' : 'aria-disabled="true" data-act="noop"'} aria-label="Canción anterior">${I.back}</a>` : ''}
+      <button class="bbtn key" data-act="keySheet" aria-label="Tono"><small>Tono</small><b id="kbtn"></b></button>
+      <button class="bbtn" data-act="viewSheet" aria-label="Tamaño y vista"><span class="aa">Aa</span></button>
+      <button class="bbtn" data-act="auto" id="autobtn" aria-label="Desplazamiento automático">${I.play}</button>
+      <button class="bbtn accent" data-act="pgdown" id="pgbtn" aria-label="Bajar">${I.down}</button>
+      ${svc ? `<a class="bbtn ${next ? '' : 'off'}" href="${next || '#'}" ${next ? '' : 'aria-disabled="true" data-act="noop"'} aria-label="Canción siguiente">${I.next}</a>` : ''}
+    </nav>`;
+
+  const body = `
+    <article class="song" id="song">
+      <header class="song-head">
+        <h2>${esc(song.title)}</h2>
+        <p class="song-meta" id="smeta"></p>
+      </header>
+      <div class="song-body" id="sbody"></div>
+      <footer class="song-end">
+        ${nextSong ? `<a class="btn primary big block" href="${next}">Siguiente: ${esc(nextSong.title)} ${I.next}</a>` : svc ? '<p class="muted center">Fin del servicio 🙌</p>' : ''}
+      </footer>
+    </article>`;
+
+  shell({
+    title: svc ? `<span class="pos">${idx + 1}/${total}</span>` : '',
+    back,
+    actions: `<button class="ibtn" data-act="songMenu" aria-label="Más opciones">${I.more}</button>`,
+    body,
+    bar,
+    cls: 'song-view',
+  });
+
+  const paint = () => {
+    const ctx = songCtx(id, q);
+    const p = state.prefs;
+    const el = $('#song');
+    el.className = `song mode-${p.mode} ${p.box ? 'box' : 'nobox'} cols-${p.cols}`;
+    $('#sbody').innerHTML = songHTML(ctx);
+    $('#kbtn').textContent = keyLabel(ctx.target) + (ctx.capo ? ` · c${ctx.capo}` : '');
+    const meta = [
+      song.artist ? esc(song.artist) : '',
+      `<span class="pill">Tono ${esc(keyLabel(ctx.target))}</span>`,
+      ctx.capo ? `<span class="pill">Capo ${ctx.capo} · formas de ${esc(keyLabel(ctx.shapeKey))}</span>` : '',
+      ctx.mine ? '<span class="pill acc">Mi versión</span>' : '',
+      song.bpm ? `${song.bpm} BPM` : '',
+      svc?.songs[idx]?.notes ? `<span class="pill note">${esc(svc.songs[idx].notes)}</span>` : '',
+    ].filter(Boolean);
+    $('#smeta').innerHTML = meta.join(' ');
+    return ctx;
+  };
+  paint();
+  requestWake();
+
+  // Página / auto-scroll
+  const pgIcon = () => { const b = $('#pgbtn'); if (b) b.innerHTML = atBottom() ? I.up : I.down; };
+  state.onScroll = () => pgIcon();
+  window.addEventListener('scroll', state.onScroll, { passive: true });
+  ACT.noop = () => {};
+  ACT.pgdown = () => pageMove(atBottom() ? -Infinity : 1);
+  ACT.auto = () => toggleScroll();
+
+  state.onKey = (e) => {
+    if (['PageDown', 'ArrowDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); pageMove(1); }
+    else if (['PageUp', 'ArrowUp'].includes(e.key)) { e.preventDefault(); pageMove(-1); }
+    else if (e.key === 'ArrowRight' && next) location.hash = next;
+    else if (e.key === 'ArrowLeft' && prev) location.hash = prev;
+  };
+
+  // Hoja de tono
+  ACT.keySheet = () => openSheet('Tono', () => {
+    const ctx = songCtx(id, q);
+    const keys = ctx.minor ? C.MINOR_KEYS : C.MAJOR_KEYS;
+    return `
+      <div class="keynow"><b>${esc(keyLabel(ctx.target))}</b>
+        <small>Original ${esc(keyLabel(ctx.songKey))}${ctx.svcKey ? ` · Servicio ${esc(keyLabel(ctx.svcKey))}` : ''}${ctx.mine?.key ? ` · Mío ${esc(keyLabel(ctx.mine.key))}` : ''}</small></div>
+      <div class="row3">
+        <button class="btn big" data-act="semi" data-d="-1" aria-label="Bajar medio tono">−½</button>
+        <button class="btn big" data-act="setkey" data-k="${ctx.songKey}">Original</button>
+        <button class="btn big" data-act="semi" data-d="1" aria-label="Subir medio tono">+½</button>
+      </div>
+      ${ctx.svcKey ? `<button class="btn ghost block" data-act="setkey" data-k="${ctx.svcKey}">Usar tono del servicio (${esc(keyLabel(ctx.svcKey))})</button>` : ''}
+      <div class="keygrid">${keys.map((k) => `<button class="${k === ctx.target ? 'on' : ''}" data-act="setkey" data-k="${k}">${esc(keyLabel(k))}</button>`).join('')}</div>
+      <div class="capo">
+        <span>Capo</span>
+        <button class="btn" data-act="capo" data-d="-1" aria-label="Bajar capo">−</button>
+        <b>${ctx.capo || '0'}</b>
+        <button class="btn" data-act="capo" data-d="1" aria-label="Subir capo">+</button>
+        <small>${ctx.capo ? `Formas de ${esc(keyLabel(ctx.shapeKey))}` : 'Sin capo'}</small>
+      </div>
+      <button class="btn primary block" data-act="saveKey">Guardar como mi tono</button>
+      ${ctx.mine?.key || ctx.mine?.capo ? '<button class="btn ghost block" data-act="clearKey">Quitar mi tono guardado</button>' : ''}
+      <p class="hint">Los cambios se ven al instante. “Guardar como mi tono” lo deja fijo solo para vos.</p>`;
+  });
+  const upd = () => { paint(); refreshSheet(); };
+  ACT.semi = (el) => { const c = songCtx(id, q); state.live.key = C.shiftKey(c.target, +el.dataset.d); upd(); };
+  ACT.setkey = (el) => { state.live.key = el.dataset.k; upd(); };
+  ACT.capo = (el) => { const c = songCtx(id, q); state.live.capo = Math.min(11, Math.max(0, c.capo + +el.dataset.d)); upd(); };
+  ACT.saveKey = () => { const c = songCtx(id, q); S.setMine(state.user.id, id, { key: c.target, capo: c.capo }); upd(); toast('Tono guardado en tu versión', 'ok'); };
+  ACT.clearKey = () => {
+    const m = S.getMine(state.user.id, id);
+    if (m?.content) S.setMine(state.user.id, id, { key: null, capo: 0 }); else S.setMine(state.user.id, id, null);
+    state.live.key = null; state.live.capo = null; upd(); toast('Listo');
+  };
+
+  // Hoja de vista
+  ACT.viewSheet = () => openSheet('Vista', () => prefsControls(true));
+  bindPrefActs(() => { paint(); refreshSheet(); });
+
+  // Menú
+  ACT.songMenu = () => openSheet(song.title, () => `
+    <a class="menu-item" href="#/song/${id}/mine${location.hash.includes('?') ? '?' + location.hash.split('?')[1] : ''}">${I.edit}<span><b>Editar mi versión</b><small>Cambiá acordes o letra solo para vos</small></span></a>
+    ${S.getMine(state.user.id, id) ? `<button class="menu-item" data-act="resetMine">${I.trash}<span><b>Volver a la versión original</b><small>Borra tu tono y tus cambios</small></span></button>` : ''}
+    ${isAdmin() ? `<a class="menu-item" href="#/song/${id}/edit">${I.gear}<span><b>Editar canción (para todos)</b><small>Solo administradores</small></span></a>` : ''}`);
+  ACT.resetMine = () => {
+    if (!confirm('¿Borrar tu versión de esta canción?')) return;
+    S.setMine(state.user.id, id, null);
+    state.live.key = null; state.live.capo = null;
+    closeSheet(); paint(); toast('Volviste a la original');
+  };
+}
+
+// ---------- Controles de preferencias (reutilizados) ----------
+function seg(name, val, opts) {
+  return `<div class="seg" role="group">${opts.map(([v, l]) => `<button class="${String(val) === String(v) ? 'on' : ''}" data-act="pref" data-k="${name}" data-v="${v}">${l}</button>`).join('')}</div>`;
+}
+function prefsControls() {
+  const p = state.prefs;
+  return `
+    <div class="ctl"><span>Tamaño de letra</span>
+      <div class="stepper"><button class="btn" data-act="fs" data-d="-1" aria-label="Achicar">A−</button><b>${p.fs}</b><button class="btn" data-act="fs" data-d="1" aria-label="Agrandar">A+</button></div></div>
+    <div class="ctl col"><span>Mostrar</span>${seg('mode', p.mode, [['full', 'Letra y acordes'], ['chords', 'Solo acordes'], ['lyrics', 'Solo letra']])}</div>
+    <div class="ctl col"><span>Cifrado</span>${seg('latin', p.latin, [[false, 'Americano (C D E)'], [true, 'Latino (Do Re Mi)']])}</div>
+    <div class="ctl col"><span>Acordes con recuadro</span>${seg('box', p.box, [[true, 'Sí'], [false, 'No']])}</div>
+    <div class="ctl col"><span>Tema</span>${seg('theme', p.theme, [['dark', 'Oscuro'], ['light', 'Claro']])}</div>
+    <div class="ctl col"><span>Columnas <small>(tablet horizontal)</small></span>${seg('cols', p.cols, [[1, '1 columna'], [2, '2 columnas']])}</div>
+    <div class="ctl"><span>Velocidad de auto-scroll</span>
+      <div class="stepper"><button class="btn" data-act="spd" data-d="-1" aria-label="Más lento">−</button><b>${p.speed}</b><button class="btn" data-act="spd" data-d="1" aria-label="Más rápido">+</button></div></div>`;
+}
+function bindPrefActs(after) {
+  ACT.pref = (el) => {
+    let v = el.dataset.v;
+    if (v === 'true') v = true; else if (v === 'false') v = false; else if (/^\d+$/.test(v)) v = +v;
+    savePrefs({ [el.dataset.k]: v });
+    after();
+  };
+  ACT.fs = (el) => { savePrefs({ fs: Math.min(40, Math.max(12, state.prefs.fs + +el.dataset.d)) }); after(); };
+  ACT.spd = (el) => { savePrefs({ speed: Math.min(10, Math.max(1, state.prefs.speed + +el.dataset.d)) }); after(); };
+}
+
+// ---------- Scroll, auto-scroll y pantalla encendida ----------
+const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+function pageMove(dir) {
+  if (dir === -Infinity) return window.scrollTo({ top: 0, behavior: 'smooth' });
+  const h = window.innerHeight - 150; // descuenta barras
+  window.scrollBy({ top: dir * Math.max(120, h * 0.85), behavior: 'smooth' });
+}
+const SPEEDS = [8, 12, 16, 21, 27, 34, 42, 52, 64, 80]; // px/s
+function toggleScroll(force) {
+  const sc = state.scroll;
+  const on = force ?? !sc.on;
+  sc.on = on;
+  cancelAnimationFrame(sc.raf);
+  const b = $('#autobtn');
+  if (b) { b.innerHTML = on ? I.pause : I.play; b.classList.toggle('on', on); }
+  if (!on) return;
+  sc.last = 0; sc.acc = 0;
+  const step = (t) => {
+    if (!sc.on) return;
+    if (sc.last) {
+      sc.acc += SPEEDS[state.prefs.speed - 1] * Math.min(0.1, (t - sc.last) / 1000);
+      const px = Math.floor(sc.acc);
+      if (px >= 1) { window.scrollBy(0, px); sc.acc -= px; }
+      if (atBottom()) return toggleScroll(false);
+    }
+    sc.last = t;
+    sc.raf = requestAnimationFrame(step);
+  };
+  sc.raf = requestAnimationFrame(step);
+}
+function stopScroll() { if (state.scroll.on) toggleScroll(false); }
+
+async function requestWake() {
+  try { if ('wakeLock' in navigator) state.wake = await navigator.wakeLock.request('screen'); } catch { /* */ }
+}
+function releaseWake() { try { state.wake?.release(); } catch { /* */ } state.wake = null; }
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && $('#song')) requestWake();
+});
+
+// =====================================================================
+// EDITORES
+// =====================================================================
+const HELP = `
+  <details class="help"><summary>¿Cómo se escribe?</summary>
+    <p>Acorde entre corchetes justo antes de la sílaba: <code>[G]Cuan gran[D/F#]de es Él</code></p>
+    <p>Secciones con numeral: <code># Coro</code></p>
+    <p>Línea solo de acordes: <code>[G] [D] [Em] [C] x2</code></p>
+    <p>¿Tenés el texto con los acordes arriba de la letra? Pegalo tal cual y tocá <b>Convertir</b>.</p>
+  </details>`;
+
+function editorBlock(content) {
+  return `
+    <div class="ed-tabs seg" role="tablist">
+      <button type="button" class="on" data-act="edTab" data-t="edit">Editar</button>
+      <button type="button" data-act="edTab" data-t="prev">Vista previa</button>
+    </div>
+    <div class="ed-pane" id="pane-edit">
+      <div class="ed-tools">
+        <button type="button" class="btn sm" data-act="edConv">${I.sparkle}Convertir acordes arriba</button>
+        <button type="button" class="btn sm" data-act="edTr" data-d="-1" aria-label="Bajar medio tono">−½</button>
+        <button type="button" class="btn sm" data-act="edTr" data-d="1" aria-label="Subir medio tono">+½</button>
+      </div>
+      <textarea name="content" id="ta" class="code" rows="18" spellcheck="false" autocapitalize="off" autocorrect="off">${esc(content)}</textarea>
+      ${HELP}
+    </div>
+    <div class="ed-pane song ${state.prefs.box ? 'box' : 'nobox'} mode-full" id="pane-prev" hidden><div class="song-body" id="pv"></div></div>`;
+}
+function bindEditor(getKey, setKey) {
+  const ta = $('#ta');
+  const preview = () => { $('#pv').innerHTML = C.renderSong(ta.value, { latin: state.prefs.latin }); };
+  ACT.edTab = (el) => {
+    $$('.ed-tabs button').forEach((b) => b.classList.toggle('on', b === el));
+    $('#pane-edit').hidden = el.dataset.t !== 'edit';
+    $('#pane-prev').hidden = el.dataset.t !== 'prev';
+    if (el.dataset.t === 'prev') preview();
+  };
+  ACT.edConv = () => {
+    const out = C.textToChordPro(ta.value);
+    if (out === ta.value.trim()) return toast('Ya está en formato de acordes en línea');
+    ta.value = out;
+    if (!getKey()) setKey(C.guessKey(out));
+    toast('Convertido ✓ Revisá la vista previa', 'ok');
+  };
+  ACT.edTr = (el) => {
+    const k = getKey() || C.guessKey(ta.value);
+    const nk = C.shiftKey(k, +el.dataset.d);
+    const pk = C.parseKey(nk);
+    ta.value = C.transposeText(ta.value, +el.dataset.d, C.prefersFlat(pk.idx, pk.minor));
+    setKey(nk);
+    toast('Tono: ' + keyLabel(nk));
+  };
+  return ta;
+}
+
+function viewSongEdit(id, q) {
+  const orig = id ? songById(id) : null;
+  const draft = q.draft != null ? state.drafts[+q.draft] : null;
+  const s = orig ? { ...orig } : { id: S.uid(), title: '', artist: '', key: '', bpm: null, content: '', ...(draft || {}) };
+  const minor = C.parseKey(s.key)?.minor;
+  const body = `
+    <form class="form" id="ef">
+      <label>Título<input name="title" value="${esc(s.title)}" required></label>
+      <label>Autor / artista<input name="artist" value="${esc(s.artist)}"></label>
+      <div class="row2">
+        <label>Tono<select name="key" id="ekey">${keyOptions(s.key, minor, 'Automático')}${keyOptions(s.key, !minor)}</select></label>
+        <label>BPM<input name="bpm" type="number" inputmode="numeric" min="30" max="260" value="${esc(s.bpm || '')}"></label>
+      </div>
+      ${editorBlock(s.content)}
+      <div class="form-actions">
+        ${orig ? `<button type="button" class="btn danger" data-act="delSong">${I.trash}Eliminar</button>` : ''}
+        <button class="btn primary grow">Guardar canción</button>
+      </div>
+    </form>`;
+  shell({ title: orig ? 'Editar canción' : 'Nueva canción', back: orig ? `#/song/${orig.id}` : '#/songs', body });
+  const sel = $('#ekey');
+  bindEditor(() => sel.value, (k) => {
+    if (![...sel.options].some((o) => o.value === k)) sel.insertAdjacentHTML('beforeend', `<option value="${k}">${k}</option>`);
+    sel.value = k;
+  });
+  ACT.delSong = async () => {
+    const used = state.db.services.filter((x) => x.songs.some((y) => y.songId === orig.id)).length;
+    if (!confirm(`¿Eliminar “${orig.title}”?${used ? ` Está en ${used} servicio(s).` : ''}`)) return;
+    state.db.songs = state.db.songs.filter((x) => x.id !== orig.id);
+    location.hash = '#/songs';
+    await commit('Canción eliminada');
+  };
+  $('#ef').onsubmit = async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const content = String(f.get('content')).replace(/\r/g, '').trim();
+    const out = {
+      ...s,
+      title: String(f.get('title')).trim(),
+      artist: String(f.get('artist')).trim(),
+      key: f.get('key') || C.guessKey(content),
+      bpm: Number(f.get('bpm')) || null,
+      content: C.looksLikeChordPro(content) ? content : C.textToChordPro(content),
+      updatedAt: Date.now(),
+    };
+    const i = state.db.songs.findIndex((x) => x.id === out.id);
+    if (i >= 0) state.db.songs[i] = out; else state.db.songs.push(out);
+    if (draft) state.drafts[+q.draft] = { ...draft, saved: out.id };
+    location.hash = draft ? '#/import' : `#/song/${out.id}`;
+    await commit('Canción guardada');
+  };
+}
+
+function viewMine(id, q) {
+  const ctx = songCtx(id, q);
+  if (!ctx) return viewSongs();
+  const k = C.parseKey(ctx.target);
+  // Se edita en el tono que estás viendo (sin capo)
+  const shown = C.transposeText(ctx.content, (C.parseKey(ctx.target).idx - C.parseKey(ctx.contentKey).idx + 12) % 12, C.prefersFlat(k.idx, k.minor));
+  let key = ctx.target;
+  const qs = location.hash.includes('?') ? '?' + location.hash.split('?')[1] : '';
+  const body = `
+    <form class="form" id="mf">
+      <p class="hint">Estos cambios son solo para vos (${esc(state.user.name)}) y quedan guardados en este dispositivo. Estás editando en <b id="mk">${esc(keyLabel(key))}</b>.</p>
+      ${editorBlock(shown)}
+      <div class="form-actions">
+        <a class="btn" href="#/song/${id}${qs}">Cancelar</a>
+        <button class="btn primary grow">Guardar mi versión</button>
+      </div>
+    </form>`;
+  shell({ title: 'Mi versión', back: `#/song/${id}${qs}`, body });
+  bindEditor(() => key, (nk) => { key = nk; $('#mk').textContent = keyLabel(nk); });
+  $('#mf').onsubmit = (e) => {
+    e.preventDefault();
+    const content = $('#ta').value.replace(/\r/g, '').trim();
+    S.setMine(state.user.id, id, { content: C.looksLikeChordPro(content) ? content : C.textToChordPro(content), contentKey: key, key });
+    state.live = { id: null };
+    toast('Tu versión quedó guardada', 'ok');
+    location.hash = `#/song/${id}${qs}`;
+  };
+}
+
+// =====================================================================
+// IMPORTAR
+// =====================================================================
+function viewImport() {
+  const cfg = S.getCfg();
+  const body = `
+    <div class="card">
+      <h2 class="h2 m0">${I.sparkle} Importar canciones</h2>
+      <p class="muted">Subí una foto, captura, PDF o Word con los acordes arriba de la letra. ${cfg.claudeKey ? 'Claude ubica cada acorde en su sílaba.' : ''}</p>
+      ${cfg.claudeKey ? '' : '<p class="warn">Sin clave de Claude solo se convierten Word y texto (de forma automática simple). Para fotos y PDF cargá la clave en <a href="#/settings">Ajustes</a>.</p>'}
+      <label class="drop" for="imf">${I.upload}<span><b>Elegir archivo o sacar foto</b><small id="fname">Foto, PDF, Word (.docx) o .txt</small></span></label>
+      <input type="file" id="imf" accept="image/*,.pdf,.docx,.txt,.cho,.chordpro" hidden>
+      <div class="or"><span>o pegá el texto</span></div>
+      <textarea id="imt" class="code" rows="8" spellcheck="false" placeholder="G            D/F#&#10;Cuan grande es Él…"></textarea>
+      <button class="btn primary big block" data-act="imGo" id="imgo">${I.sparkle}Extraer acordes</button>
+      <div id="imst" class="status" aria-live="polite"></div>
+    </div>
+    <div id="imres" class="list"></div>`;
+  shell({ title: 'Importar', back: '#/songs', body });
+  let file = null;
+  $('#imf').onchange = (e) => { file = e.target.files[0] || null; $('#fname').textContent = file ? file.name : 'Foto, PDF, Word (.docx) o .txt'; };
+
+  const paintDrafts = () => {
+    $('#imres').innerHTML = state.drafts.map((d, i) => `
+      <div class="card draft">
+        <div class="draft-h"><b>${esc(d.title)}</b><span class="keyb">${esc(keyLabel(d.key))}</span></div>
+        <div class="song box mode-full mini-prev"><div class="song-body">${C.renderSong(d.content.split('\n').slice(0, 9).join('\n'), { latin: state.prefs.latin })}</div></div>
+        ${d.saved
+          ? `<a class="btn block" href="#/song/${d.saved}">Guardada ✓ · Ver</a>`
+          : `<div class="row2"><a class="btn" href="#/song/new?draft=${i}">${I.edit}Revisar</a><button class="btn primary" data-act="imSave" data-i="${i}">Guardar</button></div>`}
+      </div>`).join('');
+  };
+  paintDrafts();
+
+  ACT.imGo = async () => {
+    const text = $('#imt').value;
+    if (!file && !text.trim()) return toast('Elegí un archivo o pegá el texto', 'err');
+    const btn = $('#imgo'), st = $('#imst');
+    btn.disabled = true;
+    st.innerHTML = '<span class="spin"></span> Procesando…';
+    try {
+      const songs = await extractSongs({ file, text: file ? '' : text }, S.getCfg(), (m) => { st.innerHTML = `<span class="spin"></span> ${esc(m)}`; });
+      if (!songs.length) throw new Error('No encontré canciones en el documento');
+      state.drafts = [...songs, ...state.drafts.filter((d) => !d.saved)];
+      st.textContent = `Encontré ${songs.length} canción${songs.length === 1 ? '' : 'es'}. Revisalas y guardalas.`;
+      paintDrafts();
+      $('#imres').scrollIntoView({ behavior: 'smooth' });
+    } catch (e) {
+      st.innerHTML = `<span class="err">${esc(e.message)}</span>`;
+    } finally {
+      btn.disabled = false;
+    }
+  };
+  ACT.imSave = async (el) => {
+    const d = state.drafts[+el.dataset.i];
+    const out = { id: S.uid(), title: d.title, artist: d.artist || '', key: d.key, bpm: d.bpm || null, content: d.content, updatedAt: Date.now() };
+    state.db.songs.push(out);
+    d.saved = out.id;
+    paintDrafts();
+    await commit('Canción guardada');
+  };
+}
+
+// =====================================================================
+// AJUSTES
+// =====================================================================
+function viewSettings() {
+  const cfg = S.getCfg();
+  const u = state.user;
+  const adminHTML = !isAdmin() ? '' : `
+    <h2 class="h2">Músicos</h2>
+    <div class="card">
+      <div class="list tight">${state.db.users.map((x) => `
+        <button class="user-row" data-act="editUser" data-id="${x.id}">
+          <span class="av">${esc(initials(x.name))}</span>
+          <span class="meta"><b>${esc(x.name)}</b><small>${esc(x.role || '')}${x.admin ? ' · admin' : ''}</small></span>${I.edit}
+        </button>`).join('')}</div>
+      <button class="btn ghost block" data-act="editUser" data-id="">${I.plus}Agregar músico</button>
+    </div>
+
+    <h2 class="h2">Publicación en GitHub</h2>
+    <div class="card">
+      <p class="muted">Para que todos vean las canciones y servicios, se guardan en el repo <b>${esc(cfg.owner)}/${esc(cfg.repo)}</b>. El token queda solo en este dispositivo.</p>
+      <label>Token de GitHub<input id="ght" type="password" value="${esc(cfg.ghToken)}" placeholder="github_pat_…" autocomplete="off"></label>
+      <details class="help"><summary>¿Cómo creo el token?</summary>
+        <ol><li>Entrá a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Fine-grained token</a>.</li>
+        <li>Repository access: <b>Only select repositories → ${esc(cfg.repo)}</b>.</li>
+        <li>Permissions → Repository → <b>Contents: Read and write</b>.</li>
+        <li>Generate token, copialo y pegalo acá.</li></ol>
+      </details>
+      <div class="row2"><button class="btn" data-act="ghSave">Guardar y probar</button><button class="btn primary" data-act="publish">${I.cloud}Publicar ahora</button></div>
+      <p class="hint">${state.db._dirty ? '⚠️ Hay cambios sin publicar.' : 'Todo publicado.'}</p>
+    </div>
+
+    <h2 class="h2">Claude (importar acordes)</h2>
+    <div class="card">
+      <p class="muted">Se usa para leer fotos, PDF y Word. Conseguí una clave en <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. Queda solo en este dispositivo.</p>
+      <label>Clave de API<input id="ck" type="password" value="${esc(cfg.claudeKey)}" placeholder="sk-ant-…" autocomplete="off"></label>
+      <label>Modelo<input id="cm" value="${esc(cfg.model)}"></label>
+      <button class="btn block" data-act="clSave">Guardar</button>
+    </div>`;
+
+  const body = `
+    <div class="card user-card">
+      <span class="av lg">${esc(initials(u.name))}</span>
+      <span class="meta"><b>${esc(u.name)}</b><small>${esc(u.role || '')}${u.admin ? ' · administrador' : ''}</small></span>
+      <button class="btn sm" data-act="logout">Salir</button>
+    </div>
+    <h2 class="h2">Pantalla</h2>
+    <div class="card" id="prefs">${prefsControls()}</div>
+    ${adminHTML}
+    <h2 class="h2">Datos</h2>
+    <div class="card">
+      <button class="btn block" data-act="reload">Actualizar canciones y servicios</button>
+      <button class="btn ghost block" data-act="backup">Descargar copia de seguridad</button>
+    </div>
+    <p class="muted center small">Acordes Martelli v${APP_VERSION}</p>`;
+  shell({ title: 'Ajustes', body, tab: 'set' });
+
+  bindPrefActs(() => { $('#prefs').innerHTML = prefsControls(); });
+  ACT.ghSave = async () => {
+    S.setCfg({ ghToken: $('#ght').value.trim() });
+    try { await S.testGitHub(); toast('Conexión con GitHub OK ✓', 'ok'); } catch (e) { toast(e.message, 'err'); }
+  };
+  ACT.clSave = () => { S.setCfg({ claudeKey: $('#ck').value.trim(), model: $('#cm').value.trim() || S.DEFAULT_CFG.model }); toast('Guardado', 'ok'); };
+  ACT.reload = async () => {
+    if (state.db._dirty && !confirm('Tenés cambios sin publicar en este dispositivo. ¿Descartarlos y bajar lo publicado?')) return;
+    if (state.db._dirty) { delete state.db._dirty; state.db.updatedAt = 0; S.saveLocal(state.db, false); localStorage.removeItem('am_db'); }
+    state.db = await S.loadDB();
+    toast('Actualizado ✓', 'ok');
+    route();
+  };
+  ACT.backup = () => {
+    const blob = new Blob([S.exportBackup(state.db, u.id)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `acordes-martelli-${ymd()}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  ACT.editUser = (el) => {
+    const x = state.db.users.find((y) => y.id === el.dataset.id) || { id: '', name: '', role: '', admin: false };
+    openSheet(x.id ? 'Editar músico' : 'Nuevo músico', () => `
+      <form class="form" id="uf">
+        <label>Nombre<input name="name" value="${esc(x.name)}" required></label>
+        <label>Instrumento / rol<input name="role" value="${esc(x.role || '')}" placeholder="Bajo, guitarra, piano, voz…"></label>
+        <label>${x.id ? 'Nueva contraseña (dejala vacía para no cambiarla)' : 'Contraseña'}<input name="pass" type="text" autocomplete="off" ${x.id ? '' : 'required'}></label>
+        <label class="check"><input type="checkbox" name="admin" ${x.admin ? 'checked' : ''}> Administrador (puede cargar canciones y servicios)</label>
+        <div class="form-actions">
+          ${x.id && x.id !== u.id ? `<button type="button" class="btn danger" data-act="delUser" data-id="${x.id}">${I.trash}Eliminar</button>` : ''}
+          <button class="btn primary grow">Guardar</button>
+        </div>
+      </form>`, (root) => {
+      $('#uf', root).onsubmit = async (e) => {
+        e.preventDefault();
+        const f = new FormData(e.target);
+        const rec = x.id ? x : { id: S.uid() };
+        rec.name = String(f.get('name')).trim();
+        rec.role = String(f.get('role')).trim();
+        rec.admin = rec.id === u.id ? true : !!f.get('admin');
+        if (f.get('pass')) rec.pass = await S.hashPass(f.get('pass'));
+        if (!x.id) state.db.users.push(rec);
+        closeSheet();
+        await commit('Músico guardado');
+        viewSettings();
+      };
+    });
+  };
+  ACT.delUser = async (el) => {
+    if (!confirm('¿Eliminar este músico?')) return;
+    state.db.users = state.db.users.filter((y) => y.id !== el.dataset.id);
+    closeSheet();
+    await commit('Músico eliminado');
+    viewSettings();
+  };
+}
+
+// =====================================================================
+// INICIO
+// =====================================================================
+async function init() {
+  applyPrefs();
+  state.db = await S.loadDB();
+  state.db.users ||= []; state.db.songs ||= []; state.db.services ||= [];
+  const sid = S.getSession();
+  state.user = state.db.users.find((u) => u.id === sid) || null;
+  if (state.user) { state.prefs = S.getPrefs(state.user.id); applyPrefs(); }
+  window.addEventListener('hashchange', route);
+  route();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+init();

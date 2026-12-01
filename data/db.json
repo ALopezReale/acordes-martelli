@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "updatedAt": 1796165854943,
+ "users": [
+  {
+   "id": "ammiel",
+   "name": "Ammiel",
+   "role": "Guitarra",
+   "admin": true,
+   "pass": "6f101538e98b05b03a946d52ffd51f90a99fa911d4eed32465d960d286fdec23"
+  },
+  {
+   "id": "silvio",
+   "name": "Silvio",
+   "role": "",
+   "admin": false,
+   "pass": "6f101538e98b05b03a946d52ffd51f90a99fa911d4eed32465d960d286fdec23"
+  }
+ ],
+ "songs": [
+  {
+   "id": "demo1",
+   "title": "Canción de ejemplo",
+   "artist": "Acordes Martelli",
+   "key": "G",
+   "bpm": 72,
+   "content": "# Intro\n[G] [D/F#] [Em] [C]\n\n# Verso 1\n[G]Este es un e[D/F#]jemplo para pro[Em]bar\nla a[C]plicación de a[G]cordes [D]hoy\n[G]Cada acorde [D/F#]queda en su lu[Em]gar\nsobre la [C]sílaba que [D]va\n\n# Coro\n[C]Transponé, [G/B]cambiá de [Am7]tono\n[C]todo se a[Dsus4]comoda so[D]lo\n[C]En el ce[G/B]lu o en la [Am7]tablet\n[C]siempre a la [D]vista, siempre a[G]sí\n\n# Final\n[C] [D] [G] x2"
+  },
+  {
+   "id": "demo2",
+   "title": "Ejemplo en tono menor",
+   "artist": "Acordes Martelli",
+   "key": "Am",
+   "bpm": null,
+   "content": "# Intro\n[Am] [F] [C] [G]\n\n# Verso\n[Am]Una canción en [F]tono menor\n[C]para ver cómo [G]suena\n[Am]Subí o bajá el [F]tono a tu gusto\n[C]y guardá tu ver[E7]sión\n\n# Coro\n[F]Cada músico [G]con su versión\n[Em]cada uno en su [Am]tono\n[F]todo listo [G]para el domingo\n[E7sus4]antes de em[E7]pezar"
+  }
+ ],
+ "services": [
+  {
+   "id": "svc1",
+   "date": "2026-12-06",
+   "title": "Servicio dominical",
+   "notes": "Servicio de prueba: borralo cuando cargues el real.",
+   "songs": [
+    {
+     "songId": "demo1",
+     "key": "A",
+     "notes": ""
+    },
+    {
+     "songId": "demo2",
+     "key": "",
+     "notes": "Coro x2 al final"
+    }
+   ]
+  }
+ ]
+}

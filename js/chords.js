@@ -1,0 +1,341 @@
+// Acordes Martelli — motor de acordes
+// Formato interno: ChordPro en línea. Acordes entre [ ] justo antes de la sílaba.
+// Secciones: líneas "# Nombre" (también {c: Nombre}, {soc}, etc.)
+
+export const SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+export const FLAT = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+export const MAJOR_KEYS = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+export const MINOR_KEYS = ['Cm', 'C#m', 'Dm', 'Ebm', 'Em', 'Fm', 'F#m', 'Gm', 'G#m', 'Am', 'Bbm', 'Bm'];
+const FLAT_MAJOR = new Set([1, 3, 5, 8, 10]); // Db Eb F Ab Bb
+const FLAT_MINOR = new Set([0, 2, 3, 5, 7, 10]); // Cm Dm Ebm Fm Gm Bbm
+
+const BASE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+const LATIN_OUT = { C: 'Do', D: 'Re', E: 'Mi', F: 'Fa', G: 'Sol', A: 'La', B: 'Si' };
+const LATIN_IN = { do: 'C', re: 'D', mi: 'E', fa: 'F', sol: 'G', la: 'A', si: 'B' };
+
+const SUFFIX_RE = /^(?:maj|min|m|M|dim|aug|sus|add|no|omit|alt|º|°|ø|Δ|\+|-|[0-9]|\(|\)|#|b|,|\.)*$/;
+const ROOT_RE = /^(Sol|Do|Re|Mi|Fa|La|Si|[A-G])([#b]?)/;
+
+function norm(s) {
+  return String(s).trim().replace(/♯/g, '#').replace(/♭/g, 'b');
+}
+
+function noteIdx(letter, acc) {
+  let i = BASE[letter];
+  if (acc === '#') i += 1;
+  if (acc === 'b') i -= 1;
+  return (i + 12) % 12;
+}
+
+function readRoot(str) {
+  const m = ROOT_RE.exec(str);
+  if (!m) return null;
+  let letter = m[1];
+  if (letter.length > 1) letter = LATIN_IN[letter.toLowerCase()];
+  return { letter, acc: m[2] || '', len: m[0].length };
+}
+
+/** Parsea un acorde (americano o latino). Devuelve null si no es acorde. */
+export function parseChord(raw) {
+  const s = norm(raw);
+  if (!s || s.length > 16) return null;
+  const r = readRoot(s);
+  if (!r) return null;
+  let rest = s.slice(r.len);
+  let bass = null;
+  const slash = rest.lastIndexOf('/');
+  if (slash >= 0) {
+    const b = readRoot(rest.slice(slash + 1));
+    if (b && b.len === rest.length - slash - 1) {
+      bass = b;
+      rest = rest.slice(0, slash);
+    }
+  }
+  // Sufijo latino "m" para menor ya funciona. Validamos el resto.
+  if (!SUFFIX_RE.test(rest)) return null;
+  return { root: noteIdx(r.letter, r.acc), suffix: rest, bass: bass ? noteIdx(bass.letter, bass.acc) : null };
+}
+
+export const isChord = (s) => parseChord(s) !== null;
+
+export function spell(i, flat) {
+  return (flat ? FLAT : SHARP)[((i % 12) + 12) % 12];
+}
+
+/** Convierte a string (americano) transpuesto. Si no es acorde, devuelve el original. */
+export function transposeChord(raw, semis = 0, flat = false) {
+  const c = parseChord(raw);
+  if (!c) return raw;
+  let out = spell(c.root + semis, flat) + c.suffix;
+  if (c.bass !== null) out += '/' + spell(c.bass + semis, flat);
+  return out;
+}
+
+export function toLatin(ch) {
+  return ch.replace(/(^|\/)([A-G])/g, (_, p, l) => p + LATIN_OUT[l]);
+}
+
+// ---------- Tonalidades ----------
+export function parseKey(key) {
+  if (!key) return null;
+  const c = parseChord(key);
+  if (!c) return null;
+  return { idx: c.root, minor: /^m(?!aj)/.test(c.suffix) };
+}
+
+export function keyName(idx, minor) {
+  idx = ((idx % 12) + 12) % 12;
+  return minor ? MINOR_KEYS[idx] : MAJOR_KEYS[idx];
+}
+
+export function prefersFlat(idx, minor) {
+  idx = ((idx % 12) + 12) % 12;
+  return minor ? FLAT_MINOR.has(idx) : FLAT_MAJOR.has(idx);
+}
+
+/** Intervalo en semitonos (‑5..+6) entre dos tonos */
+export function interval(fromKey, toKey) {
+  const a = parseKey(fromKey), b = parseKey(toKey);
+  if (!a || !b) return 0;
+  let d = (b.idx - a.idx + 12) % 12;
+  if (d > 6) d -= 12;
+  return d;
+}
+
+export function shiftKey(key, semis) {
+  const k = parseKey(key);
+  if (!k) return key;
+  return keyName(k.idx + semis, k.minor);
+}
+
+export function normalizeKey(key) {
+  const k = parseKey(key);
+  return k ? keyName(k.idx, k.minor) : '';
+}
+
+/** Adivina el tono por el primer acorde del contenido */
+export function guessKey(content) {
+  const m = /\[([^\]]+)\]/.exec(content || '');
+  if (!m) return 'C';
+  const c = parseChord(m[1]);
+  if (!c) return 'C';
+  return keyName(c.root, /^m(?!aj)/.test(c.suffix));
+}
+
+/** Transpone todo un texto ChordPro */
+export function transposeText(text, semis, flat) {
+  return text.replace(/\[([^\]]+)\]/g, (m, ch) => '[' + transposeChord(ch, semis, flat) + ']');
+}
+
+// ---------- Parseo ChordPro ----------
+const SECTION_DIRECTIVE = /^\{\s*(c|comment|ci|comment_italic|cb|comment_box|soc|start_of_chorus|sov|start_of_verse|sob|start_of_bridge|eoc|end_of_chorus|eov|end_of_verse|eob|end_of_bridge|t|title|st|subtitle|key|tempo|time|capo|artist)\s*(?::\s*(.*?))?\s*\}$/i;
+const NEUTRAL_RE = /^(\||\|\||:\||\|:|x\s?\d+|\d+\s?x|\(x?\s?\d+\s?x?\)|%|-+|\/+|\.+|N\.?C\.?)$/i;
+
+export function parseSong(text) {
+  const out = [];
+  for (const raw of String(text || '').replace(/\r/g, '').split('\n')) {
+    const line = raw.replace(/\s+$/, '');
+    if (!line.trim()) { out.push({ type: 'empty' }); continue; }
+    const h = /^#\s*(.+)$/.exec(line.trim());
+    if (h) { out.push({ type: 'section', label: h[1].trim() }); continue; }
+    const d = SECTION_DIRECTIVE.exec(line.trim());
+    if (d) {
+      const name = d[1].toLowerCase();
+      if (['c', 'comment', 'ci', 'comment_italic', 'cb', 'comment_box'].includes(name) && d[2]) out.push({ type: 'section', label: d[2] });
+      else if (['soc', 'start_of_chorus'].includes(name)) out.push({ type: 'section', label: d[2] || 'Coro' });
+      else if (['sov', 'start_of_verse'].includes(name)) out.push({ type: 'section', label: d[2] || 'Verso' });
+      else if (['sob', 'start_of_bridge'].includes(name)) out.push({ type: 'section', label: d[2] || 'Puente' });
+      continue; // metadatos y fin de sección se ignoran
+    }
+    const segs = [];
+    const re = /\[([^\]]*)\]/g;
+    let last = 0, m, pending = null;
+    while ((m = re.exec(line))) {
+      const txt = line.slice(last, m.index);
+      if (pending !== null || txt) segs.push({ chord: pending, text: txt });
+      pending = m[1].trim();
+      last = re.lastIndex;
+    }
+    const tail = line.slice(last);
+    if (pending !== null || tail) segs.push({ chord: pending, text: tail });
+    const hasChords = segs.some((s) => s.chord);
+    const chordsOnly = hasChords && segs.every((s) => !s.text.trim() || s.text.trim().split(/\s+/).every((t) => NEUTRAL_RE.test(t)));
+    out.push({ type: 'line', segs, hasChords, chordsOnly });
+  }
+  return out;
+}
+
+// ---------- Conversión "acordes sobre letra" → ChordPro ----------
+function tokenIsNeutral(tok) {
+  return NEUTRAL_RE.test(tok);
+}
+
+function cleanChordToken(tok) {
+  return tok.replace(/^[(\[]+/, '').replace(/[)\],.;]+$/, '');
+}
+
+export function isChordLine(line) {
+  const t = (line || '').trim();
+  if (!t) return false;
+  let chords = 0, other = 0;
+  for (const tok of t.split(/\s+/)) {
+    if (tokenIsNeutral(tok)) continue;
+    if (parseChord(cleanChordToken(tok))) chords++;
+    else other++;
+  }
+  return chords > 0 && other === 0;
+}
+
+const SECTION_WORDS = 'intro(?:ducci[oó]n)?|verso|verse|estrofa|coro|chorus|pre-?\\s?coro|pre-?\\s?chorus|precoro|puente|bridge|interludio|instrumental|final|outro|ending|tag|solo|vamp|refr[aá]n|post-?\\s?coro';
+const SECTION_RE = new RegExp('^\\s*[\\[(]?\\s*((?:' + SECTION_WORDS + ')(?:\\s*\\d+)?(?:\\s*\\(?\\s*x\\s*\\d+\\s*\\)?)?)\\s*[\\])]?\\s*:?\\s*(.*)$', 'i');
+
+function matchSection(line) {
+  const m = SECTION_RE.exec(line || '');
+  if (!m) return null;
+  const rest = m[2].trim();
+  if (rest && !isChordLine(rest)) return null;
+  const label = m[1].trim().replace(/\s+/g, ' ');
+  return { label: label.charAt(0).toUpperCase() + label.slice(1), rest };
+}
+
+function chordToken(tok) {
+  const c = cleanChordToken(tok);
+  const p = parseChord(c);
+  if (!p) return tok;
+  return '[' + transposeChord(c, 0, /^(?:[A-G]|Sol|Do|Re|Mi|Fa|La|Si)b/.test(norm(c))) + ']';
+}
+
+function chordsOnlyLine(line) {
+  return line.trim().split(/\s+/).map((t) => (tokenIsNeutral(t) ? t : chordToken(t))).join(' ');
+}
+
+function mergeLine(chordLine, lyric) {
+  const tokens = [];
+  const re = /\S+/g;
+  let m;
+  while ((m = re.exec(chordLine))) tokens.push({ pos: m.index, tok: m[0] });
+  let out = '', last = 0;
+  for (const t of tokens) {
+    const piece = tokenIsNeutral(t.tok) ? null : chordToken(t.tok);
+    if (t.pos >= lyric.length) {
+      out += lyric.slice(last) + (out || lyric ? ' ' : '') + (piece || t.tok);
+      last = lyric.length;
+      continue;
+    }
+    out += lyric.slice(last, t.pos) + (piece || '');
+    last = t.pos;
+  }
+  out += lyric.slice(last);
+  return out.replace(/\s+$/, '');
+}
+
+export function looksLikeChordPro(text) {
+  return /\[[A-G][^\]]{0,10}\]/.test(text || '');
+}
+
+export function textToChordPro(text) {
+  const src = String(text || '').replace(/\r/g, '').replace(/\t/g, '    ').replace(/ /g, ' ');
+  if (looksLikeChordPro(src)) return src.trim();
+  const lines = src.split('\n');
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].replace(/\s+$/, '');
+    const sec = matchSection(line);
+    if (sec) {
+      out.push('# ' + sec.label);
+      if (sec.rest) out.push(chordsOnlyLine(sec.rest));
+      continue;
+    }
+    if (isChordLine(line)) {
+      const next = lines[i + 1];
+      if (next !== undefined && next.trim() && !isChordLine(next) && !matchSection(next)) {
+        out.push(mergeLine(line, next.replace(/\s+$/, '')));
+        i++;
+      } else out.push(chordsOnlyLine(line));
+      continue;
+    }
+    out.push(line);
+  }
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+// ---------- Render ----------
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/**
+ * opts: { semis, flat, latin, mode: 'full'|'chords'|'lyrics' }
+ * Devuelve HTML. Cada acorde va pegado a su sílaba en un bloque que nunca se separa;
+ * las líneas se reacomodan por palabras según el ancho de la pantalla.
+ */
+export function renderSong(text, opts = {}) {
+  const { semis = 0, flat = false, latin = false, mode = 'full' } = opts;
+  const fmt = (ch) => {
+    const t = transposeChord(ch, semis, flat);
+    return esc(latin ? toLatin(t) : t);
+  };
+  const lines = parseSong(text);
+  const blocks = [];
+  let cur = { label: null, html: '' };
+  const flush = () => { if (cur.label !== null || cur.html) blocks.push(cur); };
+
+  for (const L of lines) {
+    if (L.type === 'section') {
+      flush();
+      cur = { label: L.label, html: '' };
+      continue;
+    }
+    if (L.type === 'empty') {
+      if (mode !== 'chords' && cur.html && !cur.html.endsWith('<div class="gap"></div>')) cur.html += '<div class="gap"></div>';
+      continue;
+    }
+    if (mode === 'lyrics') {
+      if (L.chordsOnly) continue;
+      const t = L.segs.map((s) => s.text).join('').replace(/\s{2,}/g, ' ').trim();
+      if (t) cur.html += `<div class="ln ln-lyr">${esc(t)}</div>`;
+      continue;
+    }
+    if (mode === 'chords' || L.chordsOnly) {
+      if (!L.hasChords) continue;
+      let h = '';
+      for (const s of L.segs) {
+        if (s.chord) h += `<b class="c">${fmt(s.chord)}</b>`;
+        if (L.chordsOnly && s.text.trim()) h += `<i class="sym">${esc(s.text.trim())}</i>`;
+      }
+      cur.html += `<div class="ln ln-chords">${h}</div>`;
+      continue;
+    }
+    if (!L.hasChords) {
+      cur.html += `<div class="ln ln-lyr">${esc(L.segs.map((s) => s.text).join(''))}</div>`;
+      continue;
+    }
+    // Línea con acordes y letra: trozos acorde+sílaba agrupados por palabra
+    const chunks = [];
+    for (const s of L.segs) {
+      const pieces = s.text.match(/^\s+|\S+\s*/g) || [''];
+      pieces.forEach((p, i) => chunks.push({ chord: i === 0 ? s.chord : null, text: p }));
+    }
+    if (chunks.length && !chunks[0].chord && chunks[0].text === '') chunks.shift();
+    let h = '', group = '';
+    chunks.forEach((ch, i) => {
+      const next = chunks[i + 1];
+      const endsWord = /\s$/.test(ch.text) || !next;
+      const mid = !endsWord && ch.text !== '' && next && next.chord;
+      const lyr = ch.text === '' ? ' ' : ch.text;
+      group += `<span class="ck${mid ? ' mid' : ''}${ch.chord ? '' : ' nc'}"><b class="c">${ch.chord ? fmt(ch.chord) : ''}</b><span class="l">${esc(lyr)}</span></span>`;
+      if (endsWord) { h += `<span class="wg">${group}</span>`; group = ''; }
+    });
+    if (group) h += `<span class="wg">${group}</span>`;
+    cur.html += `<div class="ln ln-full">${h}</div>`;
+  }
+  flush();
+  return blocks
+    .map((b) => `<section class="blk">${b.label !== null ? `<h3 class="sec">${esc(b.label)}</h3>` : ''}${b.html.replace(/(<div class="gap"><\/div>)+$/, '')}</section>`)
+    .join('');
+}
+
+/** Lista de acordes únicos (para resumen) */
+export function uniqueChords(text) {
+  const set = new Set();
+  (text || '').replace(/\[([^\]]+)\]/g, (_, c) => { if (isChord(c)) set.add(c.trim()); });
+  return [...set];
+}
