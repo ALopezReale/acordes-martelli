@@ -1,23 +1,2235 @@
 {
  "svc1": {
-  "sig": "d6921267da",
+  "sig": "4d5f193a52",
   "files": [
    "servicio/domingo-6-de-diciembre-2026/index.html",
-   "servicio/domingo-6-de-diciembre-2026/og-d6921267da.jpg"
+   "servicio/domingo-6-de-diciembre-2026/og-4d5f193a52.jpg"
   ]
  },
  "demo1": {
-  "sig": "c581ef7fdf",
+  "sig": "b3d4f98027",
   "files": [
    "cancion/cancion-de-ejemplo/index.html",
-   "cancion/cancion-de-ejemplo/og-c581ef7fdf.jpg"
+   "cancion/cancion-de-ejemplo/og-b3d4f98027.jpg"
   ]
  },
  "demo2": {
-  "sig": "be3adac336",
+  "sig": "8f3325b4b0",
   "files": [
    "cancion/ejemplo-en-tono-menor/index.html",
-   "cancion/ejemplo-en-tono-menor/og-be3adac336.jpg"
+   "cancion/ejemplo-en-tono-menor/og-8f3325b4b0.jpg"
+  ]
+ },
+ "t1": {
+  "sig": "a805c1bb6b",
+  "files": [
+   "cancion/1-santo-santo-es-el-senor/index.html",
+   "cancion/1-santo-santo-es-el-senor/og-a805c1bb6b.jpg"
+  ]
+ },
+ "t2": {
+  "sig": "7578d2cba2",
+  "files": [
+   "cancion/2-grandes-y-maravillosas-son-tus-obras/index.html",
+   "cancion/2-grandes-y-maravillosas-son-tus-obras/og-7578d2cba2.jpg"
+  ]
+ },
+ "t3": {
+  "sig": "01646ec8e8",
+  "files": [
+   "cancion/3-dulce-cantar/index.html",
+   "cancion/3-dulce-cantar/og-01646ec8e8.jpg"
+  ]
+ },
+ "t4": {
+  "sig": "bc63ea2e90",
+  "files": [
+   "cancion/4-dios-grande-es-tu-amor/index.html",
+   "cancion/4-dios-grande-es-tu-amor/og-bc63ea2e90.jpg"
+  ]
+ },
+ "t5": {
+  "sig": "27f25c11b7",
+  "files": [
+   "cancion/5-aleluya-te-alabamos/index.html",
+   "cancion/5-aleluya-te-alabamos/og-27f25c11b7.jpg"
+  ]
+ },
+ "t6": {
+  "sig": "8d2a753a55",
+  "files": [
+   "cancion/6-tuya-es-oh-senor-la-magnificencia/index.html",
+   "cancion/6-tuya-es-oh-senor-la-magnificencia/og-8d2a753a55.jpg"
+  ]
+ },
+ "t7": {
+  "sig": "da70541474",
+  "files": [
+   "cancion/7-cristo-es-sin-igual/index.html",
+   "cancion/7-cristo-es-sin-igual/og-da70541474.jpg"
+  ]
+ },
+ "t8": {
+  "sig": "068efbbdf1",
+  "files": [
+   "cancion/8-cuando-miro-los-claros-cielos/index.html",
+   "cancion/8-cuando-miro-los-claros-cielos/og-068efbbdf1.jpg"
+  ]
+ },
+ "t9": {
+  "sig": "0799c60b3d",
+  "files": [
+   "cancion/9-a-mi-supremo-rey/index.html",
+   "cancion/9-a-mi-supremo-rey/og-0799c60b3d.jpg"
+  ]
+ },
+ "t10": {
+  "sig": "e9c8412b2e",
+  "files": [
+   "cancion/10-el-es-mi-rey/index.html",
+   "cancion/10-el-es-mi-rey/og-e9c8412b2e.jpg"
+  ]
+ },
+ "t11": {
+  "sig": "c7937b6e5e",
+  "files": [
+   "cancion/11-demos-gracias-al-senor/index.html",
+   "cancion/11-demos-gracias-al-senor/og-c7937b6e5e.jpg"
+  ]
+ },
+ "t12": {
+  "sig": "c94b6d80d9",
+  "files": [
+   "cancion/12-vine-a-adorar-a-dios/index.html",
+   "cancion/12-vine-a-adorar-a-dios/og-c94b6d80d9.jpg"
+  ]
+ },
+ "t13": {
+  "sig": "cd5452b3d3",
+  "files": [
+   "cancion/13-con-canticos-senor/index.html",
+   "cancion/13-con-canticos-senor/og-cd5452b3d3.jpg"
+  ]
+ },
+ "t14": {
+  "sig": "40786931c4",
+  "files": [
+   "cancion/14-su-nombre-es-admirable/index.html",
+   "cancion/14-su-nombre-es-admirable/og-40786931c4.jpg"
+  ]
+ },
+ "t15": {
+  "sig": "0eb6c851c4",
+  "files": [
+   "cancion/15-te-alabare-jehova/index.html",
+   "cancion/15-te-alabare-jehova/og-0eb6c851c4.jpg"
+  ]
+ },
+ "t16": {
+  "sig": "3718c8766e",
+  "files": [
+   "cancion/16-cristo-jesucristo/index.html",
+   "cancion/16-cristo-jesucristo/og-3718c8766e.jpg"
+  ]
+ },
+ "t17": {
+  "sig": "1b49022472",
+  "files": [
+   "cancion/17-se-fiel-hasta-la-muerte/index.html",
+   "cancion/17-se-fiel-hasta-la-muerte/og-1b49022472.jpg"
+  ]
+ },
+ "t18": {
+  "sig": "05f7f4cde3",
+  "files": [
+   "cancion/18-jesus-es-mi-rey-soberano/index.html",
+   "cancion/18-jesus-es-mi-rey-soberano/og-05f7f4cde3.jpg"
+  ]
+ },
+ "t19a": {
+  "sig": "2ef3f58116",
+  "files": [
+   "cancion/19a-los-cielos-cuentan-la-gloria-de-dios/index.html",
+   "cancion/19a-los-cielos-cuentan-la-gloria-de-dios/og-2ef3f58116.jpg"
+  ]
+ },
+ "t19": {
+  "sig": "2c173be001",
+  "files": [
+   "cancion/19-que-los-dichos-de-mi-boca/index.html",
+   "cancion/19-que-los-dichos-de-mi-boca/og-2c173be001.jpg"
+  ]
+ },
+ "t19b": {
+  "sig": "c1c26f8651",
+  "files": [
+   "cancion/19b-la-ley-de-jehova-es-perfecta/index.html",
+   "cancion/19b-la-ley-de-jehova-es-perfecta/og-c1c26f8651.jpg"
+  ]
+ },
+ "t20": {
+  "sig": "83acd3f5e7",
+  "files": [
+   "cancion/20-celebraremos-con-jubilo/index.html",
+   "cancion/20-celebraremos-con-jubilo/og-83acd3f5e7.jpg"
+  ]
+ },
+ "t21": {
+  "sig": "5ffd0fa027",
+  "files": [
+   "cancion/21-quiero-cantar-una-linda-cancion/index.html",
+   "cancion/21-quiero-cantar-una-linda-cancion/og-5ffd0fa027.jpg"
+  ]
+ },
+ "t22": {
+  "sig": "bf2222ca73",
+  "files": [
+   "cancion/22-no-hay-dios-tan-grande-como-tu/index.html",
+   "cancion/22-no-hay-dios-tan-grande-como-tu/og-bf2222ca73.jpg"
+  ]
+ },
+ "t23": {
+  "sig": "e4088c4b0f",
+  "files": [
+   "cancion/23-nombre-sobre-todo-nombre/index.html",
+   "cancion/23-nombre-sobre-todo-nombre/og-e4088c4b0f.jpg"
+  ]
+ },
+ "t24": {
+  "sig": "9199cc2864",
+  "files": [
+   "cancion/24-loemos-a-dios-por-su-bondad/index.html",
+   "cancion/24-loemos-a-dios-por-su-bondad/og-9199cc2864.jpg"
+  ]
+ },
+ "t25": {
+  "sig": "edda1f3ad8",
+  "files": [
+   "cancion/25-por-tu-amor/index.html",
+   "cancion/25-por-tu-amor/og-edda1f3ad8.jpg"
+  ]
+ },
+ "t26": {
+  "sig": "83d6723392",
+  "files": [
+   "cancion/26-gozo-que-gozo-el-mio-hoy/index.html",
+   "cancion/26-gozo-que-gozo-el-mio-hoy/og-83d6723392.jpg"
+  ]
+ },
+ "t27": {
+  "sig": "908d690823",
+  "files": [
+   "cancion/27-a-ti-la-gloria/index.html",
+   "cancion/27-a-ti-la-gloria/og-908d690823.jpg"
+  ]
+ },
+ "t28": {
+  "sig": "723d66ffa0",
+  "files": [
+   "cancion/28-te-sentaste-a-la-distra/index.html",
+   "cancion/28-te-sentaste-a-la-distra/og-723d66ffa0.jpg"
+  ]
+ },
+ "t29": {
+  "sig": "16e553924f",
+  "files": [
+   "cancion/29-dad-a-dios-inmortal-alabanza/index.html",
+   "cancion/29-dad-a-dios-inmortal-alabanza/og-16e553924f.jpg"
+  ]
+ },
+ "t30": {
+  "sig": "f8e848466f",
+  "files": [
+   "cancion/30-yo-quiero-ser/index.html",
+   "cancion/30-yo-quiero-ser/og-f8e848466f.jpg"
+  ]
+ },
+ "t31": {
+  "sig": "dc97ba9e15",
+  "files": [
+   "cancion/31-justificados-pues-por-la-fe/index.html",
+   "cancion/31-justificados-pues-por-la-fe/og-dc97ba9e15.jpg"
+  ]
+ },
+ "t32": {
+  "sig": "6cc3d21f1b",
+  "files": [
+   "cancion/32-jesucristo-es-el-senor/index.html",
+   "cancion/32-jesucristo-es-el-senor/og-6cc3d21f1b.jpg"
+  ]
+ },
+ "t33": {
+  "sig": "b5450d3636",
+  "files": [
+   "cancion/33-hay-perdon-por-la-sangre-de-jesus/index.html",
+   "cancion/33-hay-perdon-por-la-sangre-de-jesus/og-b5450d3636.jpg"
+  ]
+ },
+ "t34": {
+  "sig": "3435f503a3",
+  "files": [
+   "cancion/34-bendecire-a-jehova-en-todo-tiempo/index.html",
+   "cancion/34-bendecire-a-jehova-en-todo-tiempo/og-3435f503a3.jpg"
+  ]
+ },
+ "t35": {
+  "sig": "0f9a8b0d3a",
+  "files": [
+   "cancion/35-dios-esta-aqui/index.html",
+   "cancion/35-dios-esta-aqui/og-0f9a8b0d3a.jpg"
+  ]
+ },
+ "t36": {
+  "sig": "afa1c9f01c",
+  "files": [
+   "cancion/36-majestuoso-poderoso/index.html",
+   "cancion/36-majestuoso-poderoso/og-afa1c9f01c.jpg"
+  ]
+ },
+ "t38": {
+  "sig": "0879dc27ef",
+  "files": [
+   "cancion/38-por-mi-murio-jesus/index.html",
+   "cancion/38-por-mi-murio-jesus/og-0879dc27ef.jpg"
+  ]
+ },
+ "t37": {
+  "sig": "9df063d023",
+  "files": [
+   "cancion/37-hoy-ayer-y-por-los-siglos/index.html",
+   "cancion/37-hoy-ayer-y-por-los-siglos/og-9df063d023.jpg"
+  ]
+ },
+ "t39": {
+  "sig": "8cd289c31f",
+  "files": [
+   "cancion/39-nunca-te-abandonare/index.html",
+   "cancion/39-nunca-te-abandonare/og-8cd289c31f.jpg"
+  ]
+ },
+ "t40": {
+  "sig": "00bda0872e",
+  "files": [
+   "cancion/40-pacientemente-espere-a-jehova/index.html",
+   "cancion/40-pacientemente-espere-a-jehova/og-00bda0872e.jpg"
+  ]
+ },
+ "t41": {
+  "sig": "9f7529785a",
+  "files": [
+   "cancion/41-los-que-esperan-en-jehova/index.html",
+   "cancion/41-los-que-esperan-en-jehova/og-9f7529785a.jpg"
+  ]
+ },
+ "t42": {
+  "sig": "10c444c028",
+  "files": [
+   "cancion/42-cristo-es-la-pena-de-horeb/index.html",
+   "cancion/42-cristo-es-la-pena-de-horeb/og-10c444c028.jpg"
+  ]
+ },
+ "t43": {
+  "sig": "f26a070198",
+  "files": [
+   "cancion/43-ven-con-nosotros-a-cantar/index.html",
+   "cancion/43-ven-con-nosotros-a-cantar/og-f26a070198.jpg"
+  ]
+ },
+ "t44": {
+  "sig": "55e4808ed4",
+  "files": [
+   "cancion/44-soy-feliz-cristo-me-salvo/index.html",
+   "cancion/44-soy-feliz-cristo-me-salvo/og-55e4808ed4.jpg"
+  ]
+ },
+ "t45": {
+  "sig": "869874f532",
+  "files": [
+   "cancion/45-no-existe-bien-para-mi/index.html",
+   "cancion/45-no-existe-bien-para-mi/og-869874f532.jpg"
+  ]
+ },
+ "t46": {
+  "sig": "f3598b5b80",
+  "files": [
+   "cancion/46-dios-es-nuestro-amparo/index.html",
+   "cancion/46-dios-es-nuestro-amparo/og-f3598b5b80.jpg"
+  ]
+ },
+ "t47": {
+  "sig": "4709950630",
+  "files": [
+   "cancion/47-excepto-jesucristo/index.html",
+   "cancion/47-excepto-jesucristo/og-4709950630.jpg"
+  ]
+ },
+ "t48": {
+  "sig": "d86be0cdd7",
+  "files": [
+   "cancion/48-fue-tan-bello/index.html",
+   "cancion/48-fue-tan-bello/og-d86be0cdd7.jpg"
+  ]
+ },
+ "t49": {
+  "sig": "bffb482c7b",
+  "files": [
+   "cancion/49-me-gozo-en-la-salvacion/index.html",
+   "cancion/49-me-gozo-en-la-salvacion/og-bffb482c7b.jpg"
+  ]
+ },
+ "t50": {
+  "sig": "52b08e7259",
+  "files": [
+   "cancion/50-gozo-inefable/index.html",
+   "cancion/50-gozo-inefable/og-52b08e7259.jpg"
+  ]
+ },
+ "t51": {
+  "sig": "bd9f663161",
+  "files": [
+   "cancion/51-ten-piedad-de-mi-oh-dios/index.html",
+   "cancion/51-ten-piedad-de-mi-oh-dios/og-bd9f663161.jpg"
+  ]
+ },
+ "t52": {
+  "sig": "bb3356034f",
+  "files": [
+   "cancion/52-cristo-en-su-amor-me-guia/index.html",
+   "cancion/52-cristo-en-su-amor-me-guia/og-bb3356034f.jpg"
+  ]
+ },
+ "t53": {
+  "sig": "e54937011d",
+  "files": [
+   "cancion/53-hablemos-de-cristo/index.html",
+   "cancion/53-hablemos-de-cristo/og-e54937011d.jpg"
+  ]
+ },
+ "t54": {
+  "sig": "7dd5442a4b",
+  "files": [
+   "cancion/54-si-cristo-conmigo-va/index.html",
+   "cancion/54-si-cristo-conmigo-va/og-7dd5442a4b.jpg"
+  ]
+ },
+ "t55": {
+  "sig": "face56b5b2",
+  "files": [
+   "cancion/55-oh-que-regalo-precioso/index.html",
+   "cancion/55-oh-que-regalo-precioso/og-face56b5b2.jpg"
+  ]
+ },
+ "t55b": {
+  "sig": "e78d0caada",
+  "files": [
+   "cancion/55b-solamente-en-cristo/index.html",
+   "cancion/55b-solamente-en-cristo/og-e78d0caada.jpg"
+  ]
+ },
+ "t56": {
+  "sig": "e6d584aca2",
+  "files": [
+   "cancion/56-soldado-soy-de-cristo/index.html",
+   "cancion/56-soldado-soy-de-cristo/og-e6d584aca2.jpg"
+  ]
+ },
+ "t57": {
+  "sig": "f54dd6ff60",
+  "files": [
+   "cancion/57-soy-feliz-porque-soy-de-la-familia-de-dios/index.html",
+   "cancion/57-soy-feliz-porque-soy-de-la-familia-de-dios/og-f54dd6ff60.jpg"
+  ]
+ },
+ "t58": {
+  "sig": "f4d59d4f50",
+  "files": [
+   "cancion/58-grande-amor-sublime-eterno/index.html",
+   "cancion/58-grande-amor-sublime-eterno/og-f4d59d4f50.jpg"
+  ]
+ },
+ "t59": {
+  "sig": "86500e0982",
+  "files": [
+   "cancion/59-mi-vida-cambio/index.html",
+   "cancion/59-mi-vida-cambio/og-86500e0982.jpg"
+  ]
+ },
+ "t60": {
+  "sig": "bd5da68e3e",
+  "files": [
+   "cancion/60-en-jesucristo-ojo-pasar-a-d/index.html",
+   "cancion/60-en-jesucristo-ojo-pasar-a-d/og-bd5da68e3e.jpg"
+  ]
+ },
+ "t61": {
+  "sig": "38d7f2d93b",
+  "files": [
+   "cancion/61-oye-oh-dios-mi-clamor/index.html",
+   "cancion/61-oye-oh-dios-mi-clamor/og-38d7f2d93b.jpg"
+  ]
+ },
+ "t62": {
+  "sig": "810222a907",
+  "files": [
+   "cancion/62-bendito-es-el-varon/index.html",
+   "cancion/62-bendito-es-el-varon/og-810222a907.jpg"
+  ]
+ },
+ "t63": {
+  "sig": "e65bfb43dd",
+  "files": [
+   "cancion/63-escudrinemos-nuestros-caminos/index.html",
+   "cancion/63-escudrinemos-nuestros-caminos/og-e65bfb43dd.jpg"
+  ]
+ },
+ "t64": {
+  "sig": "b3818de582",
+  "files": [
+   "cancion/64-oh-que-salvador-es-mi-cristo/index.html",
+   "cancion/64-oh-que-salvador-es-mi-cristo/og-b3818de582.jpg"
+  ]
+ },
+ "t65": {
+  "sig": "2b2c89ec97",
+  "files": [
+   "cancion/65-rebosando-esta-mi-corazon/index.html",
+   "cancion/65-rebosando-esta-mi-corazon/og-2b2c89ec97.jpg"
+  ]
+ },
+ "t66": {
+  "sig": "e23a748c2d",
+  "files": [
+   "cancion/66-somos-uno-en-el-senor/index.html",
+   "cancion/66-somos-uno-en-el-senor/og-e23a748c2d.jpg"
+  ]
+ },
+ "t67": {
+  "sig": "02007c3543",
+  "files": [
+   "cancion/67-a-los-montes-con-fe-mirare/index.html",
+   "cancion/67-a-los-montes-con-fe-mirare/og-02007c3543.jpg"
+  ]
+ },
+ "t68": {
+  "sig": "0291acbc39",
+  "files": [
+   "cancion/68-cual-la-quietud-de-un-arroyo/index.html",
+   "cancion/68-cual-la-quietud-de-un-arroyo/og-0291acbc39.jpg"
+  ]
+ },
+ "t69": {
+  "sig": "69c40196f9",
+  "files": [
+   "cancion/69-si-pues-habeis-resucitado-con-cristo/index.html",
+   "cancion/69-si-pues-habeis-resucitado-con-cristo/og-69c40196f9.jpg"
+  ]
+ },
+ "t70": {
+  "sig": "34e8c9d755",
+  "files": [
+   "cancion/70-tu-eres-dios-eres-rey/index.html",
+   "cancion/70-tu-eres-dios-eres-rey/og-34e8c9d755.jpg"
+  ]
+ },
+ "t71": {
+  "sig": "1bb40f178e",
+  "files": [
+   "cancion/71-que-bueno-es-conocer/index.html",
+   "cancion/71-que-bueno-es-conocer/og-1bb40f178e.jpg"
+  ]
+ },
+ "t72": {
+  "sig": "c8b9f0d236",
+  "files": [
+   "cancion/72-cristo-es-mi-salvador/index.html",
+   "cancion/72-cristo-es-mi-salvador/og-c8b9f0d236.jpg"
+  ]
+ },
+ "t73": {
+  "sig": "e0cb76f2f0",
+  "files": [
+   "cancion/73-sobre-los-prados/index.html",
+   "cancion/73-sobre-los-prados/og-e0cb76f2f0.jpg"
+  ]
+ },
+ "t74": {
+  "sig": "f775d8af5e",
+  "files": [
+   "cancion/74-fuerte-dios-consolador/index.html",
+   "cancion/74-fuerte-dios-consolador/og-f775d8af5e.jpg"
+  ]
+ },
+ "t75": {
+  "sig": "2ea5ab25e9",
+  "files": [
+   "cancion/75-vivo-el/index.html",
+   "cancion/75-vivo-el/og-2ea5ab25e9.jpg"
+  ]
+ },
+ "t76": {
+  "sig": "ab17e6d221",
+  "files": [
+   "cancion/76-en-el-encuentro-plena-paz/index.html",
+   "cancion/76-en-el-encuentro-plena-paz/og-ab17e6d221.jpg"
+  ]
+ },
+ "t77": {
+  "sig": "6a5294c7e4",
+  "files": [
+   "cancion/77-nombre-sin-igual/index.html",
+   "cancion/77-nombre-sin-igual/og-6a5294c7e4.jpg"
+  ]
+ },
+ "t78": {
+  "sig": "00ecd63af3",
+  "files": [
+   "cancion/78-el-rey-de-amor-es-mi-pastor/index.html",
+   "cancion/78-el-rey-de-amor-es-mi-pastor/og-00ecd63af3.jpg"
+  ]
+ },
+ "t79": {
+  "sig": "7a45f32dd3",
+  "files": [
+   "cancion/79-me-alegrare-me-alegrare/index.html",
+   "cancion/79-me-alegrare-me-alegrare/og-7a45f32dd3.jpg"
+  ]
+ },
+ "t80": {
+  "sig": "70bb13c637",
+  "files": [
+   "cancion/80-soy-feliz-cuando-con-cristo-caminando-voy/index.html",
+   "cancion/80-soy-feliz-cuando-con-cristo-caminando-voy/og-70bb13c637.jpg"
+  ]
+ },
+ "t81": {
+  "sig": "9ec7d01c2c",
+  "files": [
+   "cancion/81-cristo-no-esta-muerto/index.html",
+   "cancion/81-cristo-no-esta-muerto/og-9ec7d01c2c.jpg"
+  ]
+ },
+ "t82": {
+  "sig": "4051fccbfe",
+  "files": [
+   "cancion/82-en-el-mas-alla/index.html",
+   "cancion/82-en-el-mas-alla/og-4051fccbfe.jpg"
+  ]
+ },
+ "t83": {
+  "sig": "cfdf49e581",
+  "files": [
+   "cancion/83-creo-en-ti-senor-y-te-alabo/index.html",
+   "cancion/83-creo-en-ti-senor-y-te-alabo/og-cfdf49e581.jpg"
+  ]
+ },
+ "t84": {
+  "sig": "5de76ffe99",
+  "files": [
+   "cancion/84-halle-la-paz-perfecta/index.html",
+   "cancion/84-halle-la-paz-perfecta/og-5de76ffe99.jpg"
+  ]
+ },
+ "t85": {
+  "sig": "c2acbdbbc0",
+  "files": [
+   "cancion/85-sublime-gracia/index.html",
+   "cancion/85-sublime-gracia/og-c2acbdbbc0.jpg"
+  ]
+ },
+ "t86": {
+  "sig": "239a4fb8b3",
+  "files": [
+   "cancion/86-tu-encenderas-mi-lampara/index.html",
+   "cancion/86-tu-encenderas-mi-lampara/og-239a4fb8b3.jpg"
+  ]
+ },
+ "t87": {
+  "sig": "8a909c4822",
+  "files": [
+   "cancion/87-no-me-pases-no-me-olvides/index.html",
+   "cancion/87-no-me-pases-no-me-olvides/og-8a909c4822.jpg"
+  ]
+ },
+ "t88": {
+  "sig": "c4fb637386",
+  "files": [
+   "cancion/88-puedo-confiar-en-el-senor/index.html",
+   "cancion/88-puedo-confiar-en-el-senor/og-c4fb637386.jpg"
+  ]
+ },
+ "t89": {
+  "sig": "250df7b3a4",
+  "files": [
+   "cancion/89-yo-vivo-senor-porque-tu-vives/index.html",
+   "cancion/89-yo-vivo-senor-porque-tu-vives/og-250df7b3a4.jpg"
+  ]
+ },
+ "t90": {
+  "sig": "08e9ff921e",
+  "files": [
+   "cancion/90-aquel-que-la-buena-obra-empezo/index.html",
+   "cancion/90-aquel-que-la-buena-obra-empezo/og-08e9ff921e.jpg"
+  ]
+ },
+ "t91": {
+  "sig": "e713502f2d",
+  "files": [
+   "cancion/91-el-que-habita-al-abrigo-de-dios/index.html",
+   "cancion/91-el-que-habita-al-abrigo-de-dios/og-e713502f2d.jpg"
+  ]
+ },
+ "t92": {
+  "sig": "a162319979",
+  "files": [
+   "cancion/92-que-bueno-es-alabarte-oh-jehova/index.html",
+   "cancion/92-que-bueno-es-alabarte-oh-jehova/og-a162319979.jpg"
+  ]
+ },
+ "t93": {
+  "sig": "09f83e5784",
+  "files": [
+   "cancion/93-ser-como-cristo/index.html",
+   "cancion/93-ser-como-cristo/og-09f83e5784.jpg"
+  ]
+ },
+ "t94": {
+  "sig": "d234ffa003",
+  "files": [
+   "cancion/94-ser-como-cristo/index.html",
+   "cancion/94-ser-como-cristo/og-d234ffa003.jpg"
+  ]
+ },
+ "t95": {
+  "sig": "ef813f3786",
+  "files": [
+   "cancion/95-yo-te-sirvo-porque-te-amo/index.html",
+   "cancion/95-yo-te-sirvo-porque-te-amo/og-ef813f3786.jpg"
+  ]
+ },
+ "t96": {
+  "sig": "92591a0ff5",
+  "files": [
+   "cancion/96-me-siento-feliz-y-dichoso/index.html",
+   "cancion/96-me-siento-feliz-y-dichoso/og-92591a0ff5.jpg"
+  ]
+ },
+ "t97": {
+  "sig": "5b8cbf20a9",
+  "files": [
+   "cancion/97-siempre-vencere/index.html",
+   "cancion/97-siempre-vencere/og-5b8cbf20a9.jpg"
+  ]
+ },
+ "t98": {
+  "sig": "70428ff262",
+  "files": [
+   "cancion/98-el-salvador-llamandonos-esta/index.html",
+   "cancion/98-el-salvador-llamandonos-esta/og-70428ff262.jpg"
+  ]
+ },
+ "t99": {
+  "sig": "e9eac3b4c4",
+  "files": [
+   "cancion/99-cristo-es-amor/index.html",
+   "cancion/99-cristo-es-amor/og-e9eac3b4c4.jpg"
+  ]
+ },
+ "t100a": {
+  "sig": "7834fea5ca",
+  "files": [
+   "cancion/100a-cantad-alegres-a-dios/index.html",
+   "cancion/100a-cantad-alegres-a-dios/og-7834fea5ca.jpg"
+  ]
+ },
+ "t100b": {
+  "sig": "ed213b1e11",
+  "files": [
+   "cancion/100b-cantad-alegres-al-senor/index.html",
+   "cancion/100b-cantad-alegres-al-senor/og-ed213b1e11.jpg"
+  ]
+ },
+ "t100c": {
+  "sig": "f4e4bc7610",
+  "files": [
+   "cancion/100c-cantad-cantad-alegres/index.html",
+   "cancion/100c-cantad-cantad-alegres/og-f4e4bc7610.jpg"
+  ]
+ },
+ "t101": {
+  "sig": "63ec13ae18",
+  "files": [
+   "cancion/101-marchad-oh-juventud/index.html",
+   "cancion/101-marchad-oh-juventud/og-63ec13ae18.jpg"
+  ]
+ },
+ "t102": {
+  "sig": "362151a087",
+  "files": [
+   "cancion/102-ver-su-faz-mi-alma-anhela/index.html",
+   "cancion/102-ver-su-faz-mi-alma-anhela/og-362151a087.jpg"
+  ]
+ },
+ "t103": {
+  "sig": "48d76dc8a8",
+  "files": [
+   "cancion/103-creo-en-dios/index.html",
+   "cancion/103-creo-en-dios/og-48d76dc8a8.jpg"
+  ]
+ },
+ "t104": {
+  "sig": "b283249f1f",
+  "files": [
+   "cancion/104-entregue-mi-vida-a-cristo/index.html",
+   "cancion/104-entregue-mi-vida-a-cristo/og-b283249f1f.jpg"
+  ]
+ },
+ "t105": {
+  "sig": "62514c66a1",
+  "files": [
+   "cancion/105-juntos-sintiendo-lo-mismo/index.html",
+   "cancion/105-juntos-sintiendo-lo-mismo/og-62514c66a1.jpg"
+  ]
+ },
+ "t106": {
+  "sig": "2d6fec86e6",
+  "files": [
+   "cancion/106-vencedor-sere/index.html",
+   "cancion/106-vencedor-sere/og-2d6fec86e6.jpg"
+  ]
+ },
+ "t107": {
+  "sig": "18e2e363a9",
+  "files": [
+   "cancion/107-cristo-es-la-roca-de-mi-salvacion/index.html",
+   "cancion/107-cristo-es-la-roca-de-mi-salvacion/og-18e2e363a9.jpg"
+  ]
+ },
+ "t108": {
+  "sig": "dc7c51c2f8",
+  "files": [
+   "cancion/108-tendre-manos-vacias-para-ti/index.html",
+   "cancion/108-tendre-manos-vacias-para-ti/og-dc7c51c2f8.jpg"
+  ]
+ },
+ "t109": {
+  "sig": "11fabd87b4",
+  "files": [
+   "cancion/109-que-glorioso-es-andar-con-el/index.html",
+   "cancion/109-que-glorioso-es-andar-con-el/og-11fabd87b4.jpg"
+  ]
+ },
+ "t110": {
+  "sig": "705621c264",
+  "files": [
+   "cancion/110-yo-se-que-cristo-siempre-me-ayudara/index.html",
+   "cancion/110-yo-se-que-cristo-siempre-me-ayudara/og-705621c264.jpg"
+  ]
+ },
+ "t111": {
+  "sig": "42c9e5e2a5",
+  "files": [
+   "cancion/111-cada-dia-con-cristo/index.html",
+   "cancion/111-cada-dia-con-cristo/og-42c9e5e2a5.jpg"
+  ]
+ },
+ "t112": {
+  "sig": "e70cd1045c",
+  "files": [
+   "cancion/112-la-biblia-dice-que-debo/index.html",
+   "cancion/112-la-biblia-dice-que-debo/og-e70cd1045c.jpg"
+  ]
+ },
+ "t113": {
+  "sig": "8ad2631cbb",
+  "files": [
+   "cancion/113-para-mi-el-vivir-es-cristo/index.html",
+   "cancion/113-para-mi-el-vivir-es-cristo/og-8ad2631cbb.jpg"
+  ]
+ },
+ "t114": {
+  "sig": "0f33f65212",
+  "files": [
+   "cancion/114-si-vivimos-para-el-vivimos/index.html",
+   "cancion/114-si-vivimos-para-el-vivimos/og-0f33f65212.jpg"
+  ]
+ },
+ "t115": {
+  "sig": "1c742421c9",
+  "files": [
+   "cancion/115-vivo-cada-dia-con-jesus/index.html",
+   "cancion/115-vivo-cada-dia-con-jesus/og-1c742421c9.jpg"
+  ]
+ },
+ "t116": {
+  "sig": "81697450ce",
+  "files": [
+   "cancion/116-tenme-brillando-senor/index.html",
+   "cancion/116-tenme-brillando-senor/og-81697450ce.jpg"
+  ]
+ },
+ "t117": {
+  "sig": "6ca69d2bb8",
+  "files": [
+   "cancion/117-alabad-a-jehova/index.html",
+   "cancion/117-alabad-a-jehova/og-6ca69d2bb8.jpg"
+  ]
+ },
+ "t118": {
+  "sig": "7c9300eb3f",
+  "files": [
+   "cancion/118-estad-siempre-gozosos/index.html",
+   "cancion/118-estad-siempre-gozosos/og-7c9300eb3f.jpg"
+  ]
+ },
+ "t119": {
+  "sig": "85146976cb",
+  "files": [
+   "cancion/119-cristo-anduvo-en-este-mundo/index.html",
+   "cancion/119-cristo-anduvo-en-este-mundo/og-85146976cb.jpg"
+  ]
+ },
+ "t120": {
+  "sig": "7f035f9475",
+  "files": [
+   "cancion/120-solo-el-poder-de-dios/index.html",
+   "cancion/120-solo-el-poder-de-dios/og-7f035f9475.jpg"
+  ]
+ },
+ "t121": {
+  "sig": "ab9dbbb8ed",
+  "files": [
+   "cancion/121-alzare-mis-ojos-a-los-montes/index.html",
+   "cancion/121-alzare-mis-ojos-a-los-montes/og-ab9dbbb8ed.jpg"
+  ]
+ },
+ "t122": {
+  "sig": "1a5c85972c",
+  "files": [
+   "cancion/122-toda-la-armadura/index.html",
+   "cancion/122-toda-la-armadura/og-1a5c85972c.jpg"
+  ]
+ },
+ "t123": {
+  "sig": "53f730d8e2",
+  "files": [
+   "cancion/123-quiero-alabarte/index.html",
+   "cancion/123-quiero-alabarte/og-53f730d8e2.jpg"
+  ]
+ },
+ "t124": {
+  "sig": "4c655e4e8e",
+  "files": [
+   "cancion/124-las-promesas-del-senor/index.html",
+   "cancion/124-las-promesas-del-senor/og-4c655e4e8e.jpg"
+  ]
+ },
+ "t125": {
+  "sig": "a1dfa0eac4",
+  "files": [
+   "cancion/125-mirarte-solo-a-ti-senor/index.html",
+   "cancion/125-mirarte-solo-a-ti-senor/og-a1dfa0eac4.jpg"
+  ]
+ },
+ "t126": {
+  "sig": "fec29eaab8",
+  "files": [
+   "cancion/126-del-pan-de-vida/index.html",
+   "cancion/126-del-pan-de-vida/og-fec29eaab8.jpg"
+  ]
+ },
+ "t127": {
+  "sig": "13af691a54",
+  "files": [
+   "cancion/127-paso-a-paso-sigo-a-cristo/index.html",
+   "cancion/127-paso-a-paso-sigo-a-cristo/og-13af691a54.jpg"
+  ]
+ },
+ "t128": {
+  "sig": "af55530e1d",
+  "files": [
+   "cancion/128-no-encuentro-un-lugar/index.html",
+   "cancion/128-no-encuentro-un-lugar/og-af55530e1d.jpg"
+  ]
+ },
+ "t129": {
+  "sig": "e56a1d5f18",
+  "files": [
+   "cancion/129-una-mirada-de-fe/index.html",
+   "cancion/129-una-mirada-de-fe/og-e56a1d5f18.jpg"
+  ]
+ },
+ "t130": {
+  "sig": "33b9bd0c0a",
+  "files": [
+   "cancion/130-roca-eterna/index.html",
+   "cancion/130-roca-eterna/og-33b9bd0c0a.jpg"
+  ]
+ },
+ "t131": {
+  "sig": "93bbac6252",
+  "files": [
+   "cancion/131-se-exalta-a-nuestro-dios/index.html",
+   "cancion/131-se-exalta-a-nuestro-dios/og-93bbac6252.jpg"
+  ]
+ },
+ "t132": {
+  "sig": "87b30e00dc",
+  "files": [
+   "cancion/132-en-la-tierra-habra-conocimiento/index.html",
+   "cancion/132-en-la-tierra-habra-conocimiento/og-87b30e00dc.jpg"
+  ]
+ },
+ "t133": {
+  "sig": "6612c8408c",
+  "files": [
+   "cancion/133-miren-que-bueno-es/index.html",
+   "cancion/133-miren-que-bueno-es/og-6612c8408c.jpg"
+  ]
+ },
+ "t134": {
+  "sig": "42dc8738f4",
+  "files": [
+   "cancion/134-bendigan-al-senor/index.html",
+   "cancion/134-bendigan-al-senor/og-42dc8738f4.jpg"
+  ]
+ },
+ "t135": {
+  "sig": "66b9b26912",
+  "files": [
+   "cancion/135-haz-lo-que-quieras-de-mi-senor/index.html",
+   "cancion/135-haz-lo-que-quieras-de-mi-senor/og-66b9b26912.jpg"
+  ]
+ },
+ "t136": {
+  "sig": "f2de4a70cd",
+  "files": [
+   "cancion/136-quiero-levantar-mis-manos-acordes-de-canzion/index.html",
+   "cancion/136-quiero-levantar-mis-manos-acordes-de-canzion/og-f2de4a70cd.jpg"
+  ]
+ },
+ "t137": {
+  "sig": "5c257e9968",
+  "files": [
+   "cancion/137-si-tu-hablas-con-dios/index.html",
+   "cancion/137-si-tu-hablas-con-dios/og-5c257e9968.jpg"
+  ]
+ },
+ "t138": {
+  "sig": "1ac96d0b92",
+  "files": [
+   "cancion/138-mas-el-dios-de-toda-gracia-acordes-de-canzion/index.html",
+   "cancion/138-mas-el-dios-de-toda-gracia-acordes-de-canzion/og-1ac96d0b92.jpg"
+  ]
+ },
+ "t139": {
+  "sig": "bea225527c",
+  "files": [
+   "cancion/139-mi-corazon-oh-examina-hoy/index.html",
+   "cancion/139-mi-corazon-oh-examina-hoy/og-bea225527c.jpg"
+  ]
+ },
+ "t140": {
+  "sig": "b3f76b543c",
+  "files": [
+   "cancion/140-del-amor-divino-quien-me-apartara/index.html",
+   "cancion/140-del-amor-divino-quien-me-apartara/og-b3f76b543c.jpg"
+  ]
+ },
+ "t141": {
+  "sig": "20e0668833",
+  "files": [
+   "cancion/141-senor-tu-me-llamas-por-mi-nombre/index.html",
+   "cancion/141-senor-tu-me-llamas-por-mi-nombre/og-20e0668833.jpg"
+  ]
+ },
+ "t142": {
+  "sig": "877d6a4cee",
+  "files": [
+   "cancion/142-cada-cosa-en-la-vida/index.html",
+   "cancion/142-cada-cosa-en-la-vida/og-877d6a4cee.jpg"
+  ]
+ },
+ "t143": {
+  "sig": "1f43b61047",
+  "files": [
+   "cancion/143-alto-escuchame/index.html",
+   "cancion/143-alto-escuchame/og-1f43b61047.jpg"
+  ]
+ },
+ "t144": {
+  "sig": "167a913651",
+  "files": [
+   "cancion/144-si-amas-a-dios-alegrate/index.html",
+   "cancion/144-si-amas-a-dios-alegrate/og-167a913651.jpg"
+  ]
+ },
+ "t145": {
+  "sig": "9f8d458f9f",
+  "files": [
+   "cancion/145-te-exaltare-mi-dios-mi-rey/index.html",
+   "cancion/145-te-exaltare-mi-dios-mi-rey/og-9f8d458f9f.jpg"
+  ]
+ },
+ "t146": {
+  "sig": "049e536f1a",
+  "files": [
+   "cancion/146-alaba-alma-mia-a-dios/index.html",
+   "cancion/146-alaba-alma-mia-a-dios/og-049e536f1a.jpg"
+  ]
+ },
+ "t147": {
+  "sig": "a489a5d8d0",
+  "files": [
+   "cancion/147-dios-un-camino-hara/index.html",
+   "cancion/147-dios-un-camino-hara/og-a489a5d8d0.jpg"
+  ]
+ },
+ "t148": {
+  "sig": "d19520b64f",
+  "files": [
+   "cancion/148-al-que-esta-sentado-en-el-trono/index.html",
+   "cancion/148-al-que-esta-sentado-en-el-trono/og-d19520b64f.jpg"
+  ]
+ },
+ "t149": {
+  "sig": "3add952e49",
+  "files": [
+   "cancion/149-soberano/index.html",
+   "cancion/149-soberano/og-3add952e49.jpg"
+  ]
+ },
+ "t150": {
+  "sig": "2c9d3801e6",
+  "files": [
+   "cancion/150-un-hombre-que-era-ciego/index.html",
+   "cancion/150-un-hombre-que-era-ciego/og-2c9d3801e6.jpg"
+  ]
+ },
+ "t151": {
+  "sig": "0b1e6ef63f",
+  "files": [
+   "cancion/151-escucha-senor-mi-oracion/index.html",
+   "cancion/151-escucha-senor-mi-oracion/og-0b1e6ef63f.jpg"
+  ]
+ },
+ "t152": {
+  "sig": "2fa3f8c9bc",
+  "files": [
+   "cancion/152-que-me-puede-dar-perdon/index.html",
+   "cancion/152-que-me-puede-dar-perdon/og-2fa3f8c9bc.jpg"
+  ]
+ },
+ "t153": {
+  "sig": "7f316f4d34",
+  "files": [
+   "cancion/153-haz-de-mi-una-ofrenda/index.html",
+   "cancion/153-haz-de-mi-una-ofrenda/og-7f316f4d34.jpg"
+  ]
+ },
+ "t154": {
+  "sig": "30ab614494",
+  "files": [
+   "cancion/154-mil-voces-para-celebrar/index.html",
+   "cancion/154-mil-voces-para-celebrar/og-30ab614494.jpg"
+  ]
+ },
+ "t155": {
+  "sig": "811a655908",
+  "files": [
+   "cancion/155-ensename-tu-camino-senor/index.html",
+   "cancion/155-ensename-tu-camino-senor/og-811a655908.jpg"
+  ]
+ },
+ "t156": {
+  "sig": "39683ec7d2",
+  "files": [
+   "cancion/156-de-gloria-en-gloria-te-vemos/index.html",
+   "cancion/156-de-gloria-en-gloria-te-vemos/og-39683ec7d2.jpg"
+  ]
+ },
+ "t157": {
+  "sig": "221a286988",
+  "files": [
+   "cancion/157-como-el-ciervo-busca-por-las-aguas/index.html",
+   "cancion/157-como-el-ciervo-busca-por-las-aguas/og-221a286988.jpg"
+  ]
+ },
+ "t158": {
+  "sig": "f99e9bd5be",
+  "files": [
+   "cancion/158-al-unico-que-es-digno-de-recibir/index.html",
+   "cancion/158-al-unico-que-es-digno-de-recibir/og-f99e9bd5be.jpg"
+  ]
+ },
+ "t159": {
+  "sig": "520832589e",
+  "files": [
+   "cancion/159-resucito/index.html",
+   "cancion/159-resucito/og-520832589e.jpg"
+  ]
+ },
+ "t160": {
+  "sig": "f3597387bd",
+  "files": [
+   "cancion/160-dios-esta-aqui/index.html",
+   "cancion/160-dios-esta-aqui/og-f3597387bd.jpg"
+  ]
+ },
+ "t161": {
+  "sig": "d8a8f87d24",
+  "files": [
+   "cancion/161-senor-quien-entrara-en-tu-santuario/index.html",
+   "cancion/161-senor-quien-entrara-en-tu-santuario/og-d8a8f87d24.jpg"
+  ]
+ },
+ "t162": {
+  "sig": "b4405df8d6",
+  "files": [
+   "cancion/162-el-senor-esta-en-medio-de-ti/index.html",
+   "cancion/162-el-senor-esta-en-medio-de-ti/og-b4405df8d6.jpg"
+  ]
+ },
+ "t163": {
+  "sig": "ccd7a31146",
+  "files": [
+   "cancion/163-cuan-grande-es-el/index.html",
+   "cancion/163-cuan-grande-es-el/og-ccd7a31146.jpg"
+  ]
+ },
+ "t164": {
+  "sig": "17ee21a77e",
+  "files": [
+   "cancion/164-te-amo-rey/index.html",
+   "cancion/164-te-amo-rey/og-17ee21a77e.jpg"
+  ]
+ },
+ "t165": {
+  "sig": "6a12d65f30",
+  "files": [
+   "cancion/165-jesucristo-es-la-luz-divina/index.html",
+   "cancion/165-jesucristo-es-la-luz-divina/og-6a12d65f30.jpg"
+  ]
+ },
+ "t166": {
+  "sig": "f44d68ffb8",
+  "files": [
+   "cancion/166-tu-fidelidad/index.html",
+   "cancion/166-tu-fidelidad/og-f44d68ffb8.jpg"
+  ]
+ },
+ "t167": {
+  "sig": "3824f274b3",
+  "files": [
+   "cancion/167-voy-al-cielo/index.html",
+   "cancion/167-voy-al-cielo/og-3824f274b3.jpg"
+  ]
+ },
+ "t168": {
+  "sig": "08e177e76a",
+  "files": [
+   "cancion/168-sagrado-es-el-amor/index.html",
+   "cancion/168-sagrado-es-el-amor/og-08e177e76a.jpg"
+  ]
+ },
+ "t169": {
+  "sig": "f7722f9b5b",
+  "files": [
+   "cancion/169-yo-te-alabare-senor/index.html",
+   "cancion/169-yo-te-alabare-senor/og-f7722f9b5b.jpg"
+  ]
+ },
+ "t170": {
+  "sig": "be25ae6d74",
+  "files": [
+   "cancion/170-roca-de-la-eternidad/index.html",
+   "cancion/170-roca-de-la-eternidad/og-be25ae6d74.jpg"
+  ]
+ },
+ "t171": {
+  "sig": "e9f41159a1",
+  "files": [
+   "cancion/171-emmanuel/index.html",
+   "cancion/171-emmanuel/og-e9f41159a1.jpg"
+  ]
+ },
+ "t172": {
+  "sig": "41e28d5ede",
+  "files": [
+   "cancion/172-el-brillo-de-este-mundo/index.html",
+   "cancion/172-el-brillo-de-este-mundo/og-41e28d5ede.jpg"
+  ]
+ },
+ "t173": {
+  "sig": "5d855220aa",
+  "files": [
+   "cancion/173-este-pueblo-que-has-formado/index.html",
+   "cancion/173-este-pueblo-que-has-formado/og-5d855220aa.jpg"
+  ]
+ },
+ "t174": {
+  "sig": "ab34ad928b",
+  "files": [
+   "cancion/174-regocijate-y-canta/index.html",
+   "cancion/174-regocijate-y-canta/og-ab34ad928b.jpg"
+  ]
+ },
+ "t175": {
+  "sig": "68a397e4ec",
+  "files": [
+   "cancion/175-me-guia-el/index.html",
+   "cancion/175-me-guia-el/og-68a397e4ec.jpg"
+  ]
+ },
+ "t176": {
+  "sig": "0926e475a1",
+  "files": [
+   "cancion/176-nos-reunimos-hoy-aqui/index.html",
+   "cancion/176-nos-reunimos-hoy-aqui/og-0926e475a1.jpg"
+  ]
+ },
+ "t177": {
+  "sig": "0e1a9f61ca",
+  "files": [
+   "cancion/177-con-mis-labios-y-mi-vida/index.html",
+   "cancion/177-con-mis-labios-y-mi-vida/og-0e1a9f61ca.jpg"
+  ]
+ },
+ "t178": {
+  "sig": "12144de05d",
+  "files": [
+   "cancion/178-firmes-y-adelante/index.html",
+   "cancion/178-firmes-y-adelante/og-12144de05d.jpg"
+  ]
+ },
+ "t179": {
+  "sig": "afcbc5bda5",
+  "files": [
+   "cancion/179-aquel-que-esta-en-jesus/index.html",
+   "cancion/179-aquel-que-esta-en-jesus/og-afcbc5bda5.jpg"
+  ]
+ },
+ "t180": {
+  "sig": "387bbe6fce",
+  "files": [
+   "cancion/180-si-dios-es-por-nosotros/index.html",
+   "cancion/180-si-dios-es-por-nosotros/og-387bbe6fce.jpg"
+  ]
+ },
+ "t181": {
+  "sig": "3fe2991f79",
+  "files": [
+   "cancion/181-alabadle/index.html",
+   "cancion/181-alabadle/og-3fe2991f79.jpg"
+  ]
+ },
+ "t182": {
+  "sig": "83b63ac5f8",
+  "files": [
+   "cancion/182-oi-bendita-historia/index.html",
+   "cancion/182-oi-bendita-historia/og-83b63ac5f8.jpg"
+  ]
+ },
+ "t183": {
+  "sig": "1127cf9198",
+  "files": [
+   "cancion/183-reina-jesus/index.html",
+   "cancion/183-reina-jesus/og-1127cf9198.jpg"
+  ]
+ },
+ "t184": {
+  "sig": "7a69ca9440",
+  "files": [
+   "cancion/184-ensename-a-hacer-tu-voluntad/index.html",
+   "cancion/184-ensename-a-hacer-tu-voluntad/og-7a69ca9440.jpg"
+  ]
+ },
+ "t185": {
+  "sig": "237321a6f3",
+  "files": [
+   "cancion/185-jehova-es-mi-luz-y-mi-salvacion/index.html",
+   "cancion/185-jehova-es-mi-luz-y-mi-salvacion/og-237321a6f3.jpg"
+  ]
+ },
+ "t186": {
+  "sig": "a7d92d823e",
+  "files": [
+   "cancion/186-mantos-y-palmas/index.html",
+   "cancion/186-mantos-y-palmas/og-a7d92d823e.jpg"
+  ]
+ },
+ "t187": {
+  "sig": "6fb39eb9af",
+  "files": [
+   "cancion/187-todos-deben-de-saber/index.html",
+   "cancion/187-todos-deben-de-saber/og-6fb39eb9af.jpg"
+  ]
+ },
+ "t188": {
+  "sig": "2cd13cde12",
+  "files": [
+   "cancion/188-majestad/index.html",
+   "cancion/188-majestad/og-2cd13cde12.jpg"
+  ]
+ },
+ "t189": {
+  "sig": "99df924782",
+  "files": [
+   "cancion/189-hay-un-problema/index.html",
+   "cancion/189-hay-un-problema/og-99df924782.jpg"
+  ]
+ },
+ "t190": {
+  "sig": "35b932e7b5",
+  "files": [
+   "cancion/190-todo-es-nuevo/index.html",
+   "cancion/190-todo-es-nuevo/og-35b932e7b5.jpg"
+  ]
+ },
+ "t191": {
+  "sig": "d25f12331c",
+  "files": [
+   "cancion/191-viva-el-evangelio-del-amor/index.html",
+   "cancion/191-viva-el-evangelio-del-amor/og-d25f12331c.jpg"
+  ]
+ },
+ "t192": {
+  "sig": "44e70a5656",
+  "files": [
+   "cancion/192-todo-es-posible-si-puedes-creer/index.html",
+   "cancion/192-todo-es-posible-si-puedes-creer/og-44e70a5656.jpg"
+  ]
+ },
+ "t193": {
+  "sig": "cba969c69e",
+  "files": [
+   "cancion/193-si-yo-soy-feliz/index.html",
+   "cancion/193-si-yo-soy-feliz/og-cba969c69e.jpg"
+  ]
+ },
+ "t194": {
+  "sig": "60b3e545f9",
+  "files": [
+   "cancion/194-fija-tus-ojos-en-cristo/index.html",
+   "cancion/194-fija-tus-ojos-en-cristo/og-60b3e545f9.jpg"
+  ]
+ },
+ "t195": {
+  "sig": "d4270288f4",
+  "files": [
+   "cancion/195-buscad-primero-el-reino-de-dios/index.html",
+   "cancion/195-buscad-primero-el-reino-de-dios/og-d4270288f4.jpg"
+  ]
+ },
+ "t196": {
+  "sig": "fa6cfd072c",
+  "files": [
+   "cancion/196-alza-tus-ojos-y-mira/index.html",
+   "cancion/196-alza-tus-ojos-y-mira/og-fa6cfd072c.jpg"
+  ]
+ },
+ "t197": {
+  "sig": "67e782c194",
+  "files": [
+   "cancion/197-cuan-gloriosa-sera-la-manana/index.html",
+   "cancion/197-cuan-gloriosa-sera-la-manana/og-67e782c194.jpg"
+  ]
+ },
+ "t198": {
+  "sig": "bbe5801cb8",
+  "files": [
+   "cancion/198-un-encuentro-feliz/index.html",
+   "cancion/198-un-encuentro-feliz/og-bbe5801cb8.jpg"
+  ]
+ },
+ "t199": {
+  "sig": "f99208c410",
+  "files": [
+   "cancion/199-yo-quiero-mas-y-mas-de-cristo/index.html",
+   "cancion/199-yo-quiero-mas-y-mas-de-cristo/og-f99208c410.jpg"
+  ]
+ },
+ "t200": {
+  "sig": "741ae861a6",
+  "files": [
+   "cancion/200-g/index.html",
+   "cancion/200-g/og-741ae861a6.jpg"
+  ]
+ },
+ "t201": {
+  "sig": "dea4b3841d",
+  "files": [
+   "cancion/201-en-ti-confia-mi-corazon/index.html",
+   "cancion/201-en-ti-confia-mi-corazon/og-dea4b3841d.jpg"
+  ]
+ },
+ "t202": {
+  "sig": "9d3dacce75",
+  "files": [
+   "cancion/202-no-se-puede-expresar/index.html",
+   "cancion/202-no-se-puede-expresar/og-9d3dacce75.jpg"
+  ]
+ },
+ "t203": {
+  "sig": "5c78fa72a1",
+  "files": [
+   "cancion/203-porque-tu-eres-bueno/index.html",
+   "cancion/203-porque-tu-eres-bueno/og-5c78fa72a1.jpg"
+  ]
+ },
+ "t204": {
+  "sig": "332213b76a",
+  "files": [
+   "cancion/204-la-historia-de-cristo-diremos/index.html",
+   "cancion/204-la-historia-de-cristo-diremos/og-332213b76a.jpg"
+  ]
+ },
+ "t205": {
+  "sig": "00a426165e",
+  "files": [
+   "cancion/205-oh-senor-ya-se-abrieron-las-puertas/index.html",
+   "cancion/205-oh-senor-ya-se-abrieron-las-puertas/og-00a426165e.jpg"
+  ]
+ },
+ "t206": {
+  "sig": "9fb29f5d47",
+  "files": [
+   "cancion/206-porque-para-siempre-dios-tu-misericordia-es/index.html",
+   "cancion/206-porque-para-siempre-dios-tu-misericordia-es/og-9fb29f5d47.jpg"
+  ]
+ },
+ "t207": {
+  "sig": "8575959d11",
+  "files": [
+   "cancion/207-oh-cuan-dulce-es-fiar-en-cristo/index.html",
+   "cancion/207-oh-cuan-dulce-es-fiar-en-cristo/og-8575959d11.jpg"
+  ]
+ },
+ "t208": {
+  "sig": "6b4ec8ea23",
+  "files": [
+   "cancion/208-sin-cristo-no-tengo-nada/index.html",
+   "cancion/208-sin-cristo-no-tengo-nada/og-6b4ec8ea23.jpg"
+  ]
+ },
+ "t209": {
+  "sig": "be3e28e8b7",
+  "files": [
+   "cancion/209-estamos-reunidos-aqui-senor/index.html",
+   "cancion/209-estamos-reunidos-aqui-senor/og-be3e28e8b7.jpg"
+  ]
+ },
+ "t210": {
+  "sig": "e8a5a3adb3",
+  "files": [
+   "cancion/210-al-cristo-vivo-sirvo/index.html",
+   "cancion/210-al-cristo-vivo-sirvo/og-e8a5a3adb3.jpg"
+  ]
+ },
+ "t211": {
+  "sig": "3aba202bb5",
+  "files": [
+   "cancion/211-cuan-bello-es-el-senor/index.html",
+   "cancion/211-cuan-bello-es-el-senor/og-3aba202bb5.jpg"
+  ]
+ },
+ "t212": {
+  "sig": "2009c3d366",
+  "files": [
+   "cancion/212-obrando-tu-quien-impedira/index.html",
+   "cancion/212-obrando-tu-quien-impedira/og-2009c3d366.jpg"
+  ]
+ },
+ "t213": {
+  "sig": "b0fa01fd5f",
+  "files": [
+   "cancion/213-oh-ven/index.html",
+   "cancion/213-oh-ven/og-b0fa01fd5f.jpg"
+  ]
+ },
+ "t214": {
+  "sig": "c526c45463",
+  "files": [
+   "cancion/214-cristo-te-exalto/index.html",
+   "cancion/214-cristo-te-exalto/og-c526c45463.jpg"
+  ]
+ },
+ "t215": {
+  "sig": "e454bd612c",
+  "files": [
+   "cancion/215-te-exaltamos-sobre-un-trono-de-alabanza/index.html",
+   "cancion/215-te-exaltamos-sobre-un-trono-de-alabanza/og-e454bd612c.jpg"
+  ]
+ },
+ "t216": {
+  "sig": "7fb2cbfe5d",
+  "files": [
+   "cancion/216-oh-dios-revelame-tu-voluntad/index.html",
+   "cancion/216-oh-dios-revelame-tu-voluntad/og-7fb2cbfe5d.jpg"
+  ]
+ },
+ "t217": {
+  "sig": "7a70b3fcc9",
+  "files": [
+   "cancion/217-descanso-en-ti/index.html",
+   "cancion/217-descanso-en-ti/og-7a70b3fcc9.jpg"
+  ]
+ },
+ "t218": {
+  "sig": "a9854fdc69",
+  "files": [
+   "cancion/218-venimos-ante-ti-senor/index.html",
+   "cancion/218-venimos-ante-ti-senor/og-a9854fdc69.jpg"
+  ]
+ },
+ "t219": {
+  "sig": "1d1193b458",
+  "files": [
+   "cancion/219-en-mi-maldad-busque-a-jesus/index.html",
+   "cancion/219-en-mi-maldad-busque-a-jesus/og-1d1193b458.jpg"
+  ]
+ },
+ "t220": {
+  "sig": "6cfa572935",
+  "files": [
+   "cancion/220-maravilloso-dios/index.html",
+   "cancion/220-maravilloso-dios/og-6cfa572935.jpg"
+  ]
+ },
+ "t221": {
+  "sig": "c1f13b9e3f",
+  "files": [
+   "cancion/221-perder-los-bienes/index.html",
+   "cancion/221-perder-los-bienes/og-c1f13b9e3f.jpg"
+  ]
+ },
+ "t222": {
+  "sig": "d638ae5619",
+  "files": [
+   "cancion/222-si-sediento-estas-de-paz/index.html",
+   "cancion/222-si-sediento-estas-de-paz/og-d638ae5619.jpg"
+  ]
+ },
+ "t223": {
+  "sig": "f85a127a4d",
+  "files": [
+   "cancion/223-cuando-cristo-vino-a-mi-corazon/index.html",
+   "cancion/223-cuando-cristo-vino-a-mi-corazon/og-f85a127a4d.jpg"
+  ]
+ },
+ "t224": {
+  "sig": "c1233e23e4",
+  "files": [
+   "cancion/224-donde-se-unen-dos-caminos/index.html",
+   "cancion/224-donde-se-unen-dos-caminos/og-c1233e23e4.jpg"
+  ]
+ },
+ "t225": {
+  "sig": "e464c9d0cd",
+  "files": [
+   "cancion/225-este-canto-mio/index.html",
+   "cancion/225-este-canto-mio/og-e464c9d0cd.jpg"
+  ]
+ },
+ "t226": {
+  "sig": "59ef7063d1",
+  "files": [
+   "cancion/226-me-hace-bien-cada-vez/index.html",
+   "cancion/226-me-hace-bien-cada-vez/og-59ef7063d1.jpg"
+  ]
+ },
+ "t227": {
+  "sig": "41048ea088",
+  "files": [
+   "cancion/227-es-jesus-el-mejor-amigo/index.html",
+   "cancion/227-es-jesus-el-mejor-amigo/og-41048ea088.jpg"
+  ]
+ },
+ "t228": {
+  "sig": "7c94259635",
+  "files": [
+   "cancion/228-marcho-en-la-clara-luz/index.html",
+   "cancion/228-marcho-en-la-clara-luz/og-7c94259635.jpg"
+  ]
+ },
+ "t229": {
+  "sig": "67e17b55e7",
+  "files": [
+   "cancion/229-estoy-convencido-de-que-nada-podra/index.html",
+   "cancion/229-estoy-convencido-de-que-nada-podra/og-67e17b55e7.jpg"
+  ]
+ },
+ "t230": {
+  "sig": "7ff8a6653b",
+  "files": [
+   "cancion/230-la-alegria-esta-en-el-corazon/index.html",
+   "cancion/230-la-alegria-esta-en-el-corazon/og-7ff8a6653b.jpg"
+  ]
+ },
+ "t231": {
+  "sig": "77e7159b3c",
+  "files": [
+   "cancion/231-hay-alegria-en-mi-corazon/index.html",
+   "cancion/231-hay-alegria-en-mi-corazon/og-77e7159b3c.jpg"
+  ]
+ },
+ "t232": {
+  "sig": "f2fadac6ca",
+  "files": [
+   "cancion/232-cada-dia-me-dirige/index.html",
+   "cancion/232-cada-dia-me-dirige/og-f2fadac6ca.jpg"
+  ]
+ },
+ "t233": {
+  "sig": "dc2f52f754",
+  "files": [
+   "cancion/233-el-nombre-de-jesus-es-dulce/index.html",
+   "cancion/233-el-nombre-de-jesus-es-dulce/og-dc2f52f754.jpg"
+  ]
+ },
+ "t234": {
+  "sig": "b55b3369f8",
+  "files": [
+   "cancion/234-hay-cosas-que-yo-no-comprendo/index.html",
+   "cancion/234-hay-cosas-que-yo-no-comprendo/og-b55b3369f8.jpg"
+  ]
+ },
+ "t235": {
+  "sig": "6163e64a39",
+  "files": [
+   "cancion/235-entra-en-la-presencia-del-senor/index.html",
+   "cancion/235-entra-en-la-presencia-del-senor/og-6163e64a39.jpg"
+  ]
+ },
+ "t236": {
+  "sig": "bbc95a7e83",
+  "files": [
+   "cancion/236-mi-cancion-es-alabanza/index.html",
+   "cancion/236-mi-cancion-es-alabanza/og-bbc95a7e83.jpg"
+  ]
+ },
+ "t237": {
+  "sig": "c03435afca",
+  "files": [
+   "cancion/237-padre-del-cielo-te-adoramos/index.html",
+   "cancion/237-padre-del-cielo-te-adoramos/og-c03435afca.jpg"
+  ]
+ },
+ "t238": {
+  "sig": "bd3d8e68d1",
+  "files": [
+   "cancion/238-dijo-el-necio-en-su-corazon/index.html",
+   "cancion/238-dijo-el-necio-en-su-corazon/og-bd3d8e68d1.jpg"
+  ]
+ },
+ "t239": {
+  "sig": "478c59acec",
+  "files": [
+   "cancion/239-tu-amor-por-mi/index.html",
+   "cancion/239-tu-amor-por-mi/og-478c59acec.jpg"
+  ]
+ },
+ "t240": {
+  "sig": "84eea6efad",
+  "files": [
+   "cancion/240-bendice-alma-mia-al-senor/index.html",
+   "cancion/240-bendice-alma-mia-al-senor/og-84eea6efad.jpg"
+  ]
+ },
+ "t241": {
+  "sig": "a587810cf5",
+  "files": [
+   "cancion/241-renuevame/index.html",
+   "cancion/241-renuevame/og-a587810cf5.jpg"
+  ]
+ },
+ "t242": {
+  "sig": "266d9ff738",
+  "files": [
+   "cancion/242-al-estar-en-la-presencia/index.html",
+   "cancion/242-al-estar-en-la-presencia/og-266d9ff738.jpg"
+  ]
+ },
+ "t243": {
+  "sig": "516b7bde08",
+  "files": [
+   "cancion/243-a-ti-cantamos-la-gloria/index.html",
+   "cancion/243-a-ti-cantamos-la-gloria/og-516b7bde08.jpg"
+  ]
+ },
+ "t244": {
+  "sig": "540dc044fb",
+  "files": [
+   "cancion/244-tu-habitas-en-la-alabanza/index.html",
+   "cancion/244-tu-habitas-en-la-alabanza/og-540dc044fb.jpg"
+  ]
+ },
+ "t245": {
+  "sig": "d6c36b7a79",
+  "files": [
+   "cancion/245-en-un-mundo-que-se-encuentra-en-guerra/index.html",
+   "cancion/245-en-un-mundo-que-se-encuentra-en-guerra/og-d6c36b7a79.jpg"
+  ]
+ },
+ "t246": {
+  "sig": "a5be1ca4a8",
+  "files": [
+   "cancion/246-yo-te-alabo/index.html",
+   "cancion/246-yo-te-alabo/og-a5be1ca4a8.jpg"
+  ]
+ },
+ "t247": {
+  "sig": "195d1b7105",
+  "files": [
+   "cancion/247-quiero-amarte-de-corazon/index.html",
+   "cancion/247-quiero-amarte-de-corazon/og-195d1b7105.jpg"
+  ]
+ },
+ "t248": {
+  "sig": "11b7d28a67",
+  "files": [
+   "cancion/248-tu-nombre-levantare/index.html",
+   "cancion/248-tu-nombre-levantare/og-11b7d28a67.jpg"
+  ]
+ },
+ "t249": {
+  "sig": "804e51f6e9",
+  "files": [
+   "cancion/249-alzare-mis-ojos-a-los-montes/index.html",
+   "cancion/249-alzare-mis-ojos-a-los-montes/og-804e51f6e9.jpg"
+  ]
+ },
+ "t250": {
+  "sig": "6e1a93aefe",
+  "files": [
+   "cancion/250-eres-tu-la-unica-razon/index.html",
+   "cancion/250-eres-tu-la-unica-razon/og-6e1a93aefe.jpg"
+  ]
+ },
+ "t251": {
+  "sig": "6c716eb5d0",
+  "files": [
+   "cancion/251-cantare-al-senor/index.html",
+   "cancion/251-cantare-al-senor/og-6c716eb5d0.jpg"
+  ]
+ },
+ "t252": {
+  "sig": "e23a517634",
+  "files": [
+   "cancion/252-yo-solo-quiero-estar-donde-tu-estas/index.html",
+   "cancion/252-yo-solo-quiero-estar-donde-tu-estas/og-e23a517634.jpg"
+  ]
+ },
+ "t253": {
+  "sig": "04d9793797",
+  "files": [
+   "cancion/253-hay-una-fuente-en-mi/index.html",
+   "cancion/253-hay-una-fuente-en-mi/og-04d9793797.jpg"
+  ]
+ },
+ "t254": {
+  "sig": "d1c099ec55",
+  "files": [
+   "cancion/254-me-ha-mostrado-el-senor/index.html",
+   "cancion/254-me-ha-mostrado-el-senor/og-d1c099ec55.jpg"
+  ]
+ },
+ "t255": {
+  "sig": "0680698096",
+  "files": [
+   "cancion/255-a-jehova-cantare-en-mi-vida/index.html",
+   "cancion/255-a-jehova-cantare-en-mi-vida/og-0680698096.jpg"
+  ]
+ },
+ "t256": {
+  "sig": "67f1bd4ccb",
+  "files": [
+   "cancion/256-a-ti-atribuimos-la-gloria/index.html",
+   "cancion/256-a-ti-atribuimos-la-gloria/og-67f1bd4ccb.jpg"
+  ]
+ },
+ "t257": {
+  "sig": "f0d4b662f5",
+  "files": [
+   "cancion/257-humillense-en-la-presencia-del-senor/index.html",
+   "cancion/257-humillense-en-la-presencia-del-senor/og-f0d4b662f5.jpg"
+  ]
+ },
+ "t258": {
+  "sig": "7afe5e9e8a",
+  "files": [
+   "cancion/258-como-el-ciervo-brama-por-las-aguas/index.html",
+   "cancion/258-como-el-ciervo-brama-por-las-aguas/og-7afe5e9e8a.jpg"
+  ]
+ },
+ "t259": {
+  "sig": "b00bd53623",
+  "files": [
+   "cancion/259-la-unica-razon/index.html",
+   "cancion/259-la-unica-razon/og-b00bd53623.jpg"
+  ]
+ },
+ "t260": {
+  "sig": "376aeee381",
+  "files": [
+   "cancion/260-somos-el-pueblo-de-dios/index.html",
+   "cancion/260-somos-el-pueblo-de-dios/og-376aeee381.jpg"
+  ]
+ },
+ "t261": {
+  "sig": "170cd8ded0",
+  "files": [
+   "cancion/261-estoy-en-el-camino/index.html",
+   "cancion/261-estoy-en-el-camino/og-170cd8ded0.jpg"
+  ]
+ },
+ "t262": {
+  "sig": "c7936c59ec",
+  "files": [
+   "cancion/262-dad-gracias-de-todo-corazon-estilo-country-lento/index.html",
+   "cancion/262-dad-gracias-de-todo-corazon-estilo-country-lento/og-c7936c59ec.jpg"
+  ]
+ },
+ "t263": {
+  "sig": "f3e61f8c16",
+  "files": [
+   "cancion/263-tal-como-soy-senor/index.html",
+   "cancion/263-tal-como-soy-senor/og-f3e61f8c16.jpg"
+  ]
+ },
+ "t264": {
+  "sig": "e1bb9b3f2c",
+  "files": [
+   "cancion/264-cielo-es-un-precioso-lugar/index.html",
+   "cancion/264-cielo-es-un-precioso-lugar/og-e1bb9b3f2c.jpg"
+  ]
+ },
+ "t265": {
+  "sig": "5955d98564",
+  "files": [
+   "cancion/265-senor-tu-me-salvaste/index.html",
+   "cancion/265-senor-tu-me-salvaste/og-5955d98564.jpg"
+  ]
+ },
+ "t266": {
+  "sig": "e4545c2077",
+  "files": [
+   "cancion/266-siempre-te-alabare/index.html",
+   "cancion/266-siempre-te-alabare/og-e4545c2077.jpg"
+  ]
+ },
+ "t267": {
+  "sig": "89aec98d30",
+  "files": [
+   "cancion/267-como-el-relampago/index.html",
+   "cancion/267-como-el-relampago/og-89aec98d30.jpg"
+  ]
+ },
+ "t268": {
+  "sig": "909f1fe77a",
+  "files": [
+   "cancion/268-enciende-una-luz/index.html",
+   "cancion/268-enciende-una-luz/og-909f1fe77a.jpg"
+  ]
+ },
+ "t269": {
+  "sig": "59259bf22f",
+  "files": [
+   "cancion/269-aqui-estoy-en-tu-presencia/index.html",
+   "cancion/269-aqui-estoy-en-tu-presencia/og-59259bf22f.jpg"
+  ]
+ },
+ "t270": {
+  "sig": "1c37025696",
+  "files": [
+   "cancion/270-jehova-es-mi-pastor/index.html",
+   "cancion/270-jehova-es-mi-pastor/og-1c37025696.jpg"
+  ]
+ },
+ "t271": {
+  "sig": "5434ec5566",
+  "files": [
+   "cancion/271-me-gozare/index.html",
+   "cancion/271-me-gozare/og-5434ec5566.jpg"
+  ]
+ },
+ "t272": {
+  "sig": "f09befc877",
+  "files": [
+   "cancion/272-dulce-refugio/index.html",
+   "cancion/272-dulce-refugio/og-f09befc877.jpg"
+  ]
+ },
+ "t273": {
+  "sig": "554c635c1d",
+  "files": [
+   "cancion/273-luz-de-mi-vida/index.html",
+   "cancion/273-luz-de-mi-vida/og-554c635c1d.jpg"
+  ]
+ },
+ "t274": {
+  "sig": "08acd14698",
+  "files": [
+   "cancion/274-mi-pensamiento-eres-tu/index.html",
+   "cancion/274-mi-pensamiento-eres-tu/og-08acd14698.jpg"
+  ]
+ },
+ "t275": {
+  "sig": "705f7d0019",
+  "files": [
+   "cancion/275-por-mucho-tiempo-busque/index.html",
+   "cancion/275-por-mucho-tiempo-busque/og-705f7d0019.jpg"
+  ]
+ },
+ "t276": {
+  "sig": "c3e3fdb885",
+  "files": [
+   "cancion/276-este-es-mi-deseo/index.html",
+   "cancion/276-este-es-mi-deseo/og-c3e3fdb885.jpg"
+  ]
+ },
+ "t277": {
+  "sig": "91ec13e5d5",
+  "files": [
+   "cancion/277-jesus-amado-de-mi-alma/index.html",
+   "cancion/277-jesus-amado-de-mi-alma/og-91ec13e5d5.jpg"
+  ]
+ },
+ "t278": {
+  "sig": "0b5398f938",
+  "files": [
+   "cancion/278-te-alabaran-oh-jehova/index.html",
+   "cancion/278-te-alabaran-oh-jehova/og-0b5398f938.jpg"
+  ]
+ },
+ "t279": {
+  "sig": "d0449bff04",
+  "files": [
+   "cancion/279-el-que-habita-al-abrigo-de-dios-vivira-eternamente/index.html",
+   "cancion/279-el-que-habita-al-abrigo-de-dios-vivira-eternamente/og-d0449bff04.jpg"
+  ]
+ },
+ "t280": {
+  "sig": "53b14e1c04",
+  "files": [
+   "cancion/280-bueno-es-alabar-oh-senor/index.html",
+   "cancion/280-bueno-es-alabar-oh-senor/og-53b14e1c04.jpg"
+  ]
+ },
+ "t281": {
+  "sig": "9c17745874",
+  "files": [
+   "cancion/281-por-un-momento-en-tu-presencia/index.html",
+   "cancion/281-por-un-momento-en-tu-presencia/og-9c17745874.jpg"
+  ]
+ },
+ "t282": {
+  "sig": "757080d4a7",
+  "files": [
+   "cancion/282-tengo-un-perfume/index.html",
+   "cancion/282-tengo-un-perfume/og-757080d4a7.jpg"
+  ]
+ },
+ "t283": {
+  "sig": "bb54845aa2",
+  "files": [
+   "cancion/283-sobre-todo-poder-y-rey/index.html",
+   "cancion/283-sobre-todo-poder-y-rey/og-bb54845aa2.jpg"
+  ]
+ },
+ "t284": {
+  "sig": "a5a75a6037",
+  "files": [
+   "cancion/284-la-tierra-esta-llena/index.html",
+   "cancion/284-la-tierra-esta-llena/og-a5a75a6037.jpg"
+  ]
+ },
+ "t285": {
+  "sig": "dc7773bd15",
+  "files": [
+   "cancion/285-bueno-es-dios/index.html",
+   "cancion/285-bueno-es-dios/og-dc7773bd15.jpg"
+  ]
+ },
+ "t286": {
+  "sig": "2998eda9bf",
+  "files": [
+   "cancion/286-jesus-senor-de-la-creacion/index.html",
+   "cancion/286-jesus-senor-de-la-creacion/og-2998eda9bf.jpg"
+  ]
+ },
+ "t287": {
+  "sig": "d1237d10be",
+  "files": [
+   "cancion/287-te-vengo-a-decir/index.html",
+   "cancion/287-te-vengo-a-decir/og-d1237d10be.jpg"
+  ]
+ },
+ "t288": {
+  "sig": "b672a32fb6",
+  "files": [
+   "cancion/288-porque-tu-eres-el-gozo-de-mi-corazon/index.html",
+   "cancion/288-porque-tu-eres-el-gozo-de-mi-corazon/og-b672a32fb6.jpg"
+  ]
+ },
+ "t289": {
+  "sig": "e2c1b5b600",
+  "files": [
+   "cancion/289-por-las-llagas-de-jesus/index.html",
+   "cancion/289-por-las-llagas-de-jesus/og-e2c1b5b600.jpg"
+  ]
+ },
+ "t290": {
+  "sig": "3bfce38452",
+  "files": [
+   "cancion/290-jesus-vendra/index.html",
+   "cancion/290-jesus-vendra/og-3bfce38452.jpg"
+  ]
+ },
+ "t291": {
+  "sig": "765b32af78",
+  "files": [
+   "cancion/291-a-sus-pies/index.html",
+   "cancion/291-a-sus-pies/og-765b32af78.jpg"
+  ]
+ },
+ "t292": {
+  "sig": "e3de20f69e",
+  "files": [
+   "cancion/292-tu-dulce-amor/index.html",
+   "cancion/292-tu-dulce-amor/og-e3de20f69e.jpg"
+  ]
+ },
+ "t293": {
+  "sig": "3a3dcfca69",
+  "files": [
+   "cancion/293-es-exaltado/index.html",
+   "cancion/293-es-exaltado/og-3a3dcfca69.jpg"
+  ]
+ },
+ "t294": {
+  "sig": "6a3705f814",
+  "files": [
+   "cancion/294-mi-cristo-mi-rey/index.html",
+   "cancion/294-mi-cristo-mi-rey/og-6a3705f814.jpg"
+  ]
+ },
+ "t295": {
+  "sig": "3a34e0c1e5",
+  "files": [
+   "cancion/295-quien-nos-separara-del-amor/index.html",
+   "cancion/295-quien-nos-separara-del-amor/og-3a34e0c1e5.jpg"
+  ]
+ },
+ "t296": {
+  "sig": "176c90ea4c",
+  "files": [
+   "cancion/296-tu-eres-mi-respirar/index.html",
+   "cancion/296-tu-eres-mi-respirar/og-176c90ea4c.jpg"
+  ]
+ },
+ "t297": {
+  "sig": "341e4377d0",
+  "files": [
+   "cancion/297-grandioso-es-nuestro-dios/index.html",
+   "cancion/297-grandioso-es-nuestro-dios/og-341e4377d0.jpg"
+  ]
+ },
+ "t298": {
+  "sig": "5d385cf8ff",
+  "files": [
+   "cancion/298-cuando-flaquea-mi-fe/index.html",
+   "cancion/298-cuando-flaquea-mi-fe/og-5d385cf8ff.jpg"
+  ]
+ },
+ "t299": {
+  "sig": "3bb9bb689f",
+  "files": [
+   "cancion/299-confio-en-ti/index.html",
+   "cancion/299-confio-en-ti/og-3bb9bb689f.jpg"
+  ]
+ },
+ "t300": {
+  "sig": "478ed3206f",
+  "files": [
+   "cancion/300-traemos-hoy-ante-tu-altar/index.html",
+   "cancion/300-traemos-hoy-ante-tu-altar/og-478ed3206f.jpg"
+  ]
+ },
+ "t301": {
+  "sig": "78c086f609",
+  "files": [
+   "cancion/301-tu-estas-aqui/index.html",
+   "cancion/301-tu-estas-aqui/og-78c086f609.jpg"
+  ]
+ },
+ "t302": {
+  "sig": "b36e62e0eb",
+  "files": [
+   "cancion/302-gracias-por-la-cruz/index.html",
+   "cancion/302-gracias-por-la-cruz/og-b36e62e0eb.jpg"
+  ]
+ },
+ "t303": {
+  "sig": "fe5065b904",
+  "files": [
+   "cancion/303-conozco-que-todo-lo-puedes/index.html",
+   "cancion/303-conozco-que-todo-lo-puedes/og-fe5065b904.jpg"
+  ]
+ },
+ "t304": {
+  "sig": "b6a40c5d9a",
+  "files": [
+   "cancion/304-he-decidido-seguir-a-cristo/index.html",
+   "cancion/304-he-decidido-seguir-a-cristo/og-b6a40c5d9a.jpg"
+  ]
+ },
+ "t305": {
+  "sig": "0464e318f0",
+  "files": [
+   "cancion/305-hay-libertad/index.html",
+   "cancion/305-hay-libertad/og-0464e318f0.jpg"
+  ]
+ },
+ "t306": {
+  "sig": "33fa5ed141",
+  "files": [
+   "cancion/306-pertenezco-a-ti-senor-jesus/index.html",
+   "cancion/306-pertenezco-a-ti-senor-jesus/og-33fa5ed141.jpg"
+  ]
+ },
+ "t112-2": {
+  "sig": "90c0260fec",
+  "files": [
+   "cancion/112-si-paz-cual-un-rio/index.html",
+   "cancion/112-si-paz-cual-un-rio/og-90c0260fec.jpg"
+  ]
+ },
+ "t203-2": {
+  "sig": "16790e5978",
+  "files": [
+   "cancion/203-id-por-el-mundo/index.html",
+   "cancion/203-id-por-el-mundo/og-16790e5978.jpg"
+  ]
+ },
+ "t236-2": {
+  "sig": "4b9f3a0123",
+  "files": [
+   "cancion/236-a-cristo-coronad/index.html",
+   "cancion/236-a-cristo-coronad/og-4b9f3a0123.jpg"
+  ]
+ },
+ "t347": {
+  "sig": "565b19fe8a",
+  "files": [
+   "cancion/347-crucificado-fue-mi-salvador/index.html",
+   "cancion/347-crucificado-fue-mi-salvador/og-565b19fe8a.jpg"
+  ]
+ },
+ "t449": {
+  "sig": "0f289bdb84",
+  "files": [
+   "cancion/449-canten-del-amor-de-cristo/index.html",
+   "cancion/449-canten-del-amor-de-cristo/og-0f289bdb84.jpg"
   ]
  }
 }

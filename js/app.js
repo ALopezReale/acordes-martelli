@@ -4,7 +4,7 @@ import * as S from './store.js';
 import { extractSongs } from './importer.js';
 import { buildShareFiles, assignSlugs, shareLink, dateLong } from './share.js';
 
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.2.0';
 
 const app = document.getElementById('app');
 const $ = (s, r = document) => r.querySelector(s);
@@ -60,6 +60,19 @@ const fmtDate = (d, o = { weekday: 'long', day: 'numeric', month: 'long' }) => c
 const initials = (n) => String(n || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 const songById = (id) => state.db.songs.find((s) => s.id === id);
 const keyLabel = (k) => (k ? (state.prefs.latin ? C.toLatin(k) : k) : '—');
+const numKey = (n) => { const m = /^(\d+)\s*([a-z]*)/i.exec(n || ''); return m ? [+m[1], m[2].toLowerCase()] : [1e9, '']; };
+const songSort = (mode) => (a, b) => {
+  if (mode === 'num') { const x = numKey(a.num), y = numKey(b.num); if (x[0] !== y[0]) return x[0] - y[0]; if (x[1] !== y[1]) return x[1].localeCompare(y[1]); }
+  return a.title.localeCompare(b.title, 'es');
+};
+const songLabel = (s) => (s?.num ? s.num + '. ' : '') + (s?.title || '');
+const hasChords = (t) => /\[[A-G][^\]]*\]/.test(t || '');
+function matchSong(s, q, deep = true) {
+  const f = fold(q).trim();
+  if (!f) return true;
+  if (/^\d+\s*[a-z]?$/.test(f)) return String(s.num || '').toLowerCase().replace(/\s/g, '').startsWith(f.replace(/\s/g, ''));
+  return fold(`${s.num || ''} ${s.title} ${s.artist || ''} ${deep ? s.content.replace(/\[[^\]]*\]/g, '') : ''}`).includes(f);
+}
 function nextSunday() {
   const d = new Date();
   d.setDate(d.getDate() + ((7 - d.getDay()) % 7 || 7));
@@ -323,7 +336,7 @@ function serviceCard(s, hero = false) {
     ${hero ? '<span class="eyebrow">Próximo servicio</span>' : ''}
     <div class="svc-date"><b>${esc(fmtDate(s.date))}</b>${s.title ? `<small>${esc(s.title)}</small>` : ''}</div>
     ${hero
-      ? `<ol class="mini">${songs.map((x) => `<li><span>${esc(x.song.title)}</span><em>${esc(keyLabel(x.key || x.song.key))}</em></li>`).join('')}</ol>`
+      ? `<ol class="mini">${songs.map((x) => `<li><span>${esc(songLabel(x.song))}</span><em>${esc(keyLabel(x.key || x.song.key))}</em></li>`).join('')}</ol>`
       : `<small class="muted">${songs.length} canción${songs.length === 1 ? '' : 'es'}</small>`}
   </a>`;
 }
@@ -356,7 +369,7 @@ function viewService(id) {
       ${items.map((x) => x.song
         ? `<li><a class="song-row" href="#/song/${x.song.id}?svc=${s.id}&i=${x.i}">
             <span class="num">${x.i + 1}</span>
-            <span class="meta"><b>${esc(x.song.title)}</b><small>${esc([x.song.artist, x.notes].filter(Boolean).join(' · '))}</small></span>
+            <span class="meta"><b>${esc(songLabel(x.song))}</b><small>${esc([x.song.artist, x.notes].filter(Boolean).join(' · '))}</small></span>
             <span class="keyb">${esc(keyLabel(x.key || x.song.key))}</span></a></li>`
         : `<li class="song-row missing"><span class="num">${x.i + 1}</span><span class="meta"><b>Canción eliminada</b></span></li>`).join('')}
     </ol>
@@ -368,7 +381,7 @@ function viewService(id) {
     body,
   });
   ACT.shareSvc = () => {
-    const names = items.filter((x) => x.song).map((x, n) => `${n + 1}. ${x.song.title} (${x.key || x.song.key})`);
+    const names = items.filter((x) => x.song).map((x, n) => `${n + 1}. ${songLabel(x.song)}${(x.key || x.song.key) ? ` (${x.key || x.song.key})` : ''}`);
     shareItem('service', s, dateLong(s.date), `${dateLong(s.date)}${s.title ? ' — ' + s.title : ''}\n${names.join('\n')}`);
   };
 }
@@ -389,7 +402,7 @@ function viewServiceEdit(id) {
       const song = songById(x.songId);
       const minor = C.parseKey(song?.key)?.minor;
       return `<li class="ed-row">
-        <div class="ed-main"><span class="num">${i + 1}</span><b>${esc(song?.title || 'Canción eliminada')}</b></div>
+        <div class="ed-main"><span class="num">${i + 1}</span><b>${esc(song ? songLabel(song) : 'Canción eliminada')}</b></div>
         <div class="ed-ctrl">
           <select data-i="${i}" class="ed-key" aria-label="Tono">${keyOptions(x.key, minor, 'Tono orig. (' + keyLabel(song?.key) + ')')}</select>
           <button type="button" class="ibtn sm" data-act="mv" data-i="${i}" data-d="-1" aria-label="Subir" ${i === 0 ? 'disabled' : ''}>${I.up}</button>
@@ -434,10 +447,10 @@ function viewServiceEdit(id) {
   ACT.add = () => {
     let qy = '';
     openSheet('Agregar canción', () => {
-      const list = [...state.db.songs].sort((a, b) => a.title.localeCompare(b.title, 'es'))
-        .filter((s) => !qy || fold(s.title + ' ' + s.artist).includes(fold(qy)));
-      return `<div class="search"><span>${I.search}</span><input id="aq" placeholder="Buscar canción" value="${esc(qy)}" autocomplete="off"></div>
-        <div class="pick-list">${list.map((s) => `<button class="pick" data-act="pickSong" data-id="${s.id}"><b>${esc(s.title)}</b><small>${esc(s.artist || '')}</small><em>${esc(keyLabel(s.key))}</em>${ed.songs.some((x) => x.songId === s.id) ? '<span class="tag">en lista</span>' : ''}</button>`).join('') || '<p class="muted pad">Sin resultados</p>'}</div>`;
+      const list = [...state.db.songs].sort(songSort(/^\d/.test(qy.trim()) ? 'num' : (state.prefs.sort || 'num')))
+        .filter((s) => matchSong(s, qy, false)).slice(0, 80);
+      return `<div class="search"><span>${I.search}</span><input id="aq" placeholder="Número o nombre" value="${esc(qy)}" autocomplete="off"></div>
+        <div class="pick-list">${list.map((s) => `<button class="pick" data-act="pickSong" data-id="${s.id}"><b>${esc(songLabel(s))}</b><small>${esc(s.artist || '')}</small><em>${esc(keyLabel(s.key))}</em>${ed.songs.some((x) => x.songId === s.id) ? '<span class="tag">en lista</span>' : ''}</button>`).join('') || '<p class="muted pad">Sin resultados</p>'}</div>`;
     }, (root) => {
       const inp = $('#aq', root);
       inp.oninput = () => { qy = inp.value; const pos = inp.selectionStart; refreshSheet(); const n = $('#aq'); n.focus(); n.setSelectionRange(pos, pos); };
@@ -471,24 +484,36 @@ function viewServiceEdit(id) {
 function viewSongs() {
   let qy = sessionStorage.getItem('am_q') || '';
   const body = `
-    <div class="search sticky"><span>${I.search}</span><input id="q" type="search" placeholder="Buscar por título, autor o letra" value="${esc(qy)}" autocomplete="off"></div>
+    <div class="search sticky"><span>${I.search}</span><input id="q" type="search" placeholder="Número, título o letra" value="${esc(qy)}" autocomplete="off"></div>
+    <div class="chips" id="chips"></div>
     <div class="list songs" id="sl"></div>
     ${isAdmin() ? `<button class="fab" data-act="newMenu" aria-label="Agregar canción">${I.plus}</button>` : ''}`;
   shell({ title: 'Canciones', body, tab: 'songs' });
   const mine = S.getMineAll(state.user.id);
+  let filt = sessionStorage.getItem('am_f') || 'all';
   const paint = () => {
-    const all = [...state.db.songs].sort((a, b) => a.title.localeCompare(b.title, 'es'));
-    const f = fold(qy);
-    const list = f ? all.filter((s) => fold(s.title + ' ' + s.artist + ' ' + s.content.replace(/\[[^\]]*\]/g, '')).includes(f)) : all;
+    const sort = state.prefs.sort || 'num';
+    const cnt = { all: state.db.songs.length, trad: state.db.songs.filter((s) => s.cat === 'tradicional').length };
+    $('#chips').innerHTML = `
+      <button class="chip ${filt === 'all' ? 'on' : ''}" data-act="filt" data-v="all">Todas <small>${cnt.all}</small></button>
+      ${cnt.trad ? `<button class="chip ${filt === 'trad' ? 'on' : ''}" data-act="filt" data-v="trad">Tradicionales <small>${cnt.trad}</small></button>
+      <button class="chip ${filt === 'new' ? 'on' : ''}" data-act="filt" data-v="new">Otras <small>${cnt.all - cnt.trad}</small></button>` : ''}
+      <button class="chip sort" data-act="sort" aria-label="Cambiar orden">${sort === 'num' ? '↕ Nº' : '↕ A–Z'}</button>`;
+    const all = [...state.db.songs]
+      .filter((s) => filt === 'all' || (filt === 'trad' ? s.cat === 'tradicional' : s.cat !== 'tradicional'))
+      .sort(songSort(/^\d/.test(qy.trim()) ? 'num' : sort));
+    const list = all.filter((s) => matchSong(s, qy));
     $('#sl').innerHTML = list.length
       ? list.map((s) => `<a class="song-row" href="#/song/${s.id}">
-          <span class="av sq">${esc(s.title.charAt(0).toUpperCase())}</span>
+          <span class="av sq${s.num ? ' n' : ''}">${esc(s.num || s.title.charAt(0).toUpperCase())}</span>
           <span class="meta"><b>${esc(s.title)}</b><small>${esc(s.artist || ' ')}${mine[s.id] ? ' · <i class="acc">mi versión</i>' : ''}</small></span>
-          <span class="keyb">${esc(keyLabel(mine[s.id]?.key || s.key))}</span></a>`).join('')
+          ${(mine[s.id]?.key || s.key) ? `<span class="keyb">${esc(keyLabel(mine[s.id]?.key || s.key))}</span>` : ''}</a>`).join('')
       : `<div class="empty">${I.music}<p>${state.db.songs.length ? 'Sin resultados' : 'Todavía no hay canciones.'}</p>${isAdmin() && !state.db.songs.length ? '<a class="btn primary" href="#/import">Importar canciones</a>' : ''}</div>`;
   };
   paint();
   $('#q').oninput = (e) => { qy = e.target.value; sessionStorage.setItem('am_q', qy); paint(); };
+  ACT.filt = (el) => { filt = el.dataset.v; sessionStorage.setItem('am_f', filt); paint(); };
+  ACT.sort = () => { savePrefs({ sort: (state.prefs.sort || 'num') === 'num' ? 'az' : 'num' }); paint(); };
   ACT.newMenu = () => openSheet('Agregar canción', () => `
     <a class="menu-item" href="#/song/new">${I.paste}<span><b>Pegar o escribir</b><small>Pegá la canción con los acordes arriba: se ubican solos</small></span></a>
     <a class="menu-item" href="#/import">${I.upload}<span><b>Desde un archivo</b><small>${S.getCfg().claudeKey ? 'Foto, PDF, Word o texto' : 'Word (.docx) o texto (.txt)'}</small></span></a>`);
@@ -550,7 +575,7 @@ function viewSong(id, q) {
   const body = `
     <article class="song" id="song">
       <header class="song-head">
-        <h2>${esc(song.title)}</h2>
+        <h2>${song.num ? `<span class="snum">${esc(song.num)}</span>` : ''}${esc(song.title)}</h2>
         <p class="song-meta" id="smeta"></p>
       </header>
       <div class="song-body" id="sbody"></div>
@@ -577,7 +602,7 @@ function viewSong(id, q) {
     $('#kbtn').textContent = keyLabel(ctx.target) + (ctx.capo ? ` · c${ctx.capo}` : '');
     const meta = [
       song.artist ? esc(song.artist) : '',
-      `<span class="pill">Tono ${esc(keyLabel(ctx.target))}</span>`,
+      hasChords(ctx.content) ? `<span class="pill">Tono ${esc(keyLabel(ctx.target))}</span>` : '<span class="pill">Sin acordes</span>',
       ctx.capo ? `<span class="pill">Capo ${ctx.capo} · formas de ${esc(keyLabel(ctx.shapeKey))}</span>` : '',
       ctx.mine ? '<span class="pill acc">Mi versión</span>' : '',
       song.bpm ? `${song.bpm} BPM` : '',
@@ -607,6 +632,7 @@ function viewSong(id, q) {
   // Hoja de tono
   ACT.keySheet = () => openSheet('Tono', () => {
     const ctx = songCtx(id, q);
+    if (!hasChords(ctx.content)) return '<p class="muted pad center">Esta canción todavía no tiene acordes cargados.</p>';
     const keys = ctx.minor ? C.MINOR_KEYS : C.MAJOR_KEYS;
     return `
       <div class="keynow"><b>${esc(keyLabel(ctx.target))}</b>
@@ -644,7 +670,7 @@ function viewSong(id, q) {
   ACT.viewSheet = () => openSheet('Vista', () => prefsControls(true));
   bindPrefActs(() => { paint(); refreshSheet(); });
 
-  ACT.shareSong = () => shareItem('song', song, song.title, `${song.title}${song.artist ? ' — ' + song.artist : ''} (Tono ${song.key})`);
+  ACT.shareSong = () => shareItem('song', song, songLabel(song), `${songLabel(song)}${song.artist ? ' — ' + song.artist : ''}${song.key ? ` (Tono ${song.key})` : ''}`);
 
   // Menú
   ACT.songMenu = () => openSheet(song.title, () => `
@@ -803,6 +829,7 @@ function bindEditor(getKey, setKey, meta = null) {
   };
   ACT.edTr = (el) => {
     const k = getKey() || C.guessKey(ta.value);
+    if (!k) return toast('No hay acordes para transponer');
     const nk = C.shiftKey(k, +el.dataset.d);
     const pk = C.parseKey(nk);
     ta.value = C.transposeText(ta.value, +el.dataset.d, C.prefersFlat(pk.idx, pk.minor));
@@ -820,11 +847,13 @@ function viewSongEdit(id, q) {
   const body = `
     <form class="form" id="ef">
       <label>Título<input name="title" value="${esc(s.title)}" required></label>
-      <label>Autor / artista<input name="artist" value="${esc(s.artist)}"></label>
-      <div class="row2">
+      <label>Autor / referencia<input name="artist" value="${esc(s.artist)}" placeholder="Autor o cita (ej.: Salmo 100)"></label>
+      <div class="row3">
+        <label>Nº<input name="num" value="${esc(s.num || '')}" inputmode="numeric" placeholder="—"></label>
         <label>Tono<select name="key" id="ekey">${keyOptions(s.key, minor, 'Automático')}${keyOptions(s.key, !minor)}</select></label>
         <label>BPM<input name="bpm" type="number" inputmode="numeric" min="30" max="260" value="${esc(s.bpm || '')}"></label>
       </div>
+      <label class="check"><input type="checkbox" name="trad" ${s.cat === 'tradicional' ? 'checked' : ''}> Canción tradicional (del cancionero)</label>
       ${editorBlock(s.content)}
       <div class="form-actions">
         ${orig ? `<button type="button" class="btn danger" data-act="delSong">${I.trash}Eliminar</button>` : ''}
@@ -854,6 +883,8 @@ function viewSongEdit(id, q) {
       ...s,
       title: String(f.get('title')).trim(),
       artist: String(f.get('artist')).trim(),
+      num: String(f.get('num') || '').trim().toLowerCase().replace(/\s+/g, ''),
+      cat: f.get('trad') ? 'tradicional' : '',
       key: f.get('key') || C.guessKey(content),
       bpm: Number(f.get('bpm')) || null,
       content: C.textToChordPro(content),
@@ -870,9 +901,10 @@ function viewSongEdit(id, q) {
 function viewMine(id, q) {
   const ctx = songCtx(id, q);
   if (!ctx) return viewSongs();
-  const k = C.parseKey(ctx.target);
+  const k = C.parseKey(ctx.target) || { idx: 0, minor: false };
+  const ck = C.parseKey(ctx.contentKey) || k;
   // Se edita en el tono que estás viendo (sin capo)
-  const shown = C.transposeText(ctx.content, (C.parseKey(ctx.target).idx - C.parseKey(ctx.contentKey).idx + 12) % 12, C.prefersFlat(k.idx, k.minor));
+  const shown = C.transposeText(ctx.content, (k.idx - ck.idx + 12) % 12, C.prefersFlat(k.idx, k.minor));
   let key = ctx.target;
   const qs = location.hash.includes('?') ? '?' + location.hash.split('?')[1] : '';
   const body = `

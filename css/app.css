@@ -133,6 +133,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .row2 .btn { margin: 0; }
 .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.row3 label { min-width: 0; }
 
 .fab {
   position: fixed; right: 16px; bottom: calc(var(--tabs-h) + var(--sb) + 16px); z-index: 25;
@@ -171,6 +172,14 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .login-pass { display: flex; flex-direction: column; gap: 12px; }
 .av { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 15px; flex: none; }
 .av.sq { border-radius: 12px; background: var(--surface-2); color: var(--chord); }
+.av.sq.n { width: auto; min-width: 44px; padding: 0 6px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.chips { display: flex; gap: 8px; overflow-x: auto; margin: -2px -14px 12px; padding: 0 14px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: 14px; color: var(--muted); }
+.chip small { opacity: 0.7; margin-left: 2px; }
+.chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chip.sort { margin-left: auto; }
+.snum { display: inline-block; margin-right: 0.35em; padding: 0 0.3em; border-radius: 8px; background: var(--chord-bg); color: var(--chord); font-variant-numeric: tabular-nums; }
 .av.lg { width: 52px; height: 52px; font-size: 19px; }
 
 /* ---------- Formularios ---------- */

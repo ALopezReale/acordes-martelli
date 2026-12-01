@@ -115,11 +115,13 @@ export function normalizeKey(key) {
 
 /** Adivina el tono por el primer acorde del contenido */
 export function guessKey(content) {
-  const m = /\[([^\]]+)\]/.exec(content || '');
-  if (!m) return 'C';
-  const c = parseChord(m[1]);
-  if (!c) return 'C';
-  return keyName(c.root, /^m(?!aj)/.test(c.suffix));
+  const re = /\[([^\]]+)\]/g;
+  let m;
+  while ((m = re.exec(content || ''))) {
+    const c = parseChord(m[1]);
+    if (c) return keyName(c.root, /^m(?!aj)/.test(c.suffix));
+  }
+  return '';
 }
 
 /** Transpone todo un texto ChordPro */

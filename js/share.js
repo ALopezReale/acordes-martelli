@@ -3,7 +3,7 @@
 // que WhatsApp, Telegram o el mail muestran como tarjeta. La página redirige a la app.
 import { uniqueChords } from './chords.js';
 
-export const SHARE_V = 3;
+export const SHARE_V = 4;
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
@@ -34,7 +34,7 @@ export function assignSlugs(db) {
   const takenSongs = new Set();
   for (const x of db.songs) {
     if (x.slug && !takenSongs.has(x.slug)) { takenSongs.add(x.slug); continue; }
-    let base = slugify(x.title), s = base, n = 2;
+    let base = slugify((x.num ? x.num + ' ' : '') + x.title), s = base, n = 2;
     while (takenSongs.has(s)) s = `${base}-${n++}`;
     x.slug = s; takenSongs.add(s);
   }
@@ -215,7 +215,7 @@ async function songImage(d) {
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
-  base(ctx, 'CANCIÓN');
+  base(ctx, d.num ? `CANCIÓN Nº ${d.num.toUpperCase()}` : 'CANCIÓN');
   let size = 80, lines;
   do {
     ctx.font = F(800, size);
@@ -233,7 +233,8 @@ async function songImage(d) {
   }
   y += 22;
   let x = PAD;
-  x += pill(ctx, x, y, 'Tono ' + d.key, { font: F(800, 34), h: 58, padX: 20 }) + 12;
+  if (d.key) x += pill(ctx, x, y, 'Tono ' + d.key, { font: F(800, 34), h: 58, padX: 20 }) + 12;
+  else x += pill(ctx, x, y, 'Letra', { font: F(700, 30), h: 58, padX: 20, fg: C.text, bg: C.surf2 }) + 12;
   if (d.bpm) pill(ctx, x, y, d.bpm + ' BPM', { font: F(700, 28), h: 58, fg: C.text, bg: C.surf2 });
   // Acordes de la canción
   y = Math.max(y + 96, 430);
@@ -276,7 +277,7 @@ export async function buildShareFiles(db, cfg, prev = {}, force = false) {
 
   for (const sv of db.services) {
     const list = (sv.songs || []).map((x) => ({ s: songsById[x.songId], k: x.key })).filter((x) => x.s)
-      .map((x) => ({ title: x.s.title, key: x.k || x.s.key || '' }));
+      .map((x) => ({ title: (x.s.num ? x.s.num + '. ' : '') + x.s.title, key: x.k || x.s.key || '' }));
     const data = { slug: sv.slug, date: dateLong(sv.date), title: sv.title || '', songs: list };
     const desc = list.length ? list.map((x, i) => `${i + 1}. ${x.title}${x.key ? ` (${x.key})` : ''}`).join(' · ') : 'Lista de canciones a confirmar';
     await handle(sv.id, 'servicio', data, (img, url) => pageHTML({
@@ -287,12 +288,13 @@ export async function buildShareFiles(db, cfg, prev = {}, force = false) {
     }), () => serviceImage(data));
   }
   for (const so of db.songs) {
-    const data = { slug: so.slug, title: so.title, artist: so.artist || '', key: so.key || '', bpm: so.bpm || null, chords: uniqueChords(so.content).slice(0, 14) };
+    const data = { slug: so.slug, num: so.num || '', title: so.title, artist: so.artist || '', key: so.key || '', bpm: so.bpm || null, chords: uniqueChords(so.content).slice(0, 14) };
+    const full = (data.num ? data.num + '. ' : '') + so.title;
     await handle(so.id, 'cancion', data, (img, url) => pageHTML({
-      title: `${so.title}${so.artist ? ' — ' + so.artist : ''}`,
-      desc: `Tono ${data.key}${data.bpm ? ` · ${data.bpm} BPM` : ''} · Acordes: ${data.chords.join(', ')}`.slice(0, 280),
+      title: `${full}${so.artist ? ' — ' + so.artist : ''}`,
+      desc: (data.chords.length ? `Tono ${data.key}${data.bpm ? ` · ${data.bpm} BPM` : ''} · Acordes: ${data.chords.join(', ')}` : 'Letra de la canción').slice(0, 280),
       url, img, target: `../../#/song/${so.id}`,
-      heading: so.title, sub: [so.artist, 'Tono ' + data.key].filter(Boolean).join(' · '),
+      heading: full, sub: [so.artist, data.key ? 'Tono ' + data.key : ''].filter(Boolean).join(' · '),
     }), () => songImage(data));
   }
   for (const [id, old] of Object.entries(prev)) if (!manifest[id]) deletes.push(...old.files);

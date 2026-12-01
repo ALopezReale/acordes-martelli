@@ -1,6 +1,6 @@
 // Acordes Martelli — service worker (funciona sin conexión en el escenario)
-const VERSION = 'am-1.1.0';
-const SHELL = ['./', 'index.html', 'css/app.css?v=1.1.0', 'js/app.js?v=1.1.0', 'js/chords.js', 'js/store.js', 'js/importer.js', 'js/share.js', 'manifest.webmanifest', 'icons/favicon.svg', 'icons/icon-192.png', 'data/db.json'];
+const VERSION = 'am-1.2.0';
+const SHELL = ['./', 'index.html', 'css/app.css?v=1.2.0', 'js/app.js?v=1.2.0', 'js/chords.js', 'js/store.js', 'js/importer.js', 'js/share.js', 'manifest.webmanifest', 'icons/favicon.svg', 'icons/icon-192.png', 'data/db.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
