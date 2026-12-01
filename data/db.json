@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1796168259512,
+ "updatedAt": 1796168272309,
  "users": [
   {
    "id": "ammiel",
@@ -32,6 +32,14 @@
    "admin": false,
    "pass": "6f101538e98b05b03a946d52ffd51f90a99fa911d4eed32465d960d286fdec23",
    "updatedAt": 1796168258811
+  },
+  {
+   "id": "mx5c7o74rgqma",
+   "name": "Joel",
+   "role": "Piano",
+   "admin": false,
+   "pass": "6f101538e98b05b03a946d52ffd51f90a99fa911d4eed32465d960d286fdec23",
+   "updatedAt": 1796168271425
   }
  ],
  "songs": [
