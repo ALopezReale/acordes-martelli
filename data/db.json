@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1796167083228,
+ "updatedAt": 1796167784054,
  "users": [
   {
    "id": "ammiel",
@@ -58,5 +58,6 @@
    "slug": "domingo-6-de-diciembre-2026",
    "slugDate": "2026-12-06"
   }
- ]
+ ],
+ "deleted": {}
 }
