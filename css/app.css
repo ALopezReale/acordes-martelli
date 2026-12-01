@@ -316,7 +316,8 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .ck { display: inline-flex; flex-direction: column; }
 .ck .c { display: block; font-family: var(--ui); font-weight: 800; color: var(--chord); font-size: 0.86em; line-height: 1.25; white-space: nowrap; padding-right: 0.45em; min-height: 1.25em; letter-spacing: -0.01em; }
 .ck.nc .c { padding-right: 0; }
-.ck .l { display: flex; white-space: pre; }
+.ck .l { display: block; white-space: pre; }
+.ck.mid .l { display: flex; }
 .ck.mid .l::after { content: ''; flex: 1 1 0; min-width: 0; height: 2px; align-self: center; margin-top: 0.15em; background: linear-gradient(90deg, transparent 15%, var(--chord-line) 15% 85%, transparent 85%); }
 .box .ck:not(.nc) .c { align-self: flex-start; }
 .box .ck:not(.nc) .c { background: var(--chord-bg); border-radius: 5px; padding: 0 0.3em; margin: 0 0.3em 0.12em 0; }

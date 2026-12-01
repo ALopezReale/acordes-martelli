@@ -1,0 +1,23 @@
+{
+ "svc1": {
+  "sig": "7388247181",
+  "files": [
+   "servicio/domingo-6-de-diciembre-2026/index.html",
+   "servicio/domingo-6-de-diciembre-2026/og-7388247181.jpg"
+  ]
+ },
+ "demo1": {
+  "sig": "c581ef7fdf",
+  "files": [
+   "cancion/cancion-de-ejemplo/index.html",
+   "cancion/cancion-de-ejemplo/og-c581ef7fdf.jpg"
+  ]
+ },
+ "demo2": {
+  "sig": "be3adac336",
+  "files": [
+   "cancion/ejemplo-en-tono-menor/index.html",
+   "cancion/ejemplo-en-tono-menor/og-be3adac336.jpg"
+  ]
+ }
+}

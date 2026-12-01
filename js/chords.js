@@ -217,6 +217,12 @@ function mergeLine(chordLine, lyric) {
   let out = '', last = 0;
   for (const t of tokens) {
     const piece = tokenIsNeutral(t.tok) ? null : chordToken(t.tok);
+    // Si el acorde cae sobre un espacio justo antes de una palabra, lo corre a la palabra
+    if (lyric[t.pos] === ' ') {
+      let j = t.pos;
+      while (lyric[j] === ' ') j++;
+      if (j < lyric.length && j - t.pos <= 2 && !tokens.some((o) => o.pos > t.pos && o.pos <= j)) t.pos = j;
+    }
     if (t.pos >= lyric.length) {
       out += lyric.slice(last) + (out || lyric ? ' ' : '') + (piece || t.tok);
       last = lyric.length;
@@ -229,17 +235,54 @@ function mergeLine(chordLine, lyric) {
   return out.replace(/\s+$/, '');
 }
 
+/** Cuenta líneas de acordes "arriba de la letra" */
+export function countChordLines(text) {
+  return String(text || '').split('\n').filter((l) => !HAS_BRACKET.test(l) && isChordLine(l)).length;
+}
+
+const META_RE = /^\s*(tom|tono|tonalidad|key|clave)\s*[:=-]\s*(\S+)/i;
+const JUNK_RE = /^\s*(cifra|composici[oó]n|composição|capo|afinaci[oó]n|afinação)\b/i;
+
+/**
+ * Separa título, artista y tono de un texto pegado (La Cuerda, Cifra Club, WhatsApp, Word…).
+ * Las líneas antes de la primera línea de acordes o sección se toman como encabezado.
+ */
+export function extractMeta(text) {
+  const lines = String(text || '').replace(/\r/g, '').split('\n');
+  const meta = { title: '', artist: '', key: '' };
+  const kept = [];
+  for (const l of lines) {
+    const m = META_RE.exec(l);
+    if (m && parseChord(m[2])) { meta.key = normalizeKey(transposeChord(m[2])); continue; }
+    kept.push(l);
+  }
+  const first = kept.findIndex((l) => isChordLine(l) || matchSection(l) || HAS_BRACKET.test(l) || /^\s*#/.test(l));
+  if (first > 0) {
+    const head = kept.slice(0, first).map((l) => l.trim()).filter(Boolean);
+    if (head.length && head.length <= 6 && head.every((l) => l.length <= 70)) {
+      const useful = head.filter((l) => !JUNK_RE.test(l));
+      meta.title = (useful[0] || '').replace(/^t[ií]tulo\s*:\s*/i, '');
+      meta.artist = (useful[1] || '').replace(/^(artista|autor)\s*:\s*/i, '');
+      return { ...meta, body: kept.slice(first).join('\n').trim() };
+    }
+  }
+  return { ...meta, body: kept.join('\n').trim() };
+}
+
 export function looksLikeChordPro(text) {
   return /\[[A-G][^\]]{0,10}\]/.test(text || '');
 }
 
+const HAS_BRACKET = /\[[^\]]+\]/;
+
 export function textToChordPro(text) {
   const src = String(text || '').replace(/\r/g, '').replace(/\t/g, '    ').replace(/ /g, ' ');
-  if (looksLikeChordPro(src)) return src.trim();
   const lines = src.split('\n');
   const out = [];
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].replace(/\s+$/, '');
+    // Líneas que ya están en formato [acorde]texto o son secciones: se dejan igual
+    if (HAS_BRACKET.test(line) || /^\s*#/.test(line) || /^\s*\{.*\}\s*$/.test(line)) { out.push(line); continue; }
     const sec = matchSection(line);
     if (sec) {
       out.push('# ' + sec.label);
@@ -248,7 +291,7 @@ export function textToChordPro(text) {
     }
     if (isChordLine(line)) {
       const next = lines[i + 1];
-      if (next !== undefined && next.trim() && !isChordLine(next) && !matchSection(next)) {
+      if (next !== undefined && next.trim() && !isChordLine(next) && !matchSection(next) && !HAS_BRACKET.test(next) && !/^\s*#/.test(next)) {
         out.push(mergeLine(line, next.replace(/\s+$/, '')));
         i++;
       } else out.push(chordsOnlyLine(line));
@@ -320,7 +363,7 @@ export function renderSong(text, opts = {}) {
       const next = chunks[i + 1];
       const endsWord = /\s$/.test(ch.text) || !next;
       const mid = !endsWord && ch.text !== '' && next && next.chord;
-      const lyr = ch.text === '' ? ' ' : ch.text;
+      const lyr = /^\s*$/.test(ch.text) ? '\u00a0'.repeat(Math.max(1, ch.text.length)) : ch.text;
       group += `<span class="ck${mid ? ' mid' : ''}${ch.chord ? '' : ' nc'}"><b class="c">${ch.chord ? fmt(ch.chord) : ''}</b><span class="l">${esc(lyr)}</span></span>`;
       if (endsWord) { h += `<span class="wg">${group}</span>`; group = ''; }
     });

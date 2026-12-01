@@ -2,8 +2,9 @@
 import * as C from './chords.js';
 import * as S from './store.js';
 import { extractSongs } from './importer.js';
+import { buildShareFiles, assignSlugs, shareLink, dateLong } from './share.js';
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.0';
 
 const app = document.getElementById('app');
 const $ = (s, r = document) => r.querySelector(s);
@@ -45,6 +46,8 @@ const I = {
   search: svg('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'),
   upload: svg('<path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>'),
   cloud: svg('<path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/><path d="M12 12v6M9 15l3-3 3 3"/>'),
+  share: svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>'),
+  paste: svg('<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>'),
   sparkle: svg('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'),
 };
 const LOGO = `<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3C17 3 5 8.5 5 20c0 14.5 14.5 33 27 41 12.5-8 27-26.5 27-41C59 8.5 47 3 32 3z" fill="var(--accent)"/><text x="32" y="34" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="20" fill="#fff">AM</text></svg>`;
@@ -86,26 +89,48 @@ function savePrefs(patch) {
 }
 
 // ---------- Guardar / publicar ----------
+const touch = (x) => { x.updatedAt = Date.now(); return x; };
+const tomb = (id) => { (state.db.deleted ||= {})[id] = Date.now(); };
+
+async function doPublish(force = false) {
+  const merged = await S.publish(state.db, state.user?.name, async (db, prev) => {
+    assignSlugs(db);
+    return buildShareFiles(db, S.getCfg(), prev, force);
+  });
+  state.db = merged;
+  state.user = state.db.users.find((u) => u.id === state.user?.id) || state.user;
+}
 async function commit(okMsg = 'Guardado') {
   S.saveLocal(state.db, true);
   const cfg = S.getCfg();
   if (!cfg.ghToken) { toast(okMsg + ' en este dispositivo (falta publicar)'); paintDirty(); return; }
   try {
     toast('Publicando…');
-    await S.publish(state.db, state.user?.name);
+    await doPublish();
     toast(okMsg + ' y publicado ✓', 'ok');
   } catch (e) {
     toast(e.message, 'err');
   }
   paintDirty();
 }
-async function publishNow() {
+async function publishNow(force = false) {
   try {
-    toast('Publicando…');
-    await S.publish(state.db, state.user?.name);
+    toast(force ? 'Regenerando links…' : 'Publicando…');
+    await doPublish(force);
     toast('Publicado ✓ (los demás lo ven en ~1 min)', 'ok');
   } catch (e) { toast(e.message, 'err'); }
   paintDirty();
+}
+
+// ---------- Compartir ----------
+async function shareItem(kind, item, title, text) {
+  const url = (!state.db._dirty && shareLink(S.getCfg(), kind, item))
+    || `${location.origin}${location.pathname}#/${kind === 'service' ? 's' : 'song'}/${item.id}`;
+  if (navigator.share) {
+    try { await navigator.share({ title, text, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(`${text}\n${url}`); toast('Link copiado ✓', 'ok'); }
+  catch { prompt('Copiá el link:', url); }
 }
 function dirtyBanner() {
   if (!isAdmin() || !state.db._dirty) return '';
@@ -145,6 +170,7 @@ function closeSheet(now) {
 const GLOBAL = {
   'sheet-close': () => closeSheet(),
   publish: () => publishNow(),
+  regen: () => publishNow(true),
   logout: () => { S.clearSession(); state.user = null; location.hash = '#/login'; },
 };
 document.addEventListener('click', (e) => {
@@ -196,7 +222,11 @@ function leaveView() {
 function route() {
   leaveView();
   const { parts, q } = parseHash();
-  if (!state.user && parts[0] !== 'login') { location.replace('#/login'); return; }
+  if (!state.user && parts[0] !== 'login') {
+    if (location.hash && location.hash !== '#/') sessionStorage.setItem('am_after', location.hash);
+    location.replace('#/login');
+    return;
+  }
   const [a, b, c] = parts;
   window.scrollTo(0, 0);
   try {
@@ -259,7 +289,9 @@ function login(u) {
   S.setSession(u.id);
   state.prefs = S.getPrefs(u.id);
   applyPrefs();
-  location.hash = '#/';
+  const after = sessionStorage.getItem('am_after');
+  sessionStorage.removeItem('am_after');
+  location.hash = after || '#/';
 }
 
 function viewSetup() {
@@ -275,7 +307,7 @@ function viewSetup() {
   </main>`;
   $('#su').onsubmit = async (e) => {
     e.preventDefault();
-    const u = { id: S.uid(), name: $('#sn').value.trim(), role: $('#sr').value.trim(), admin: true, pass: await S.hashPass($('#sp').value) };
+    const u = touch({ id: S.uid(), name: $('#sn').value.trim(), role: $('#sr').value.trim(), admin: true, pass: await S.hashPass($('#sp').value) });
     state.db.users.push(u);
     S.saveLocal(state.db);
     login(u);
@@ -332,9 +364,13 @@ function viewService(id) {
   shell({
     title: esc(fmtDate(s.date, { day: 'numeric', month: 'short' })),
     back: '#/',
-    actions: isAdmin() ? `<a class="ibtn" href="#/s/${s.id}/edit" aria-label="Editar servicio">${I.edit}</a>` : '',
+    actions: `<button class="ibtn" data-act="shareSvc" aria-label="Compartir servicio">${I.share}</button>` + (isAdmin() ? `<a class="ibtn" href="#/s/${s.id}/edit" aria-label="Editar servicio">${I.edit}</a>` : ''),
     body,
   });
+  ACT.shareSvc = () => {
+    const names = items.filter((x) => x.song).map((x, n) => `${n + 1}. ${x.song.title} (${x.key || x.song.key})`);
+    shareItem('service', s, dateLong(s.date), `${dateLong(s.date)}${s.title ? ' — ' + s.title : ''}\n${names.join('\n')}`);
+  };
 }
 
 function keyOptions(sel, minor, withOrig = '') {
@@ -411,6 +447,7 @@ function viewServiceEdit(id) {
   ACT.del = async () => {
     if (!confirm('¿Eliminar este servicio?')) return;
     state.db.services = state.db.services.filter((x) => x.id !== orig.id);
+    tomb(orig.id);
     location.hash = '#/';
     await commit('Servicio eliminado');
   };
@@ -420,6 +457,7 @@ function viewServiceEdit(id) {
     ed.date = f.get('date');
     ed.title = f.get('title').trim();
     ed.notes = f.get('notes').trim();
+    touch(ed);
     const i = state.db.services.findIndex((x) => x.id === ed.id);
     if (i >= 0) state.db.services[i] = ed; else state.db.services.push(ed);
     location.hash = `#/s/${ed.id}`;
@@ -452,8 +490,8 @@ function viewSongs() {
   paint();
   $('#q').oninput = (e) => { qy = e.target.value; sessionStorage.setItem('am_q', qy); paint(); };
   ACT.newMenu = () => openSheet('Agregar canción', () => `
-    <a class="menu-item" href="#/import">${I.sparkle}<span><b>Importar con Claude</b><small>Foto, captura, PDF o Word con acordes arriba de la letra</small></span></a>
-    <a class="menu-item" href="#/song/new">${I.edit}<span><b>Escribir / pegar</b><small>Pegá el texto o escribila a mano</small></span></a>`);
+    <a class="menu-item" href="#/song/new">${I.paste}<span><b>Pegar o escribir</b><small>Pegá la canción con los acordes arriba: se ubican solos</small></span></a>
+    <a class="menu-item" href="#/import">${I.upload}<span><b>Desde un archivo</b><small>${S.getCfg().claudeKey ? 'Foto, PDF, Word o texto' : 'Word (.docx) o texto (.txt)'}</small></span></a>`);
 }
 
 // ---------- Contexto de una canción (tono, capo, versión) ----------
@@ -524,7 +562,7 @@ function viewSong(id, q) {
   shell({
     title: svc ? `<span class="pos">${idx + 1}/${total}</span>` : '',
     back,
-    actions: `<button class="ibtn" data-act="songMenu" aria-label="Más opciones">${I.more}</button>`,
+    actions: `<button class="ibtn" data-act="shareSong" aria-label="Compartir canción">${I.share}</button><button class="ibtn" data-act="songMenu" aria-label="Más opciones">${I.more}</button>`,
     body,
     bar,
     cls: 'song-view',
@@ -605,6 +643,8 @@ function viewSong(id, q) {
   // Hoja de vista
   ACT.viewSheet = () => openSheet('Vista', () => prefsControls(true));
   bindPrefActs(() => { paint(); refreshSheet(); });
+
+  ACT.shareSong = () => shareItem('song', song, song.title, `${song.title}${song.artist ? ' — ' + song.artist : ''} (Tono ${song.key})`);
 
   // Menú
   ACT.songMenu = () => openSheet(song.title, () => `
@@ -705,8 +745,10 @@ function editorBlock(content) {
       <button type="button" data-act="edTab" data-t="prev">Vista previa</button>
     </div>
     <div class="ed-pane" id="pane-edit">
+      <p class="hint m0">Pegá la canción con los acordes arriba de la letra (de La Cuerda, Cifra Club, WhatsApp, Word…) y cada acorde se ubica solo en su sílaba.</p>
       <div class="ed-tools">
-        <button type="button" class="btn sm" data-act="edConv">${I.sparkle}Convertir acordes arriba</button>
+        <button type="button" class="btn sm primary" data-act="edPaste">${I.paste}Pegar canción</button>
+        <button type="button" class="btn sm" data-act="edConv">${I.sparkle}Convertir</button>
         <button type="button" class="btn sm" data-act="edTr" data-d="-1" aria-label="Bajar medio tono">−½</button>
         <button type="button" class="btn sm" data-act="edTr" data-d="1" aria-label="Subir medio tono">+½</button>
       </div>
@@ -715,21 +757,49 @@ function editorBlock(content) {
     </div>
     <div class="ed-pane song ${state.prefs.box ? 'box' : 'nobox'} mode-full" id="pane-prev" hidden><div class="song-body" id="pv"></div></div>`;
 }
-function bindEditor(getKey, setKey) {
+function bindEditor(getKey, setKey, meta = null) {
   const ta = $('#ta');
   const preview = () => { $('#pv').innerHTML = C.renderSong(ta.value, { latin: state.prefs.latin }); };
-  ACT.edTab = (el) => {
-    $$('.ed-tabs button').forEach((b) => b.classList.toggle('on', b === el));
-    $('#pane-edit').hidden = el.dataset.t !== 'edit';
-    $('#pane-prev').hidden = el.dataset.t !== 'prev';
-    if (el.dataset.t === 'prev') preview();
+  const showTab = (t) => {
+    $$('.ed-tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
+    $('#pane-edit').hidden = t !== 'edit';
+    $('#pane-prev').hidden = t !== 'prev';
+    if (t === 'prev') preview();
+  };
+  ACT.edTab = (el) => showTab(el.dataset.t);
+  const applyPaste = (txt, a = ta.selectionStart, b = ta.selectionEnd) => {
+    const n = C.countChordLines(txt);
+    let body = txt, m = {};
+    const fresh = !ta.value.trim() || (a === 0 && b === ta.value.length);
+    if (fresh && meta) { m = C.extractMeta(txt); body = m.body; }
+    const conv = C.textToChordPro(body);
+    ta.value = ta.value.slice(0, a) + conv + ta.value.slice(b);
+    if (meta && m.title && !meta.getTitle()) meta.setTitle(m.title);
+    if (meta && m.artist && !meta.getArtist()) meta.setArtist(m.artist);
+    const k = m.key || (fresh || !getKey() ? C.guessKey(ta.value) : '');
+    if (k) setKey(k);
+    toast(n ? `Ubiqué ${n} línea${n === 1 ? '' : 's'} de acordes en su sílaba ✓` : 'Pegado ✓', 'ok');
+    if (n) showTab('prev');
+  };
+  ta.addEventListener('paste', (e) => {
+    const txt = e.clipboardData?.getData('text/plain');
+    if (!txt || !C.countChordLines(txt)) return; // texto normal: pegado común
+    e.preventDefault();
+    applyPaste(txt);
+  });
+  ACT.edPaste = async () => {
+    let txt = '';
+    try { txt = await navigator.clipboard.readText(); } catch { /* sin permiso */ }
+    if (!txt) { ta.focus(); return toast('Mantené apretado el cuadro de texto y elegí “Pegar”'); }
+    applyPaste(txt, ta.selectionStart ?? ta.value.length, ta.selectionEnd ?? ta.value.length);
   };
   ACT.edConv = () => {
-    const out = C.textToChordPro(ta.value);
-    if (out === ta.value.trim()) return toast('Ya está en formato de acordes en línea');
-    ta.value = out;
-    if (!getKey()) setKey(C.guessKey(out));
-    toast('Convertido ✓ Revisá la vista previa', 'ok');
+    const n = C.countChordLines(ta.value);
+    if (!n) return toast('No encontré acordes arriba de la letra para convertir');
+    ta.value = C.textToChordPro(ta.value);
+    if (!getKey()) setKey(C.guessKey(ta.value));
+    toast(`Ubiqué ${n} línea${n === 1 ? '' : 's'} de acordes ✓`, 'ok');
+    showTab('prev');
   };
   ACT.edTr = (el) => {
     const k = getKey() || C.guessKey(ta.value);
@@ -763,14 +833,16 @@ function viewSongEdit(id, q) {
     </form>`;
   shell({ title: orig ? 'Editar canción' : 'Nueva canción', back: orig ? `#/song/${orig.id}` : '#/songs', body });
   const sel = $('#ekey');
+  const fT = $('#ef [name=title]'), fA = $('#ef [name=artist]');
   bindEditor(() => sel.value, (k) => {
     if (![...sel.options].some((o) => o.value === k)) sel.insertAdjacentHTML('beforeend', `<option value="${k}">${k}</option>`);
     sel.value = k;
-  });
+  }, { getTitle: () => fT.value.trim(), setTitle: (v) => { fT.value = v; }, getArtist: () => fA.value.trim(), setArtist: (v) => { fA.value = v; } });
   ACT.delSong = async () => {
     const used = state.db.services.filter((x) => x.songs.some((y) => y.songId === orig.id)).length;
     if (!confirm(`¿Eliminar “${orig.title}”?${used ? ` Está en ${used} servicio(s).` : ''}`)) return;
     state.db.songs = state.db.songs.filter((x) => x.id !== orig.id);
+    tomb(orig.id);
     location.hash = '#/songs';
     await commit('Canción eliminada');
   };
@@ -784,7 +856,7 @@ function viewSongEdit(id, q) {
       artist: String(f.get('artist')).trim(),
       key: f.get('key') || C.guessKey(content),
       bpm: Number(f.get('bpm')) || null,
-      content: C.looksLikeChordPro(content) ? content : C.textToChordPro(content),
+      content: C.textToChordPro(content),
       updatedAt: Date.now(),
     };
     const i = state.db.songs.findIndex((x) => x.id === out.id);
@@ -817,7 +889,7 @@ function viewMine(id, q) {
   $('#mf').onsubmit = (e) => {
     e.preventDefault();
     const content = $('#ta').value.replace(/\r/g, '').trim();
-    S.setMine(state.user.id, id, { content: C.looksLikeChordPro(content) ? content : C.textToChordPro(content), contentKey: key, key });
+    S.setMine(state.user.id, id, { content: C.textToChordPro(content), contentKey: key, key });
     state.live = { id: null };
     toast('Tu versión quedó guardada', 'ok');
     location.hash = `#/song/${id}${qs}`;
@@ -831,11 +903,10 @@ function viewImport() {
   const cfg = S.getCfg();
   const body = `
     <div class="card">
-      <h2 class="h2 m0">${I.sparkle} Importar canciones</h2>
-      <p class="muted">Subí una foto, captura, PDF o Word con los acordes arriba de la letra. ${cfg.claudeKey ? 'Claude ubica cada acorde en su sílaba.' : ''}</p>
-      ${cfg.claudeKey ? '' : '<p class="warn">Sin clave de Claude solo se convierten Word y texto (de forma automática simple). Para fotos y PDF cargá la clave en <a href="#/settings">Ajustes</a>.</p>'}
-      <label class="drop" for="imf">${I.upload}<span><b>Elegir archivo o sacar foto</b><small id="fname">Foto, PDF, Word (.docx) o .txt</small></span></label>
-      <input type="file" id="imf" accept="image/*,.pdf,.docx,.txt,.cho,.chordpro" hidden>
+      <h2 class="h2 m0">${I.upload} Importar canciones</h2>
+      <p class="muted">${cfg.claudeKey ? 'Subí una foto, captura, PDF o Word con los acordes arriba de la letra. Claude ubica cada acorde en su sílaba.' : 'Subí un Word o texto con los acordes arriba de la letra, o pegalo abajo. Cada acorde se ubica solo en su sílaba.'}</p>
+      <label class="drop" for="imf">${I.upload}<span><b>${cfg.claudeKey ? 'Elegir archivo o sacar foto' : 'Elegir archivo'}</b><small id="fname">${cfg.claudeKey ? 'Foto, PDF, Word (.docx) o .txt' : 'Word (.docx) o texto (.txt)'}</small></span></label>
+      <input type="file" id="imf" accept="${cfg.claudeKey ? 'image/*,.pdf,' : ''}.docx,.txt,.cho,.chordpro" hidden>
       <div class="or"><span>o pegá el texto</span></div>
       <textarea id="imt" class="code" rows="8" spellcheck="false" placeholder="G            D/F#&#10;Cuan grande es Él…"></textarea>
       <button class="btn primary big block" data-act="imGo" id="imgo">${I.sparkle}Extraer acordes</button>
@@ -844,7 +915,7 @@ function viewImport() {
     <div id="imres" class="list"></div>`;
   shell({ title: 'Importar', back: '#/songs', body });
   let file = null;
-  $('#imf').onchange = (e) => { file = e.target.files[0] || null; $('#fname').textContent = file ? file.name : 'Foto, PDF, Word (.docx) o .txt'; };
+  $('#imf').onchange = (e) => { file = e.target.files[0] || null; if (file) $('#fname').textContent = file.name; };
 
   const paintDrafts = () => {
     $('#imres').innerHTML = state.drafts.map((d, i) => `
@@ -915,6 +986,7 @@ function viewSettings() {
         <li>Generate token, copialo y pegalo acá.</li></ol>
       </details>
       <div class="row2"><button class="btn" data-act="ghSave">Guardar y probar</button><button class="btn primary" data-act="publish">${I.cloud}Publicar ahora</button></div>
+      <button class="btn ghost block" data-act="regen">${I.share}Regenerar todas las miniaturas para compartir</button>
       <p class="hint">${state.db._dirty ? '⚠️ Hay cambios sin publicar.' : 'Todo publicado.'}</p>
     </div>
 
@@ -985,6 +1057,7 @@ function viewSettings() {
         rec.role = String(f.get('role')).trim();
         rec.admin = rec.id === u.id ? true : !!f.get('admin');
         if (f.get('pass')) rec.pass = await S.hashPass(f.get('pass'));
+        touch(rec);
         if (!x.id) state.db.users.push(rec);
         closeSheet();
         await commit('Músico guardado');
@@ -995,6 +1068,7 @@ function viewSettings() {
   ACT.delUser = async (el) => {
     if (!confirm('¿Eliminar este músico?')) return;
     state.db.users = state.db.users.filter((y) => y.id !== el.dataset.id);
+    tomb(el.dataset.id);
     closeSheet();
     await commit('Músico eliminado');
     viewSettings();

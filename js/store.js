@@ -114,34 +114,84 @@ export async function testGitHub() {
   return true;
 }
 
-export async function publish(db, who = '') {
+/** Une la base local con la publicada: gana la versión más nueva de cada elemento. */
+export function mergeDB(local, remote) {
+  if (!remote) return local;
+  const deleted = { ...(remote.deleted || {}), ...(local.deleted || {}) };
+  const out = { ...remote, ...local, deleted };
+  for (const k of ['users', 'songs', 'services']) {
+    const map = new Map();
+    for (const x of remote[k] || []) map.set(x.id, x);
+    for (const x of local[k] || []) {
+      const r = map.get(x.id);
+      if (!r || (x.updatedAt || 0) >= (r.updatedAt || 0)) map.set(x.id, x);
+    }
+    out[k] = [...map.values()].filter((x) => !deleted[x.id]);
+  }
+  return out;
+}
+
+async function readRepoJSON(path) {
+  const cfg = getCfg();
+  const r = await gh(`/contents/${path}?ref=${cfg.branch}&t=${Date.now()}`, { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`No pude leer ${path} del repo (${r.status})`);
+  return JSON.parse(await r.text());
+}
+
+async function ghJSON(url, method, body) {
+  const r = await gh(url, { method, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error(`GitHub ${method} ${url.split('/').slice(0, 3).join('/')} → ${r.status}: ${(await r.text()).slice(0, 120)}`);
+  return r.json();
+}
+
+/** Un solo commit con varios archivos (texto o base64) y borrados */
+async function commitFiles(files, deletes, message) {
+  const cfg = getCfg();
+  const ref = await (await gh(`/git/ref/heads/${cfg.branch}`, { cache: 'no-store' })).json();
+  const head = ref.object.sha;
+  const headCommit = await (await gh(`/git/commits/${head}`)).json();
+  const entries = [];
+  for (let i = 0; i < files.length; i += 4) {
+    const chunk = files.slice(i, i + 4);
+    const blobs = await Promise.all(chunk.map((f) => ghJSON('/git/blobs', 'POST', f.base64 != null
+      ? { content: f.base64, encoding: 'base64' }
+      : { content: toB64(f.content), encoding: 'base64' })));
+    chunk.forEach((f, j) => entries.push({ path: f.path, mode: '100644', type: 'blob', sha: blobs[j].sha }));
+  }
+  for (const p of deletes) entries.push({ path: p, mode: '100644', type: 'blob', sha: null });
+  let tree;
+  try {
+    tree = await ghJSON('/git/trees', 'POST', { base_tree: headCommit.tree.sha, tree: entries });
+  } catch (e) {
+    // Si algún archivo a borrar ya no existe, reintenta sin borrados
+    if (!deletes.length) throw e;
+    tree = await ghJSON('/git/trees', 'POST', { base_tree: headCommit.tree.sha, tree: entries.filter((x) => x.sha) });
+  }
+  const commit = await ghJSON('/git/commits', 'POST', { message, tree: tree.sha, parents: [head] });
+  await ghJSON(`/git/refs/heads/${cfg.branch}`, 'PATCH', { sha: commit.sha });
+}
+
+/**
+ * Publica: baja lo último del repo, une, genera los links para compartir y sube todo en un commit.
+ * extras(db, prevShare) → { files, deletes } (archivos adicionales a publicar)
+ */
+export async function publish(db, who = '', extras = null) {
   const cfg = getCfg();
   if (!cfg.ghToken) throw new Error('Configurá el token de GitHub en Ajustes para publicar');
-  const clean = { ...db };
-  delete clean._dirty;
-  clean.updatedAt = Date.now();
-  const body = JSON.stringify(clean, null, 1);
-  let sha;
-  const g = await gh(`/contents/${cfg.path}?ref=${cfg.branch}&t=${Date.now()}`, { cache: 'no-store' });
-  if (g.ok) sha = (await g.json()).sha;
-  else if (g.status !== 404) throw new Error(`No pude leer el repo (${g.status})`);
-  const p = await gh(`/contents/${cfg.path}`, {
-    method: 'PUT',
-    body: JSON.stringify({
-      message: `Datos actualizados${who ? ' por ' + who : ''}`,
-      content: toB64(body),
-      branch: cfg.branch,
-      ...(sha ? { sha } : {}),
-    }),
-  });
-  if (!p.ok) {
-    const t = await p.text();
-    throw new Error(`Error al publicar (${p.status}): ${t.slice(0, 140)}`);
+  const remote = await readRepoJSON(cfg.path);
+  const merged = mergeDB(db, remote);
+  delete merged._dirty;
+  merged.updatedAt = Date.now();
+  let files = [], deletes = [];
+  if (extras) {
+    const prevShare = (await readRepoJSON('data/share.json').catch(() => null)) || {};
+    ({ files, deletes } = await extras(merged, prevShare));
   }
-  db.updatedAt = clean.updatedAt;
-  delete db._dirty;
-  write(LS.db, db);
-  return true;
+  files.unshift({ path: cfg.path, content: JSON.stringify(merged, null, 1) });
+  await commitFiles(files, deletes, `Datos actualizados${who ? ' por ' + who : ''}`);
+  write(LS.db, merged);
+  return merged;
 }
 
 export function exportBackup(db, userId) {

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acordes Martelli</title>
+<style>body{margin:0;background:#0e0e10;color:#9b9ba3;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}</style>
+<script>
+  // Links lindos (/servicio/... o /cancion/...) que todavía no tienen página: busca en los datos y abre la app
+  (async function () {
+    var base = location.pathname.indexOf('/acordes-martelli/') === 0 ? '/acordes-martelli/' : '/';
+    var m = location.pathname.slice(base.length).match(/^(servicio|cancion)\/([^/]+)/);
+    var target = base;
+    if (m) {
+      try {
+        var db = await (await fetch(base + 'data/db.json', { cache: 'no-store' })).json();
+        var list = m[1] === 'servicio' ? db.services : db.songs;
+        var it = list.find(function (x) { return x.slug === m[2]; });
+        if (it) target = base + '#/' + (m[1] === 'servicio' ? 's/' : 'song/') + it.id;
+      } catch (e) {}
+    }
+    location.replace(target);
+  })();
+</script>
+</head>
+<body>Abriendo Acordes Martelli…</body>
+</html>

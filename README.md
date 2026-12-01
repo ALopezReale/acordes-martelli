@@ -25,3 +25,13 @@ Las preferencias y versiones personales se guardan en cada dispositivo.
 [G]Cuan gran[D/F#]de es Él
 [C] [D] [G] x2
 ```
+
+## Links para compartir
+Cada servicio y canción tiene un link descriptivo con miniatura (WhatsApp, mail, Telegram):
+- `…/servicio/domingo-6-de-diciembre-2026/`
+- `…/cancion/nombre-de-la-cancion/`
+
+Se generan solos al publicar desde la app (páginas estáticas + imagen `og-*.jpg`).
+
+## Usarla en la compu (sin internet)
+Doble clic en **Abrir app local.bat** (Windows). Abre la app en `http://localhost:8080`.

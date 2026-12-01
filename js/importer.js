@@ -1,5 +1,5 @@
 // Acordes Martelli — importación de canciones (foto, PDF, Word, texto) con Claude
-import { textToChordPro, guessKey, normalizeKey, looksLikeChordPro } from './chords.js';
+import { textToChordPro, guessKey, normalizeKey, looksLikeChordPro, extractMeta } from './chords.js';
 
 const PROMPT = `Sos un transcriptor experto de cancioneros de alabanza. Te paso un documento (foto, PDF o texto) con una o varias canciones donde los acordes están escritos en la línea de arriba de la letra.
 
@@ -105,20 +105,20 @@ function cleanSong(s) {
     artist: String(s.artist || '').trim(),
     key: normalizeKey(s.key) || guessKey(content),
     bpm: Number(s.bpm) || null,
-    content: looksLikeChordPro(content) ? content : textToChordPro(content),
+    content: textToChordPro(content),
   };
 }
 
 /** Conversión local (sin IA) de texto con acordes arriba de la letra */
 export function localConvert(text, title = '') {
-  const content = textToChordPro(text);
-  let t = title;
+  const m = extractMeta(text);
+  const content = textToChordPro(m.body);
+  let t = m.title || title;
   if (!t) {
-    const first = content.split('\n').map((l) => l.replace(/\[[^\]]*\]/g, '').trim())
-      .find((l, i, arr) => /\p{L}{2,}/u.test(l) && !content.split('\n')[i].startsWith('#'));
-    t = first ? first.replace(/[,.;:]+$/, '').slice(0, 60) : 'Sin título';
+    const first = content.split('\n').find((l) => !l.startsWith('#') && /\p{L}{2,}/u.test(l.replace(/\[[^\]]*\]/g, '')));
+    t = first ? first.replace(/\[[^\]]*\]/g, '').trim().replace(/[,.;:]+$/, '').slice(0, 60) : 'Sin título';
   }
-  return [{ title: t, artist: '', key: guessKey(content), bpm: null, content }];
+  return [{ title: t, artist: m.artist, key: m.key || guessKey(content), bpm: null, content }];
 }
 
 /**
@@ -144,7 +144,7 @@ export async function extractSongs({ file, text }, cfg, onStatus = () => {}) {
     }
   }
   if (!text || !text.trim()) throw new Error('No hay texto para convertir');
-  if (looksLikeChordPro(text) || !useAI) {
+  if (!useAI || (looksLikeChordPro(text) && !/\n\s*[A-G][#b]?m?7?\s{2,}[A-G]/.test(text))) {
     onStatus('Convirtiendo…');
     return localConvert(text, file ? file.name.replace(/\.[^.]+$/, '') : '');
   }
