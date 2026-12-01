@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1796168294992,
+ "updatedAt": 1796168422076,
  "users": [
   {
    "id": "ammiel",
@@ -3866,23 +3866,38 @@
   {
    "id": "svc1",
    "date": "2026-12-06",
-   "title": "Servicio dominical",
-   "notes": "Servicio de prueba: borralo cuando cargues el real.",
+   "title": "Reunión 6 de diciembre",
+   "notes": "Llegada de Ian",
    "songs": [
     {
-     "songId": "demo2",
+     "songId": "t133",
      "key": "",
-     "notes": "Coro x2 al final"
+     "notes": "Mel cajón "
     },
     {
-     "songId": "demo1",
+     "songId": "t37",
+     "key": "",
+     "notes": ""
+    },
+    {
+     "songId": "t19",
+     "key": "",
+     "notes": ""
+    },
+    {
+     "songId": "t23",
+     "key": "",
+     "notes": ""
+    },
+    {
+     "songId": "t39",
      "key": "",
      "notes": ""
     }
    ],
    "slug": "domingo-6-de-diciembre-2026",
    "slugDate": "2026-12-06",
-   "updatedAt": 1796167732477
+   "updatedAt": 1796168421277
   }
  ],
  "deleted": {}
