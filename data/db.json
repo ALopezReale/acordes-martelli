@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1796168272309,
+ "updatedAt": 1796168285709,
  "users": [
   {
    "id": "ammiel",
@@ -40,6 +40,14 @@
    "admin": false,
    "pass": "6f101538e98b05b03a946d52ffd51f90a99fa911d4eed32465d960d286fdec23",
    "updatedAt": 1796168271425
+  },
+  {
+   "id": "mx5c7ypfn9ybs",
+   "name": "David",
+   "role": "Melódica, Piano",
+   "admin": false,
+   "pass": "6f101538e98b05b03a946d52ffd51f90a99fa911d4eed32465d960d286fdec23",
+   "updatedAt": 1796168285043
   }
  ],
  "songs": [
