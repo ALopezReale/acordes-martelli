@@ -4,7 +4,7 @@ import * as S from './store.js';
 import { extractSongs } from './importer.js';
 import { buildShareFiles, assignSlugs, shareLink, dateLong } from './share.js';
 
-export const APP_VERSION = '1.2.0';
+export const APP_VERSION = '1.2.1';
 
 const app = document.getElementById('app');
 const $ = (s, r = document) => r.querySelector(s);
@@ -448,7 +448,7 @@ function viewServiceEdit(id) {
     let qy = '';
     openSheet('Agregar canción', () => {
       const list = [...state.db.songs].sort(songSort(/^\d/.test(qy.trim()) ? 'num' : (state.prefs.sort || 'num')))
-        .filter((s) => matchSong(s, qy, false)).slice(0, 80);
+        .filter((s) => matchSong(s, qy, false));
       return `<div class="search"><span>${I.search}</span><input id="aq" placeholder="Número o nombre" value="${esc(qy)}" autocomplete="off"></div>
         <div class="pick-list">${list.map((s) => `<button class="pick" data-act="pickSong" data-id="${s.id}"><b>${esc(songLabel(s))}</b><small>${esc(s.artist || '')}</small><em>${esc(keyLabel(s.key))}</em>${ed.songs.some((x) => x.songId === s.id) ? '<span class="tag">en lista</span>' : ''}</button>`).join('') || '<p class="muted pad">Sin resultados</p>'}</div>`;
     }, (root) => {
@@ -775,6 +775,7 @@ function editorBlock(content) {
       <div class="ed-tools">
         <button type="button" class="btn sm primary" data-act="edPaste">${I.paste}Pegar canción</button>
         <button type="button" class="btn sm" data-act="edConv">${I.sparkle}Convertir</button>
+        <button type="button" class="btn sm" data-act="edCompact" title="Une renglones cortos de a dos">Unir renglones cortos</button>
         <button type="button" class="btn sm" data-act="edTr" data-d="-1" aria-label="Bajar medio tono">−½</button>
         <button type="button" class="btn sm" data-act="edTr" data-d="1" aria-label="Subir medio tono">+½</button>
       </div>
@@ -826,6 +827,13 @@ function bindEditor(getKey, setKey, meta = null) {
     if (!getKey()) setKey(C.guessKey(ta.value));
     toast(`Ubiqué ${n} línea${n === 1 ? '' : 's'} de acordes ✓`, 'ok');
     showTab('prev');
+  };
+  ACT.edCompact = () => {
+    const before = ta.value;
+    ta.value = C.compactLines(C.textToChordPro(ta.value));
+    const diff = before.split('\n').length - ta.value.split('\n').length;
+    toast(diff > 0 ? `Uní ${diff} renglón${diff === 1 ? '' : 'es'} ✓ (tocá de nuevo para unir más)` : 'No hay renglones cortos para unir');
+    if (diff > 0) showTab('prev');
   };
   ACT.edTr = (el) => {
     const k = getKey() || C.guessKey(ta.value);

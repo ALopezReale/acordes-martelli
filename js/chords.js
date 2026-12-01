@@ -188,7 +188,28 @@ export function isChordLine(line) {
   return chords > 0 && other === 0;
 }
 
-const SECTION_WORDS = 'intro(?:ducci[oó]n)?|verso|verse|estrofa|coro|chorus|pre-?\\s?coro|pre-?\\s?chorus|precoro|puente|bridge|interludio|instrumental|final|outro|ending|tag|solo|vamp|refr[aá]n|post-?\\s?coro';
+const SECTION_WORDS = '(?:primera|primeira|segunda|tercera|terceira|cuarta|quarta|1ra|2da|3ra)\\s+parte|intro(?:ducci[oó]n)?|verso|verse|estrofa|estribillo|coro|chorus|pr[eé]-?\\s?coro|pr[eé]-?\\s?chorus|precoro|pr[eé]-?\\s?refr[aã]o|puente|ponte|bridge|interludio|instrumental|final|outro|ending|tag|solo|vamp|refr[aáã][no]o?|post-?\\s?coro';
+const ORD = { primera: 1, primeira: 1, '1ra': 1, segunda: 2, '2da': 2, tercera: 3, terceira: 3, '3ra': 3, cuarta: 4, quarta: 4 };
+
+/** Unifica nombres de secciones: Estrofa N, Coro, Pre-coro, Puente, Intro, Final… */
+export function normalizeSection(raw) {
+  let t = String(raw || '').trim().replace(/[:\s]+$/, '').replace(/\s+/g, ' ');
+  const low = t.toLowerCase();
+  const rep = (/(\(?\s*x\s*\d+\s*\)?)$/i.exec(t) || [''])[0].replace(/[()\s]/g, '');
+  const num = (/\b(\d+)\b/.exec(low.replace(/x\s*\d+/, '')) || [])[1];
+  const ord = /^(\S+)\s+parte/.exec(low);
+  let name;
+  if (ord) return 'Estrofa ' + (ORD[ord[1]] || 1) + (rep ? ' ' + rep : '');
+  if (/^(verso|verse|estrofa)/.test(low)) name = 'Estrofa';
+  else if (/^(pr[eé]|precoro)/.test(low)) name = 'Pre-coro';
+  else if (/^(coro|chorus|estribillo|refr)/.test(low)) name = 'Coro';
+  else if (/^(puente|ponte|bridge)/.test(low)) name = 'Puente';
+  else if (/^post/.test(low)) name = 'Post-coro';
+  else if (/^intro/.test(low)) name = 'Intro';
+  else if (/^(final|outro|ending)/.test(low)) name = 'Final';
+  else name = t.charAt(0).toUpperCase() + t.slice(1).toLowerCase();
+  return name + (num ? ' ' + num : '') + (rep ? ' ' + rep : '');
+}
 const SECTION_RE = new RegExp('^\\s*[\\[(]?\\s*((?:' + SECTION_WORDS + ')(?:\\s*\\d+)?(?:\\s*\\(?\\s*x\\s*\\d+\\s*\\)?)?)\\s*[\\])]?\\s*:?\\s*(.*)$', 'i');
 
 function matchSection(line) {
@@ -196,8 +217,7 @@ function matchSection(line) {
   if (!m) return null;
   const rest = m[2].trim();
   if (rest && !isChordLine(rest)) return null;
-  const label = m[1].trim().replace(/\s+/g, ' ');
-  return { label: label.charAt(0).toUpperCase() + label.slice(1), rest };
+  return { label: normalizeSection(m[1]), rest };
 }
 
 function chordToken(tok) {
@@ -283,6 +303,16 @@ export function textToChordPro(text) {
   const out = [];
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].replace(/\s+$/, '');
+    // Tablaturas (E|---3---) se omiten
+    if (/^\s*[EADGBe]\s?\|[-\d|hpbrx/\\~()\s.]+$/.test(line)) continue;
+    // Secciones entre corchetes al estilo Cifra Club: [Intro] G D, [Refrão]
+    const bs = /^\s*\[([^\]]+)\]\s*(.*)$/.exec(line);
+    if (bs && !parseChord(bs[1]) && !/^tab/i.test(bs[1])) {
+      out.push('# ' + normalizeSection(bs[1]));
+      if (bs[2].trim()) out.push(isChordLine(bs[2]) ? chordsOnlyLine(bs[2]) : bs[2].trim());
+      continue;
+    }
+    if (bs && /^tab/i.test(bs[1])) continue;
     // Líneas que ya están en formato [acorde]texto o son secciones: se dejan igual
     if (HAS_BRACKET.test(line) || /^\s*#/.test(line) || /^\s*\{.*\}\s*$/.test(line)) { out.push(line); continue; }
     const sec = matchSection(line);
@@ -301,7 +331,31 @@ export function textToChordPro(text) {
     }
     out.push(line);
   }
-  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  // Numera las estrofas sin número (Estrofa → Estrofa 1, 2…)
+  let n = 0;
+  const res = out.map((l) => {
+    const m = /^# Estrofa(?: (\d+))?(.*)$/.exec(l);
+    if (!m) return l;
+    n = m[1] ? +m[1] : n + 1;
+    return `# Estrofa ${n}${m[2]}`;
+  });
+  return res.join('\n').replace(/^(# .*)\n(\s*\n)+/gm, '$1\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+/** Une renglones cortos consecutivos de letra (dos por renglón) cuando entran cómodos */
+export function compactLines(text, max = 44) {
+  const lines = String(text || '').split('\n');
+  const vis = (l) => l.replace(/\[[^\]]*\]/g, '').trim();
+  const lyric = (l) => l.trim() && !/^\s*#/.test(l) && !/^\s*\{/.test(l) && vis(l).length > 0 && /\p{L}/u.test(vis(l));
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const a = lines[i], b = lines[i + 1];
+    if (b !== undefined && lyric(a) && lyric(b) && vis(a).length + vis(b).length + 1 <= max) {
+      out.push(a.replace(/\s+$/, '') + ' ' + b.replace(/^\s+/, ''));
+      i++;
+    } else out.push(a);
+  }
+  return out.join('\n');
 }
 
 // ---------- Render ----------
