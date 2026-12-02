@@ -1,10 +1,10 @@
 // Acordes Martelli — app principal (SPA, rutas por hash)
-import * as C from './chords.js';
-import * as S from './store.js';
-import { extractSongs } from './importer.js';
-import { buildShareFiles, assignSlugs, shareLink, dateLong } from './share.js';
+import * as C from './chords.js?v=1.2.2';
+import * as S from './store.js?v=1.2.2';
+import { extractSongs } from './importer.js?v=1.2.2';
+import { buildShareFiles, assignSlugs, shareLink, dateLong } from './share.js?v=1.2.2';
 
-export const APP_VERSION = '1.2.1';
+export const APP_VERSION = '1.2.2';
 
 const app = document.getElementById('app');
 const $ = (s, r = document) => r.querySelector(s);
@@ -798,7 +798,7 @@ function bindEditor(getKey, setKey, meta = null) {
     const n = C.countChordLines(txt);
     let body = txt, m = {};
     const fresh = !ta.value.trim() || (a === 0 && b === ta.value.length);
-    if (fresh && meta) { m = C.extractMeta(txt); body = m.body; }
+    if (fresh) { m = C.extractMeta(txt); body = m.body; }
     const conv = C.textToChordPro(body);
     ta.value = ta.value.slice(0, a) + conv + ta.value.slice(b);
     if (meta && m.title && !meta.getTitle()) meta.setTitle(m.title);
@@ -809,24 +809,21 @@ function bindEditor(getKey, setKey, meta = null) {
     if (n) showTab('prev');
   };
   ta.addEventListener('paste', (e) => {
-    const txt = e.clipboardData?.getData('text/plain');
+    const txt = C.cleanText(e.clipboardData?.getData('text/plain'));
     if (!txt || !C.countChordLines(txt)) return; // texto normal: pegado común
     e.preventDefault();
     applyPaste(txt);
   });
   ACT.edPaste = async () => {
     let txt = '';
-    try { txt = await navigator.clipboard.readText(); } catch { /* sin permiso */ }
+    try { txt = C.cleanText(await navigator.clipboard.readText()); } catch { /* sin permiso */ }
     if (!txt) { ta.focus(); return toast('Mantené apretado el cuadro de texto y elegí “Pegar”'); }
     applyPaste(txt, ta.selectionStart ?? ta.value.length, ta.selectionEnd ?? ta.value.length);
   };
   ACT.edConv = () => {
     const n = C.countChordLines(ta.value);
-    if (!n) return toast('No encontré acordes arriba de la letra para convertir');
-    ta.value = C.textToChordPro(ta.value);
-    if (!getKey()) setKey(C.guessKey(ta.value));
-    toast(`Ubiqué ${n} línea${n === 1 ? '' : 's'} de acordes ✓`, 'ok');
-    showTab('prev');
+    if (!n) return toast('No encontré líneas de acordes arriba de la letra');
+    applyPaste(ta.value, 0, ta.value.length);
   };
   ACT.edCompact = () => {
     const before = ta.value;

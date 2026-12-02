@@ -231,6 +231,46 @@ function chordsOnlyLine(line) {
   return line.trim().split(/\s+/).map((t) => (tokenIsNeutral(t) ? t : chordToken(t))).join(' ');
 }
 
+// ---------- Sílabas (español) para ubicar el acorde al inicio de la sílaba ----------
+const VOW = 'aeiouáéíóúü';
+const STRONG = 'aeoáéóíú';
+const INSEP = new Set(['pl', 'bl', 'fl', 'cl', 'gl', 'pr', 'br', 'fr', 'cr', 'gr', 'tr', 'dr', 'ch', 'll', 'rr']);
+export function syllableStarts(word) {
+  const w = word.toLowerCase();
+  const nuclei = [];
+  let i = 0;
+  while (i < w.length) {
+    if (VOW.includes(w[i])) {
+      let j = i + 1;
+      while (j < w.length && VOW.includes(w[j]) && !(STRONG.includes(w[j - 1]) && STRONG.includes(w[j]))) j++;
+      nuclei.push([i, j]);
+      i = j;
+    } else i++;
+  }
+  const starts = [0];
+  for (let k = 1; k < nuclei.length; k++) {
+    const a = nuclei[k - 1][1], b = nuclei[k][0];
+    const cons = w.slice(a, b);
+    if (!cons.length) starts.push(b);
+    else if (cons.length === 1) starts.push(b - 1);
+    else starts.push(INSEP.has(cons.slice(-2)) ? b - 2 : b - 1);
+  }
+  return starts;
+}
+function snapToSyllable(lyric, pos) {
+  if (!/\p{L}/u.test(lyric[pos] || '')) return pos;
+  let a = pos, b = pos;
+  while (a > 0 && /\p{L}/u.test(lyric[a - 1])) a--;
+  while (b < lyric.length && /\p{L}/u.test(lyric[b])) b++;
+  const starts = syllableStarts(lyric.slice(a, b)).map((x) => a + x);
+  return starts.reduce((best, x) => (Math.abs(x - pos) < Math.abs(best - pos) ? x : best), starts[0]);
+}
+
+/** Limpia caracteres invisibles y espacios raros de texto pegado */
+export function cleanText(text) {
+  return String(text || '').replace(/\r\n?/g, '\n').replace(/[\u200B-\u200F\u2060\uFEFF\u00AD]/g, '').replace(/[\u00A0\u2000-\u200A\u202F\u205F\u3000]/g, ' ');
+}
+
 function mergeLine(chordLine, lyric) {
   const tokens = [];
   const re = /\S+/g;
@@ -245,6 +285,7 @@ function mergeLine(chordLine, lyric) {
       while (lyric[j] === ' ') j++;
       if (j < lyric.length && j - t.pos <= 2 && !tokens.some((o) => o.pos > t.pos && o.pos <= j)) t.pos = j;
     }
+    if (piece && t.pos < lyric.length) t.pos = Math.max(last, snapToSyllable(lyric, t.pos));
     if (t.pos >= lyric.length) {
       out += lyric.slice(last) + (out || lyric ? ' ' : '') + (piece || t.tok);
       last = lyric.length;
@@ -259,7 +300,7 @@ function mergeLine(chordLine, lyric) {
 
 /** Cuenta líneas de acordes "arriba de la letra" */
 export function countChordLines(text) {
-  return String(text || '').split('\n').filter((l) => !HAS_BRACKET.test(l) && isChordLine(l)).length;
+  return cleanText(text).split('\n').filter((l) => !HAS_BRACKET.test(l) && isChordLine(l)).length;
 }
 
 const META_RE = /^\s*(tom|tono|tonalidad|key|clave)\s*[:=-]\s*(\S+)/i;
@@ -270,7 +311,7 @@ const JUNK_RE = /^\s*(cifra|composici[oó]n|composição|capo|afinaci[oó]n|afin
  * Las líneas antes de la primera línea de acordes o sección se toman como encabezado.
  */
 export function extractMeta(text) {
-  const lines = String(text || '').replace(/\r/g, '').split('\n');
+  const lines = cleanText(text).split('\n');
   const meta = { title: '', artist: '', key: '' };
   const kept = [];
   for (const l of lines) {
@@ -298,7 +339,7 @@ export function looksLikeChordPro(text) {
 const HAS_BRACKET = /\[[^\]]+\]/;
 
 export function textToChordPro(text) {
-  const src = String(text || '').replace(/\r/g, '').replace(/\t/g, '    ').replace(/ /g, ' ');
+  const src = cleanText(text).replace(/\t/g, '    ');
   const lines = src.split('\n');
   const out = [];
   for (let i = 0; i < lines.length; i++) {

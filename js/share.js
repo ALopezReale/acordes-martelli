@@ -1,7 +1,7 @@
 // Acordes Martelli — links para compartir con miniatura (Open Graph)
 // Genera páginas estáticas /servicio/<slug>/ y /cancion/<slug>/ con su imagen og-*.png,
 // que WhatsApp, Telegram o el mail muestran como tarjeta. La página redirige a la app.
-import { uniqueChords } from './chords.js';
+import { uniqueChords } from './chords.js?v=1.2.2';
 
 export const SHARE_V = 4;
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
