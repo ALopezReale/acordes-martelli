@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1796170343028,
+ "updatedAt": 1796170713656,
  "users": [
   {
    "id": "ammiel",
@@ -3911,8 +3911,14 @@
    "date": "2026-12-05",
    "title": "Reunión de jóvenes",
    "notes": "",
-   "songs": [],
-   "updatedAt": 1796169323564,
+   "songs": [
+    {
+     "songId": "mx5cu23d7yrxp",
+     "key": "",
+     "notes": ""
+    }
+   ],
+   "updatedAt": 1796170712940,
    "slug": "sabado-5-de-diciembre-2026",
    "slugDate": "2026-12-05"
   }
