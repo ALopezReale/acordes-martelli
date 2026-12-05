@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1796433785822,
+ "updatedAt": 1796434652365,
  "users": [
   {
    "id": "ammiel",
@@ -3920,6 +3920,18 @@
    "cat": "",
    "updatedAt": 1796433615736,
    "slug": "la-gloria-de-dios"
+  },
+  {
+   "id": "mx9qlk9rsith9",
+   "title": "Señor Eres Fiel",
+   "artist": "Israel Houghton",
+   "key": "E",
+   "bpm": null,
+   "content": "# Intro\n[E]-[B]-[D]-[A] (x4)\n# Estrofa 1\nSe[E]ñor eres fiel y tu [B]misericordia es e[D]terna [A]\nSe[E]ñor eres fiel y tu [B]misericordia es e[D]terna [A]\n\n# Pre coro\n[A]Gente de toda [B]lengua y nación\nDe [C]generación a [D]generación\n\n# Coro\nTe ado[E]ramos [B]hoy\n[D]Aleluya, [A]aleluya\nTe ado[E]ramos [B]hoy\nEres se[D]ñor [A]\n\nTe ado[E]ramos [B]hoy\n[D]Aleluya, [A]aleluya\nTe ado[E/G#]ramos [B]hoy\nEres se[C]ñor [D]\nEres [E]fiel -[B]-[D]-[A]\n\n# Estrofa 2\nSe[E]ñor eres fiel y tu [B]misericordia es e[D]terna [A]\nSe[E]ñor eres fiel y tu [B]misericordia es e[D]terna [A]\n\n# Pre coro\n[A]Gente de toda [B]lengua y nación\nDe [C]generación a [D]generación\n\n# Coro\nTe ado[E]ramos [B]hoy\n[D]Aleluya, [A]aleluya\nTe ado[E]ramos [B]hoy\nEres se[D]ñor [A]\n\nTe ado[E]ramos [B]hoy\n[D]Aleluya, [A]aleluya\nTe ado[E/G#]ramos [B]hoy\nEres se[C]ñor [D]\nEres [E]fiel -[B]-[D]-[A]\n[E]",
+   "num": "",
+   "cat": "",
+   "updatedAt": 1796434651647,
+   "slug": "senor-eres-fiel"
   }
  ],
  "services": [
