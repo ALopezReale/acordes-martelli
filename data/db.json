@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1796434735898,
+ "updatedAt": 1796434759540,
  "users": [
   {
    "id": "ammiel",
@@ -56,6 +56,14 @@
    "admin": false,
    "pass": "6f101538e98b05b03a946d52ffd51f90a99fa911d4eed32465d960d286fdec23",
    "updatedAt": 1796434735428
+  },
+  {
+   "id": "mx9qvfe5eksz4",
+   "name": "Dan Cabrera",
+   "role": "Percusión / Batería / Voz",
+   "admin": false,
+   "pass": "6f101538e98b05b03a946d52ffd51f90a99fa911d4eed32465d960d286fdec23",
+   "updatedAt": 1796434759085
   }
  ],
  "songs": [
