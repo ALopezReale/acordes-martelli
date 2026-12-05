@@ -1,5 +1,5 @@
 // Acordes Martelli — importación de canciones (foto, PDF, Word, texto) con Claude
-import { textToChordPro, guessKey, normalizeKey, looksLikeChordPro, extractMeta } from './chords.js?v=1.2.2';
+import { textToChordPro, guessKey, normalizeKey, looksLikeChordPro, extractMeta } from './chords.js?v=1.3.0';
 
 const PROMPT = `Sos un transcriptor experto de cancioneros de alabanza. Te paso un documento (foto, PDF o texto) con una o varias canciones donde los acordes están escritos en la línea de arriba de la letra.
 

@@ -58,8 +58,9 @@ export function parseChord(raw) {
 
 export const isChord = (s) => parseChord(s) !== null;
 
+const MIX = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
 export function spell(i, flat) {
-  return (flat ? FLAT : SHARP)[((i % 12) + 12) % 12];
+  return (flat === 'mix' ? MIX : flat ? FLAT : SHARP)[((i % 12) + 12) % 12];
 }
 
 /** Convierte a string (americano) transpuesto. Si no es acorde, devuelve el original. */
@@ -88,8 +89,10 @@ export function keyName(idx, minor) {
   return minor ? MINOR_KEYS[idx] : MAJOR_KEYS[idx];
 }
 
+/** true = bemoles, false = sostenidos, 'mix' = C mayor / A menor (Bb, Eb, Ab pero F#, C#) */
 export function prefersFlat(idx, minor) {
   idx = ((idx % 12) + 12) % 12;
+  if ((!minor && idx === 0) || (minor && idx === 9)) return 'mix';
   return minor ? FLAT_MINOR.has(idx) : FLAT_MAJOR.has(idx);
 }
 

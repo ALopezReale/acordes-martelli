@@ -413,3 +413,5 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+.btn.admin-all { border-color: var(--chord-line); color: var(--chord); }

@@ -1,10 +1,10 @@
 // Acordes Martelli — app principal (SPA, rutas por hash)
-import * as C from './chords.js?v=1.2.2';
-import * as S from './store.js?v=1.2.2';
-import { extractSongs } from './importer.js?v=1.2.2';
-import { buildShareFiles, assignSlugs, shareLink, dateLong } from './share.js?v=1.2.2';
+import * as C from './chords.js?v=1.3.0';
+import * as S from './store.js?v=1.3.0';
+import { extractSongs } from './importer.js?v=1.3.0';
+import { buildShareFiles, assignSlugs, shareLink, dateLong } from './share.js?v=1.3.0';
 
-export const APP_VERSION = '1.2.2';
+export const APP_VERSION = '1.3.0';
 
 const app = document.getElementById('app');
 const $ = (s, r = document) => r.querySelector(s);
@@ -652,6 +652,7 @@ function viewSong(id, q) {
         <small>${ctx.capo ? `Formas de ${esc(keyLabel(ctx.shapeKey))}` : 'Sin capo'}</small>
       </div>
       <button class="btn primary block" data-act="saveKey">Guardar como mi tono</button>
+      ${isAdmin() && ctx.target !== ctx.songKey ? `<button class="btn block admin-all" data-act="saveKeyAll">${I.cloud}Cambiar el tono original a ${esc(keyLabel(ctx.target))} para todos</button>` : ''}
       ${ctx.mine?.key || ctx.mine?.capo ? '<button class="btn ghost block" data-act="clearKey">Quitar mi tono guardado</button>' : ''}
       <p class="hint">Los cambios se ven al instante. “Guardar como mi tono” lo deja fijo solo para vos.</p>`;
   });
@@ -660,6 +661,21 @@ function viewSong(id, q) {
   ACT.setkey = (el) => { state.live.key = el.dataset.k; upd(); };
   ACT.capo = (el) => { const c = songCtx(id, q); state.live.capo = Math.min(11, Math.max(0, c.capo + +el.dataset.d)); upd(); };
   ACT.saveKey = () => { const c = songCtx(id, q); S.setMine(state.user.id, id, { key: c.target, capo: c.capo }); upd(); toast('Tono guardado en tu versión', 'ok'); };
+  ACT.saveKeyAll = async () => {
+    const c = songCtx(id, q);
+    const from = C.parseKey(song.key || C.guessKey(song.content)), to = C.parseKey(c.target);
+    if (!from || !to) return;
+    if (!confirm(`¿Cambiar el tono original de “${song.title}” de ${keyLabel(song.key)} a ${keyLabel(c.target)} para todos los músicos?`)) return;
+    const semis = (to.idx - from.idx + 12) % 12;
+    const ref = state.db.songs.find((x) => x.id === id);
+    ref.content = C.transposeText(ref.content, semis, C.prefersFlat(to.idx, to.minor));
+    ref.key = C.keyName(to.idx, to.minor);
+    touch(ref);
+    Object.assign(song, ref);
+    state.live.key = null;
+    upd();
+    await commit(`Tono original: ${keyLabel(ref.key)}`);
+  };
   ACT.clearKey = () => {
     const m = S.getMine(state.user.id, id);
     if (m?.content) S.setMine(state.user.id, id, { key: null, capo: 0 }); else S.setMine(state.user.id, id, null);
@@ -855,7 +871,7 @@ function viewSongEdit(id, q) {
       <label>Autor / referencia<input name="artist" value="${esc(s.artist)}" placeholder="Autor o cita (ej.: Salmo 100)"></label>
       <div class="row3">
         <label>Nº<input name="num" value="${esc(s.num || '')}" inputmode="numeric" placeholder="—"></label>
-        <label>Tono<select name="key" id="ekey">${keyOptions(s.key, minor, 'Automático')}${keyOptions(s.key, !minor)}</select></label>
+        <label>Tono <small class="muted">(transpone)</small><select name="key" id="ekey">${keyOptions(s.key, minor, 'Automático')}${keyOptions(s.key, !minor)}</select></label>
         <label>BPM<input name="bpm" type="number" inputmode="numeric" min="30" max="260" value="${esc(s.bpm || '')}"></label>
       </div>
       <label class="check"><input type="checkbox" name="trad" ${s.cat === 'tradicional' ? 'checked' : ''}> Canción tradicional (del cancionero)</label>
@@ -872,6 +888,19 @@ function viewSongEdit(id, q) {
     if (![...sel.options].some((o) => o.value === k)) sel.insertAdjacentHTML('beforeend', `<option value="${k}">${k}</option>`);
     sel.value = k;
   }, { getTitle: () => fT.value.trim(), setTitle: (v) => { fT.value = v; }, getArtist: () => fA.value.trim(), setArtist: (v) => { fA.value = v; } });
+  // Cambiar el tono en el selector transpone los acordes
+  let prevKey = sel.value || C.guessKey($('#ta').value);
+  sel.addEventListener('focus', () => { prevKey = sel.value || C.guessKey($('#ta').value); });
+  sel.addEventListener('change', () => {
+    const ta = $('#ta');
+    const a = C.parseKey(prevKey), b = C.parseKey(sel.value);
+    if (a && b && C.countChordLines(ta.value) === 0 && /\[[A-G]/.test(ta.value) && a.idx !== b.idx) {
+      ta.value = C.transposeText(ta.value, (b.idx - a.idx + 12) % 12, C.prefersFlat(b.idx, b.minor));
+      toast(`Acordes transpuestos de ${keyLabel(prevKey)} a ${keyLabel(sel.value)}`, 'ok');
+      if (!$('#pane-prev').hidden) $('#pv').innerHTML = C.renderSong(ta.value, { latin: state.prefs.latin });
+    }
+    prevKey = sel.value || prevKey;
+  });
   ACT.delSong = async () => {
     const used = state.db.services.filter((x) => x.songs.some((y) => y.songId === orig.id)).length;
     if (!confirm(`¿Eliminar “${orig.title}”?${used ? ` Está en ${used} servicio(s).` : ''}`)) return;
