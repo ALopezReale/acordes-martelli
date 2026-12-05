@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1796438638344,
+ "updatedAt": 1796496561210,
  "users": [
   {
    "id": "ammiel",
@@ -3917,12 +3917,12 @@
    "id": "mx9pbm6djvnwb",
    "title": "Tu Fidelidad es Grande",
    "artist": "Marcos Witt",
-   "key": "D",
-   "bpm": null,
-   "content": "# Intro\n[D]\n# Estrofa 1\n[C]Tu fideli[Am7]dad és [Dm7]grande\n[G]Tu fideli[G7]dad in[F]comparable [C]és [G/B]\n[Am7]Nadie és como [Am7/G]tú ben[Dm7]dito Dios\n[G]Grande és tu fideli[C]dad [Asus] [A]\n\n# Estrofa 2\n[D]Tu fideli[Bm7]dad és [Em7]grande\n[A]Tu fideli[A7]dad in[G]comparable [D]és [A/C#]\n[Bm7]Nadie és como [Bm7/A]tú ben[Em7]dito Dios\n[A]Grande és tu fideli[D]dad [Bsus] [B]\n# Estrofa 3\n[E]Tu fideli[C#m7]dad és [F#m7]grande\n[B]Tu fideli[B7]dad in[A]comparable [E]és [B/D#]\n[C#m7]Nadie és como [C#m7/B]tú ben[F#m7]dito Dios\n[B]Grande és tu fideli[E]dad [C#m]\n[B]Grande és tu fideli[E]dad [C#m]\n[B]Grande és tu fideli[A]dad [E]",
+   "key": "C",
+   "bpm": 70,
+   "content": "# Intro\n[C]\n# Estrofa 1\n[C]Tu fideli[Am7]dad és [Dm7]grande\n[G]Tu fideli[G7]dad in[F]comparable [C]és [G/B]\n[Am7]Nadie és como [Am7/G]tú ben[Dm7]dito Dios\n[Dm]Grande és [G]tu fideli[C]dad [Gsus] [G]\n\n# Estrofa 2\n[C]Tu fideli[Am7]dad és [Dm7]grande\n[G]Tu fideli[G7]dad in[F]comparable [C]es [G/B]\n[Am7]Nadie és como [Am7/G]tú ben[Dm7]dito Dios\n[Dm]Grande es [G]tu fideli[C]dad [Asus4] [A]\n\n# Estrofa 3\n[D]Tu fideli[Bm7]dad és [Em7]grande\n[A]Tu fideli[A7]dad in[G]comparable [D]és [A/C#]\n[Bm7]Nadie és como [Bm7/A]tú ben[Em7]dito Dios\n[Em]Grande es [A]tu fideli[D]dad [Bm]\n[Em]Grande es [A]tu fideli[D]dad [E]\n[Em]Grande es [A]tu fideli[G]dad... [D]",
    "num": "",
    "cat": "",
-   "updatedAt": 1796432453745,
+   "updatedAt": 1796496560306,
    "slug": "tu-fidelidad-es-grande"
   },
   {
