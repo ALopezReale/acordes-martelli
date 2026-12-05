@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1796432055345,
+ "updatedAt": 1796432454551,
  "users": [
   {
    "id": "ammiel",
@@ -3896,6 +3896,18 @@
    "cat": "",
    "updatedAt": 1796432054565,
    "slug": "la-bondad-de-dios-acordes"
+  },
+  {
+   "id": "mx9pbm6djvnwb",
+   "title": "Tu Fidelidad es Grande",
+   "artist": "Marcos Witt",
+   "key": "D",
+   "bpm": null,
+   "content": "# Intro\n[D]\n# Estrofa 1\n[C]Tu fideli[Am7]dad és [Dm7]grande\n[G]Tu fideli[G7]dad in[F]comparable [C]és [G/B]\n[Am7]Nadie és como [Am7/G]tú ben[Dm7]dito Dios\n[G]Grande és tu fideli[C]dad [Asus] [A]\n\n# Estrofa 2\n[D]Tu fideli[Bm7]dad és [Em7]grande\n[A]Tu fideli[A7]dad in[G]comparable [D]és [A/C#]\n[Bm7]Nadie és como [Bm7/A]tú ben[Em7]dito Dios\n[A]Grande és tu fideli[D]dad [Bsus] [B]\n# Estrofa 3\n[E]Tu fideli[C#m7]dad és [F#m7]grande\n[B]Tu fideli[B7]dad in[A]comparable [E]és [B/D#]\n[C#m7]Nadie és como [C#m7/B]tú ben[F#m7]dito Dios\n[B]Grande és tu fideli[E]dad [C#m]\n[B]Grande és tu fideli[E]dad [C#m]\n[B]Grande és tu fideli[A]dad [E]",
+   "num": "",
+   "cat": "",
+   "updatedAt": 1796432453745,
+   "slug": "tu-fidelidad-es-grande"
   }
  ],
  "services": [
