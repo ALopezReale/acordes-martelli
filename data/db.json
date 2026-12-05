@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1796436864156,
+ "updatedAt": 1796437734680,
  "users": [
   {
    "id": "ammiel",
@@ -3958,29 +3958,14 @@
    "notes": "Llegada de Ian",
    "songs": [
     {
-     "songId": "t133",
-     "key": "",
-     "notes": "Mel cajón "
-    },
-    {
-     "songId": "t37",
-     "key": "",
-     "notes": ""
-    },
-    {
-     "songId": "t19",
-     "key": "",
-     "notes": ""
-    },
-    {
-     "songId": "t23",
+     "songId": "t58",
      "key": "",
      "notes": ""
     }
    ],
    "slug": "domingo-6-de-diciembre-2026",
    "slugDate": "2026-12-06",
-   "updatedAt": 1796168445720
+   "updatedAt": 1796437733849
   },
   {
    "id": "svc-20261205",
