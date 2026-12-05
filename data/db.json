@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1796433616560,
+ "updatedAt": 1796433723969,
  "users": [
   {
    "id": "ammiel",
@@ -3957,7 +3957,7 @@
   {
    "id": "svc-20261205",
    "date": "2026-12-05",
-   "title": "Reunión de jóvenes",
+   "title": "Finalización Reunión de jóvenes 2026 ❤️",
    "notes": "",
    "songs": [
     {
@@ -3969,9 +3969,24 @@
      "songId": "mx9ol9fg40396",
      "key": "",
      "notes": ""
+    },
+    {
+     "songId": "mx9ps412gqlzu",
+     "key": "",
+     "notes": ""
+    },
+    {
+     "songId": "mx9pbm6djvnwb",
+     "key": "",
+     "notes": ""
+    },
+    {
+     "songId": "mx9osesceqh3o",
+     "key": "",
+     "notes": ""
     }
    ],
-   "updatedAt": 1796431173422,
+   "updatedAt": 1796433723119,
    "slug": "sabado-5-de-diciembre-2026",
    "slugDate": "2026-12-05"
   }
