@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1797032033637,
+ "updatedAt": 1797032039406,
  "users": [
   {
    "id": "ammiel",
@@ -3186,11 +3186,11 @@
    "num": "254",
    "title": "Me ha mostrado el Señor",
    "artist": "",
-   "key": "C",
+   "key": "D",
    "bpm": null,
-   "content": "# Intro (Guitarra Acústica con rasguido)\n[C] [Csus4] [C]\n\n# Estrofa 1\n/ Me ha mostra[C]do, el Se[F]ñor\nLo que es [G7]bueno y lo que [F]pide Dios de [C]ti /\nHacer jus[C]ticia, miseri[F]cordia\nY ser hu[G7]milde [F]ante [C]El.",
+   "content": "# Intro (Guitarra Acústica con rasguido)\n[D] [Dsus4] [D]\n\n# Estrofa 1\n/ Me ha mostra[D]do, el Se[G]ñor\nLo que es [A7]bueno y lo que [G]pide Dios de [D]ti /\nHacer jus[D]ticia, miseri[G]cordia\nY ser hu[A7]milde [G]ante [D]El.",
    "cat": "tradicional",
-   "updatedAt": 1797032032868,
+   "updatedAt": 1797032038246,
    "slug": "254-me-ha-mostrado-el-senor"
   },
   {
