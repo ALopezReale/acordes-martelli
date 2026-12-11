@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1797031567567,
+ "updatedAt": 1797031693102,
  "users": [
   {
    "id": "ammiel",
@@ -3186,11 +3186,11 @@
    "num": "254",
    "title": "Me ha mostrado el Señor",
    "artist": "",
-   "key": "E",
+   "key": "C",
    "bpm": null,
-   "content": "/ Me ha mostra[E]do, el Se[A]ñor\nLo que es [B7]bueno y lo que [A]pide Dios de [E]ti /\nHacer jus[E]ticia, miseri[A]cordia\nY ser hu[B7]milde [A]ante [E]El.",
+   "content": "/ Me ha mostra[C]do, el Se[F]ñor\nLo que es [G7]bueno y lo que [F]pide Dios de [C]ti /\nHacer jus[C]ticia, miseri[F]cordia\nY ser hu[G7]milde [F]ante [C]El.",
    "cat": "tradicional",
-   "updatedAt": 1796167994330,
+   "updatedAt": 1797031691600,
    "slug": "254-me-ha-mostrado-el-senor"
   },
   {
