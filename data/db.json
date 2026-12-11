@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1796499206137,
+ "updatedAt": 1797026476993,
  "users": [
   {
    "id": "ammiel",
@@ -4027,6 +4027,57 @@
    "updatedAt": 1796436863240,
    "slug": "sabado-5-de-diciembre-2026",
    "slugDate": "2026-12-05"
+  },
+  {
+   "id": "mxjj322hhsg24",
+   "date": "2026-12-13",
+   "title": "Domingo 13 de diciembre",
+   "notes": "",
+   "songs": [
+    {
+     "songId": "t55",
+     "key": "",
+     "notes": ""
+    },
+    {
+     "songId": "t55b",
+     "key": "",
+     "notes": ""
+    },
+    {
+     "songId": "t195",
+     "key": "",
+     "notes": ""
+    },
+    {
+     "songId": "t69",
+     "key": "",
+     "notes": ""
+    },
+    {
+     "songId": "t132",
+     "key": "",
+     "notes": ""
+    },
+    {
+     "songId": "t203",
+     "key": "",
+     "notes": ""
+    },
+    {
+     "songId": "t254",
+     "key": "",
+     "notes": ""
+    },
+    {
+     "songId": "t275",
+     "key": "",
+     "notes": ""
+    }
+   ],
+   "updatedAt": 1797026475557,
+   "slug": "domingo-13-de-diciembre-2026",
+   "slugDate": "2026-12-13"
   }
  ],
  "deleted": {}
