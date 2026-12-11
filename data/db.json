@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1797026596376,
+ "updatedAt": 1797026781972,
  "users": [
   {
    "id": "ammiel",
@@ -3437,12 +3437,12 @@
    "id": "t275",
    "num": "275",
    "title": "Por mucho tiempo busqué",
-   "artist": "",
+   "artist": "Danilo Montero",
    "key": "C",
    "bpm": null,
-   "content": "[F]Por mucho tiempo bus[C]qué,\n[F]Una razón de vi[C]vir\n[F]En medio [G]de mil pre[Am]guntas,\nTu [Fm]amor me respon[G]dió\n[F]Ahora veo la [C]luz,\n[F]Y ya no tengo te[C]mor\n[F]Tu reino [G]vino a mi [Am]vida\nY ahora [F]vivo para [G]ti\n\n/ Canta[C]ré de tu a[G]mor,\nRendi[Am]ré mi cora[G]zón ante [F]ti\nTú se[C]rás mi can[G]ción,\nY mis [Am]pasos se guia[G]rán por tu [F]voz\nMi Je[Dm]sús y mi [G]Rey\nDe tu [F]gran amor canta[G]ré. /\nCanta[F]ré",
+   "content": "# Intro\n[C]\n# Estrofa 1\n[F]Por mucho tiempo bus[C]qué,\n[F]Una razón de vi[C]vir\n[F]En medio [G]de mil pre[Am]guntas,\nTu [Fm]amor me respon[G]dió\n[F]Ahora veo la [C]luz,\n[F]Y ya no tengo te[C]mor\n[F]Tu reino [G]vino a mi [Am]vida\nY ahora [F]vivo para [G]ti\n# Coro\n/ Canta[C]ré de tu a[G]mor,\nRendi[Am]ré mi cora[G]zón ante [F]ti\nTú se[C]rás mi can[G]ción,\nY mis [Am]pasos se guia[G]rán por tu [F]voz\nMi Je[Dm]sús y mi [G]Rey\nDe tu [F]gran amor canta[G]ré. /\nCanta[F]ré",
    "cat": "tradicional",
-   "updatedAt": 1796167994330,
+   "updatedAt": 1797026780892,
    "slug": "275-por-mucho-tiempo-busque"
   },
   {
