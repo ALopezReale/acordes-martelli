@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1797032039406,
+ "updatedAt": 1797032081799,
  "users": [
   {
    "id": "ammiel",
@@ -3188,9 +3188,9 @@
    "artist": "",
    "key": "D",
    "bpm": null,
-   "content": "# Intro (Guitarra Acústica con rasguido)\n[D] [Dsus4] [D]\n\n# Estrofa 1\n/ Me ha mostra[D]do, el Se[G]ñor\nLo que es [A7]bueno y lo que [G]pide Dios de [D]ti /\nHacer jus[D]ticia, miseri[G]cordia\nY ser hu[A7]milde [G]ante [D]El.",
+   "content": "# Intro (Guitarra Acústica con rasguido)\n[D] [Dsus4] [D]\n\n# Estrofa 1\n/ Me ha mostra[D]do, el Se[G]ñor\nLo que es [A7]bueno y lo que [G]pide Dios de [D]ti /\n/ Hacer jus[D]ticia, miseri[G]cordia\nY ser hu[A7]milde [G]ante [D]El/",
    "cat": "tradicional",
-   "updatedAt": 1797032038246,
+   "updatedAt": 1797032080584,
    "slug": "254-me-ha-mostrado-el-senor"
   },
   {
