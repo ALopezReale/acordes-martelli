@@ -1,10 +1,10 @@
 // Acordes Martelli — app principal (SPA, rutas por hash)
-import * as C from './chords.js?v=1.5.0';
-import * as S from './store.js?v=1.5.0';
-import { extractSongs } from './importer.js?v=1.5.0';
-import { buildShareFiles, assignSlugs, shareLink, dateLong } from './share.js?v=1.5.0';
+import * as C from './chords.js?v=1.6.0';
+import * as S from './store.js?v=1.6.0';
+import { extractSongs } from './importer.js?v=1.6.0';
+import { buildShareFiles, assignSlugs, shareLink, dateLong } from './share.js?v=1.6.0';
 
-export const APP_VERSION = '1.5.0';
+export const APP_VERSION = '1.6.0';
 
 const app = document.getElementById('app');
 const $ = (s, r = document) => r.querySelector(s);
@@ -42,6 +42,8 @@ const I = {
   down: svg('<path d="M12 4v15M5 12l7 7 7-7"/>'),
   up: svg('<path d="M12 20V5M5 12l7-7 7 7"/>'),
   x: svg('<path d="M18 6L6 18M6 6l12 12"/>'),
+  eye: svg('<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>'),
+  eyeOff: svg('<path d="M17.9 17.9A10.5 10.5 0 0 1 12 19c-7 0-11-7-11-7a19 19 0 0 1 5.1-5.9M9.9 5.2A10 10 0 0 1 12 5c7 0 11 7 11 7a19 19 0 0 1-2.2 3.2M1 1l22 22"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'),
   more: svg('<circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/>'),
   search: svg('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'),
   upload: svg('<path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>'),
@@ -157,11 +159,11 @@ function paintDirty() {
 }
 
 // ---------- Hoja inferior (bottom sheet) ----------
-function openSheet(title, render, after) {
+function openSheet(title, render, after, opts = {}) {
   closeSheet(true);
   const w = document.createElement('div');
   w.className = 'sheet-wrap';
-  w.innerHTML = `<div class="sheet-bg" data-act="sheet-close"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="grab"></div><div class="sheet-h"><h2>${esc(title)}</h2><button class="ibtn" data-act="sheet-close" aria-label="Cerrar">${I.x}</button></div><div class="sheet-b"></div></div>`;
+  w.innerHTML = `<div class="sheet-bg" data-act="sheet-close"></div><div class="sheet${opts.tall ? ' tall' : ''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="grab"></div><div class="sheet-h"><h2>${esc(title)}</h2><button class="ibtn" data-act="sheet-close" aria-label="Cerrar">${I.x}</button></div><div class="sheet-b"></div></div>`;
   document.body.appendChild(w);
   state.sheet = { w, render, after };
   refreshSheet();
@@ -425,7 +427,7 @@ function viewServiceEdit(id) {
       <label>Notas para el equipo<textarea name="notes" rows="2" placeholder="Ensayo 9:00 · Cumpleaños de…">${esc(ed.notes)}</textarea></label>
       <div class="lbl">Canciones</div>
       <ol class="ed-list" id="edl">${listHTML()}</ol>
-      <button type="button" class="btn ghost block" data-act="add">${I.plus}Agregar canción</button>
+      <button type="button" class="btn ghost block" data-act="add">${I.plus}Agregar canciones</button>
       <div class="form-actions">
         ${orig ? `<button type="button" class="btn danger" data-act="del">${I.trash}Eliminar</button>` : ''}
         <button class="btn primary grow">Guardar servicio</button>
@@ -450,17 +452,43 @@ function viewServiceEdit(id) {
   ACT.rm = (el) => { ed.songs.splice(+el.dataset.i, 1); repaint(); };
   ACT.add = () => {
     let qy = '';
-    openSheet('Agregar canción', () => {
+    const picked = [];
+    const paintList = () => {
       const list = [...state.db.songs].sort(songSort(/^\d/.test(qy.trim()) ? 'num' : (state.prefs.sort || 'num')))
         .filter((s) => matchSong(s, qy, false));
-      return `<div class="search"><span>${I.search}</span><input id="aq" placeholder="Número o nombre" value="${esc(qy)}" autocomplete="off"></div>
-        <div class="pick-list">${list.map((s) => `<button class="pick" data-act="pickSong" data-id="${s.id}"><b>${esc(songLabel(s))}</b><small>${esc(s.artist || '')}</small><em>${esc(keyLabel(s.key))}</em>${ed.songs.some((x) => x.songId === s.id) ? '<span class="tag">en lista</span>' : ''}</button>`).join('') || '<p class="muted pad">Sin resultados</p>'}</div>`;
-    }, (root) => {
+      $('#plist').innerHTML = list.map((s) => {
+        const k = picked.indexOf(s.id);
+        return `<button class="pick${k >= 0 ? ' sel' : ''}" data-act="pickSong" data-id="${s.id}"><b>${esc(songLabel(s))}</b><small>${esc(s.artist || '')}${ed.songs.some((x) => x.songId === s.id) ? ' · ya está en la lista' : ''}</small><em>${k >= 0 ? `<span class="pk">${k + 1}</span>` : esc(keyLabel(s.key))}</em></button>`;
+      }).join('') || '<p class="muted pad">Sin resultados</p>';
+      $('#pchips').innerHTML = picked.map((id) => `<span class="lg">${esc(songLabel(songById(id)).slice(0, 26))}</span>`).join('');
+      const btn = $('#pdone');
+      btn.disabled = !picked.length;
+      btn.textContent = picked.length ? `Agregar ${picked.length} canción${picked.length === 1 ? '' : 'es'}` : 'Elegí una o varias canciones';
+    };
+    openSheet('Agregar canciones', () => `
+      <div class="search"><span>${I.search}</span><input id="aq" type="text" inputmode="search" placeholder="Número o nombre" autocomplete="off" enterkeyhint="search"><button class="ibtn sm" data-act="pclear" aria-label="Borrar búsqueda">${I.x}</button></div>
+      <div class="legend pchips" id="pchips"></div>
+      <div class="pick-list" id="plist"></div>
+      <div class="pick-foot"><button class="btn primary big block" id="pdone" data-act="pickDone" disabled></button></div>`, (root) => {
       const inp = $('#aq', root);
-      inp.oninput = () => { qy = inp.value; const pos = inp.selectionStart; refreshSheet(); const n = $('#aq'); n.focus(); n.setSelectionRange(pos, pos); };
-    });
+      inp.oninput = () => { qy = inp.value; paintList(); $('#plist').scrollTop = 0; };
+      paintList();
+      setTimeout(() => inp.focus(), 250);
+    }, { tall: true });
+    ACT.pclear = () => { const inp = $('#aq'); inp.value = ''; qy = ''; paintList(); inp.focus(); };
+    ACT.pickSong = (el) => {
+      const id = el.dataset.id, k = picked.indexOf(id);
+      if (k >= 0) picked.splice(k, 1); else picked.push(id);
+      // Si buscaste por número, limpia para tipear el próximo
+      if (k < 0 && /^\d/.test(qy.trim())) { const inp = $('#aq'); inp.value = ''; qy = ''; inp.focus(); }
+      paintList();
+    };
+    ACT.pickDone = () => {
+      picked.forEach((id) => ed.songs.push({ songId: id, key: '', notes: '' }));
+      repaint(); closeSheet();
+      toast(`${picked.length} canción${picked.length === 1 ? '' : 'es'} agregada${picked.length === 1 ? '' : 's'} ✓`, 'ok');
+    };
   };
-  ACT.pickSong = (el) => { ed.songs.push({ songId: el.dataset.id, key: '', notes: '' }); repaint(); closeSheet(); toast('Agregada'); };
   ACT.del = async () => {
     if (!confirm('¿Eliminar este servicio?')) return;
     state.db.services = state.db.services.filter((x) => x.id !== orig.id);
@@ -559,29 +587,50 @@ function songHTML(ctx) {
 // =====================================================================
 const ARR_COLORS = ['#3B82F6', '#22C55E', '#A855F7', '#EAB308', '#14B8A6', '#F472B6', '#F97316', '#06B6D4', '#84CC16', '#E879F9', '#94A3B8', '#FB7185'];
 const INST_CATALOG = ['Guitarra 1', 'Guitarra 2', 'Guitarra eléctrica', 'Bajo', 'Piano', 'Teclado', 'Batería', 'Cajón', 'Percusión', 'Violín', 'Melódica', 'Flauta', 'Voz principal', 'Coros'];
+const DEFAULT_TEAM = [
+  { id: 'i-garr', name: 'Guitarra arreglos', who: 'ammiel', color: '#3B82F6', main: true },
+  { id: 'i-gbase', name: 'Guitarra base', who: 'silvio', color: '#22C55E', main: true },
+  { id: 'i-piano', name: 'Piano', who: '', color: '#EAB308', main: true },
+  { id: 'i-pad', name: 'Pad', who: '', color: '#06B6D4', main: true },
+  { id: 'i-bajo', name: 'Bajo', who: '', color: '#A855F7', main: true },
+  { id: 'i-cajon', name: 'Cajón', who: '', color: '#14B8A6', main: true },
+  { id: 'i-violin', name: 'Violín', who: '', color: '#F472B6', main: false },
+  { id: 'i-melodica', name: 'Melódica', who: '', color: '#84CC16', main: false },
+  { id: 'i-guitarra', name: 'Guitarra', who: '', color: '#94A3B8', main: false },
+];
+const teamInsts = () => state.db.settings?.instruments || DEFAULT_TEAM;
 const effArr = (song, svc, idx) => (svc && svc.songs[idx]?.arr) || song.arr || null;
+const visibleInst = (arr) => (arr?.inst || []).filter((x) => !x.hidden);
 const userName = (uid) => state.db.users.find((u) => u.id === uid)?.name || '';
-const instAbbr = (n) => { const d = /\d+/.exec(n); return (n.trim()[0] + (d ? d[0] : (n.trim()[1] || ''))).toUpperCase(); };
+const instAbbr = (n) => {
+  const w = n.trim().split(/\s+/), d = /\d+/.exec(n);
+  return (d ? w[0][0] + d[0] : w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase();
+};
+const instShort = (n) => { const w = n.trim().split(/\s+/); const t = w.length > 1 && !/^\d+$/.test(w[w.length - 1]) ? w[w.length - 1] : n; return t.length > 8 ? t.slice(0, 7) + '…' : t; };
 function myInstIds(arr) {
-  if (!arr?.inst?.length || !state.user) return [];
-  const own = arr.inst.filter((x) => x.who === state.user.id).map((x) => x.id);
+  const list = visibleInst(arr);
+  if (!list.length || !state.user) return [];
+  const own = list.filter((x) => x.who === state.user.id).map((x) => x.id);
   if (own.length) return own;
   const roles = fold(state.user.role || '').split(/[,;/]|\sy\s/).map((r) => r.trim()).filter(Boolean);
-  const base = (n) => fold(n).replace(/\s*\d+$/, '').trim();
-  return arr.inst.filter((x) => !x.who && roles.some((r) => base(x.name) === r || base(x.name).startsWith(r) || r.startsWith(base(x.name))))
-    .filter((x) => arr.inst.filter((y) => base(y.name) === base(x.name)).length === 1).map((x) => x.id);
+  const out = new Set();
+  for (const r of roles) {
+    const c = list.filter((x) => !x.who && fold(x.name).split(/\s+/)[0] === r.split(/\s+/)[0]);
+    if (c.length === 1) out.add(c[0].id); // si hay dos guitarras sin asignar, no adivina
+  }
+  return [...out];
 }
 function decorateArr(arr, secs, songId) {
   const leg = $('#legend'), body = $('#sbody');
   if (!leg) return;
-  if (!arr?.inst?.length) {
+  if (!visibleInst(arr).length) {
     leg.hidden = !isAdmin();
     leg.innerHTML = isAdmin() ? `<a class="lg add" href="#/song/${songId}/arr${location.hash.includes('?') ? '?' + location.hash.split('?')[1] : ''}">${I.layers}Armar arreglo</a>` : '';
     return;
   }
   const mineIds = myInstIds(arr);
   const view = mineIds.length && (state.prefs.arrView || 'mine') === 'mine' ? 'mine' : 'all';
-  const shown = view === 'mine' ? arr.inst.filter((x) => mineIds.includes(x.id)) : arr.inst;
+  const shown = view === 'mine' ? visibleInst(arr).filter((x) => mineIds.includes(x.id)) : visibleInst(arr);
   const plays = (x, i) => (arr.parts[x.id] || []).includes(i);
   leg.hidden = false;
   leg.innerHTML = shown.map((x) => `<span class="lg"><b style="background:${x.color}"></b>${esc(x.name)}${x.who ? ` · ${esc(userName(x.who))}` : ''}${view === 'mine' ? ' · vos' : ''}</span>`).join('')
@@ -671,19 +720,30 @@ function viewArr(id, q) {
   const secs = C.songSections(song.content);
   const qs = location.hash.includes('?') ? '?' + location.hash.split('?')[1] : '';
   let scope = item && (item.arr || !song.arr) ? 'svc' : 'song';
-  let ed = structuredClone((scope === 'svc' ? item?.arr || song.arr : song.arr) || { inst: [], parts: {} });
-  ed.parts ||= {};
+  const withTeam = (arr) => {
+    const e = structuredClone(arr || { inst: [], parts: {} });
+    e.parts ||= {};
+    // Siempre están los instrumentos del equipo: los principales visibles, los demás ocultos
+    for (const t of teamInsts()) {
+      if (e.inst.some((x) => x.id === t.id || fold(x.name) === fold(t.name))) continue;
+      e.inst.push({ id: t.id, name: t.name, who: t.who || '', color: t.color, hidden: arr ? true : !t.main });
+      e.parts[t.id] = secs.map((s) => s.i);
+    }
+    return e;
+  };
+  let ed = withTeam((scope === 'svc' ? item?.arr || song.arr : song.arr) || null);
   const has = (x, i) => (ed.parts[x.id] || []).includes(i);
   const set = (x, i, v) => { const a = new Set(ed.parts[x.id] || []); v ? a.add(i) : a.delete(i); ed.parts[x.id] = [...a].sort((p, r) => p - r); };
 
   const draw = () => {
     $('#scope') && ($('#scope').innerHTML = `<button class="${scope === 'svc' ? 'on' : ''}" data-act="scope" data-v="svc">Solo este servicio</button><button class="${scope === 'song' ? 'on' : ''}" data-act="scope" data-v="song">Siempre en esta canción</button>`);
-    $('#instrow').innerHTML = ed.inst.map((x) => `<button class="chip inst" data-act="instEdit" data-k="${x.id}"><b style="background:${x.color}"></b>${esc(x.name)}${x.who ? ` <small>${esc(userName(x.who))}</small>` : ''}</button>`).join('')
-      + `<button class="chip add" data-act="instAdd">${I.plus}Instrumento</button>`;
-    $('#grid').innerHTML = !ed.inst.length
-      ? '<p class="muted pad center">Agregá los instrumentos que tocan en esta canción. Solo aparecen los que agregues.</p>'
-      : `<div class="mx-wrap"><table class="mx"><tr><th></th>${ed.inst.map((x) => `<th data-act="colTog" data-k="${x.id}"><b style="background:${x.color}">${esc(instAbbr(x.name))}</b>${esc(x.name.length > 8 ? x.name.slice(0, 7) + '…' : x.name)}</th>`).join('')}</tr>
-        ${secs.map((s) => `<tr><td><b>${esc(s.label)}</b><small>${esc(s.preview)}</small></td>${ed.inst.map((x) => `<td><button class="dot${has(x, s.i) ? ' on' : ''}" style="--c:${x.color}" data-act="tog" data-k="${x.id}" data-i="${s.i}" aria-label="${esc(x.name)} en ${esc(s.label)}"></button></td>`).join('')}</tr>`).join('')}
+    $('#instrow').innerHTML = ed.inst.map((x) => `<span class="chip inst${x.hidden ? ' off' : ''}"><button data-act="instEye" data-k="${x.id}" aria-label="${x.hidden ? 'Mostrar' : 'Ocultar'} ${esc(x.name)}">${x.hidden ? I.eyeOff : I.eye}</button><button data-act="instEdit" data-k="${x.id}"><b style="background:${x.color}"></b>${esc(x.name)}${x.who ? ` <small>${esc(userName(x.who))}</small>` : ''}</button></span>`).join('')
+      + `<button class="chip add" data-act="instAdd">${I.plus}Otro</button>`;
+    const vis = ed.inst.filter((x) => !x.hidden);
+    $('#grid').innerHTML = !vis.length
+      ? '<p class="muted pad center">Todos los instrumentos están ocultos. Tocá el ojito de los que tocan.</p>'
+      : `<div class="mx-wrap"><table class="mx"><tr><th></th>${vis.map((x) => `<th data-act="colTog" data-k="${x.id}"><b style="background:${x.color}">${esc(instAbbr(x.name))}</b>${esc(instShort(x.name))}</th>`).join('')}</tr>
+        ${secs.map((s) => `<tr><td><b>${esc(s.label)}</b><small>${esc(s.preview)}</small></td>${vis.map((x) => `<td><button class="dot${has(x, s.i) ? ' on' : ''}" style="--c:${x.color}" data-act="tog" data-k="${x.id}" data-i="${s.i}" aria-label="${esc(x.name)} en ${esc(s.label)}"></button></td>`).join('')}</tr>`).join('')}
       </table></div>`;
   };
   const body = `
@@ -691,6 +751,7 @@ function viewArr(id, q) {
     <p class="muted m0">${svc ? esc(fmtDate(svc.date)) + ' · ' : ''}tocá un círculo para marcar quién toca</p>
     ${item ? '<div class="seg scope" id="scope"></div>' : ''}
     <div class="inst-row" id="instrow"></div>
+    <p class="hint m0">Tocá el ojito para ocultar los instrumentos que no están en esta canción.</p>
     <div id="grid"></div>
     <p class="hint">Mantené apretado un círculo para marcar o desmarcar desde ahí hasta el final. Tocá el nombre de un instrumento (arriba de la columna) para marcarlo en toda la canción.</p>`;
   shell({
@@ -731,7 +792,7 @@ function viewArr(id, q) {
   ACT.scope = (el) => {
     scope = el.dataset.v;
     const stored = scope === 'svc' ? item?.arr : song.arr;
-    if (stored) ed = structuredClone(stored);
+    if (stored) ed = withTeam(stored);
     draw();
   };
   const instSheet = (x) => {
@@ -760,9 +821,10 @@ function viewArr(id, q) {
     ACT.instDel = () => { ed.inst = ed.inst.filter((y) => y.id !== x.id); delete ed.parts[x.id]; closeSheet(); draw(); };
   };
   ACT.instAdd = () => instSheet(null);
+  ACT.instEye = (el) => { const x = ed.inst.find((y) => y.id === el.dataset.k); x.hidden = !x.hidden; draw(); };
   ACT.instEdit = (el) => instSheet(ed.inst.find((y) => y.id === el.dataset.k));
   ACT.arrSave = async () => {
-    const data = ed.inst.length ? { ...ed, sig: secs.map((s) => s.label).join('|') } : null;
+    const data = ed.inst.some((x) => !x.hidden) ? { ...ed, sig: secs.map((s) => s.label).join('|') } : null;
     const ref = state.db.songs.find((x) => x.id === id);
     if (scope === 'svc' && item) {
       if (data) item.arr = data; else delete item.arr;
@@ -1303,6 +1365,17 @@ function viewSettings() {
       <button class="btn ghost block" data-act="editUser" data-id="">${I.plus}Agregar músico</button>
     </div>
 
+    <h2 class="h2">Instrumentos del equipo</h2>
+    <div class="card">
+      <p class="muted m0">Son los que aparecen al armar un arreglo. Los principales salen visibles y los demás, ocultos.</p>
+      <div class="list tight">${teamInsts().map((x) => `
+        <button class="user-row" data-act="teamEdit" data-id="${x.id}">
+          <span class="av" style="background:${x.color}">${esc(instAbbr(x.name))}</span>
+          <span class="meta"><b>${esc(x.name)}</b><small>${esc([userName(x.who), x.main ? 'principal' : 'oculto por defecto'].filter(Boolean).join(' · '))}</small></span>${I.edit}
+        </button>`).join('')}</div>
+      <button class="btn ghost block" data-act="teamEdit" data-id="">${I.plus}Agregar instrumento</button>
+    </div>
+
     <h2 class="h2">Publicación en GitHub</h2>
     <div class="card">
       <p class="muted">Para que todos vean las canciones y servicios, se guardan en el repo <b>${esc(cfg.owner)}/${esc(cfg.repo)}</b>. El token queda solo en este dispositivo.</p>
@@ -1392,6 +1465,38 @@ function viewSettings() {
         viewSettings();
       };
     });
+  };
+  ACT.teamEdit = (el) => {
+    const team = structuredClone(teamInsts());
+    const x = team.find((y) => y.id === el.dataset.id) || null;
+    let color = x?.color || ARR_COLORS.find((c) => !team.some((y) => y.color === c)) || ARR_COLORS[0];
+    openSheet(x ? 'Instrumento' : 'Nuevo instrumento', () => `
+      <form class="form" id="tf">
+        <label>Nombre<input id="tname" value="${esc(x?.name || '')}" required></label>
+        <label>Quién lo toca normalmente<select id="twho"><option value="">—</option>${state.db.users.map((u) => `<option value="${u.id}" ${x?.who === u.id ? 'selected' : ''}>${esc(u.name)}</option>`).join('')}</select></label>
+        <label class="check"><input type="checkbox" id="tmain" ${!x || x.main ? 'checked' : ''}> Principal (visible siempre al armar el arreglo)</label>
+        <div class="ctl col"><span>Color</span><div class="swatches">${ARR_COLORS.map((c) => `<button type="button" class="swatch${c === color ? ' on' : ''}" style="background:${c}" data-act="tcolor" data-c="${c}"></button>`).join('')}</div></div>
+        <div class="form-actions">${x ? '<button type="button" class="btn danger" data-act="tdel">Quitar</button>' : ''}<button class="btn primary grow">Guardar</button></div>
+      </form>`, (root) => {
+      $('#tf', root).onsubmit = async (e) => {
+        e.preventDefault();
+        const rec = x || { id: 'i-' + S.uid() };
+        Object.assign(rec, { name: $('#tname').value.trim(), who: $('#twho').value, main: $('#tmain').checked, color });
+        if (!x) team.push(rec);
+        (state.db.settings ||= {}).instruments = team;
+        state.db.settings.updatedAt = Date.now();
+        closeSheet();
+        await commit('Instrumentos guardados');
+        viewSettings();
+      };
+    });
+    ACT.tcolor = (b) => { const n = $('#tname').value, w = $('#twho').value, m = $('#tmain').checked; color = b.dataset.c; refreshSheet(); $('#tname').value = n; $('#twho').value = w; $('#tmain').checked = m; };
+    ACT.tdel = async () => {
+      (state.db.settings ||= {}).instruments = team.filter((y) => y.id !== x.id);
+      closeSheet();
+      await commit('Instrumento quitado');
+      viewSettings();
+    };
   };
   ACT.delUser = async (el) => {
     if (!confirm('¿Eliminar este músico?')) return;

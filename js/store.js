@@ -136,6 +136,7 @@ export function mergeDB(local, remote) {
     }
     out[k] = [...map.values()].filter((x) => !deleted[x.id]);
   }
+  if (remote.settings && (remote.settings.updatedAt || 0) > (local.settings?.updatedAt || 0)) out.settings = remote.settings;
   return out;
 }
 

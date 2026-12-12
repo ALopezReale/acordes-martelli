@@ -493,3 +493,28 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .song.dense .sec { margin-bottom: 0.3em; }
 .song.dense .ln-chords { margin: 0.08em 0 0.2em; }
 .song-view .banner { margin-right: 54px; }
+
+/* Hoja alta (buscador): queda arriba y el teclado no tapa los resultados */
+.sheet.tall { top: calc(10px + var(--st)); max-height: none; display: flex; flex-direction: column; padding-bottom: 0; }
+.sheet.tall .sheet-b { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.sheet.tall .search { margin-bottom: 8px; flex: none; }
+.sheet.tall .search .ibtn { flex: none; color: var(--muted); }
+.sheet.tall .pick-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.pchips { margin: 0 -16px 6px; padding: 0 16px; flex: none; }
+.pchips:empty { display: none; }
+.pick-foot { flex: none; padding: 10px 0 calc(12px + var(--sb)); background: var(--surface); }
+.pick-foot .btn { margin: 0; }
+.pick.sel { background: var(--chord-bg); border-radius: 10px; }
+.pk { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font: 800 13px var(--ui); }
+/* Ojito en instrumentos del arreglo */
+.chip.inst { padding: 0 6px 0 2px; gap: 0; }
+.chip.inst > button { display: inline-flex; align-items: center; gap: 7px; background: none; border: 0; color: inherit; font: inherit; min-height: 36px; padding: 0 6px; }
+.chip.inst > button svg { width: 17px; height: 17px; color: var(--muted); }
+.chip.inst.off { opacity: 0.5; }
+.chip.inst.off > button:last-child { text-decoration: line-through; }
+
+.mx th { min-width: 40px; padding: 0 1px 4px; }
+.mx td { padding: 7px 1px; }
+.mx td:first-child { min-width: 96px; padding-left: 10px; }
+.mx td:first-child small { max-width: 120px; }
+.dot { width: 28px; height: 28px; }
