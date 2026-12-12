@@ -411,9 +411,11 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
  * las líneas se reacomodan por palabras según el ancho de la pantalla.
  */
 export function renderSong(text, opts = {}) {
-  const { semis = 0, flat = false, latin = false, mode = 'full' } = opts;
+  const { semis = 0, flat = false, latin = false, mode = 'full', bass = false } = opts;
   const fmt = (ch) => {
-    const t = transposeChord(ch, semis, flat);
+    let t = transposeChord(ch, semis, flat);
+    // Vista de bajo: en acordes con bajo distinto (C/E) se muestra solo la nota del bajo
+    if (bass && parseChord(ch)?.bass != null) t = t.slice(t.lastIndexOf('/') + 1);
     return esc(latin ? toLatin(t) : t);
   };
   const lines = parseSong(text);

@@ -1,10 +1,10 @@
 // Acordes Martelli — app principal (SPA, rutas por hash)
-import * as C from './chords.js?v=1.3.0';
-import * as S from './store.js?v=1.3.0';
-import { extractSongs } from './importer.js?v=1.3.0';
-import { buildShareFiles, assignSlugs, shareLink, dateLong } from './share.js?v=1.3.0';
+import * as C from './chords.js?v=1.4.0';
+import * as S from './store.js?v=1.4.0';
+import { extractSongs } from './importer.js?v=1.4.0';
+import { buildShareFiles, assignSlugs, shareLink, dateLong } from './share.js?v=1.4.0';
 
-export const APP_VERSION = '1.3.0';
+export const APP_VERSION = '1.4.0';
 
 const app = document.getElementById('app');
 const $ = (s, r = document) => r.querySelector(s);
@@ -543,9 +543,11 @@ function songCtx(id, q) {
   return { song, svc, idx, mine, content, songKey, contentKey, svcKey, target, capo, semis, flat, shapeKey, minor: k.minor };
 }
 
+const isBassist = (u) => /\b(bajo|bajista|bass)\b/i.test(u?.role || '');
+const bassView = () => state.prefs.bass ?? isBassist(state.user);
 function songHTML(ctx) {
   const p = state.prefs;
-  return C.renderSong(ctx.content, { semis: ctx.semis, flat: ctx.flat, latin: p.latin, mode: p.mode });
+  return C.renderSong(ctx.content, { semis: ctx.semis, flat: ctx.flat, latin: p.latin, mode: p.mode, bass: bassView() });
 }
 
 function viewSong(id, q) {
@@ -714,7 +716,8 @@ function prefsControls() {
     <div class="ctl col"><span>Cifrado</span>${seg('latin', p.latin, [[false, 'Americano (C D E)'], [true, 'Latino (Do Re Mi)']])}</div>
     <div class="ctl col"><span>Acordes con recuadro</span>${seg('box', p.box, [[true, 'Sí'], [false, 'No']])}</div>
     <div class="ctl col"><span>Tema</span>${seg('theme', p.theme, [['dark', 'Oscuro'], ['light', 'Claro']])}</div>
-    <div class="ctl col"><span>Columnas <small>(tablet horizontal)</small></span>${seg('cols', p.cols, [[1, '1 columna'], [2, '2 columnas']])}</div>
+    <div class="ctl col"><span>Vista de bajo <small>(en C/E muestra solo E)</small></span>${seg('bass', bassView(), [[true, 'Sí'], [false, 'No']])}</div>
+    <div class="ctl col"><span>Columnas</span>${seg('cols', p.cols, [[1, '1 columna'], [2, '2 columnas']])}</div>
     <div class="ctl"><span>Velocidad de auto-scroll</span>
       <div class="stepper"><button class="btn" data-act="spd" data-d="-1" aria-label="Más lento">−</button><b>${p.speed}</b><button class="btn" data-act="spd" data-d="1" aria-label="Más rápido">+</button></div></div>`;
 }

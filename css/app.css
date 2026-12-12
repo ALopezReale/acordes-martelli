@@ -324,7 +324,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .wg { display: inline-flex; align-items: flex-end; }
 .ck { display: inline-flex; flex-direction: column; }
 .ck .c { display: block; font-family: var(--ui); font-weight: 800; color: var(--chord); font-size: 0.86em; line-height: 1.25; white-space: nowrap; padding-right: 0.45em; min-height: 1.25em; letter-spacing: -0.01em; }
-.ck.nc .c { padding-right: 0; }
+.ck.nc .c { padding-right: 0; display: none; }
 .ck .l { display: block; white-space: pre; }
 .ck.mid .l { display: flex; }
 .ck.mid .l::after { content: ''; flex: 1 1 0; min-width: 0; height: 2px; align-self: center; margin-top: 0.15em; background: linear-gradient(90deg, transparent 15%, var(--chord-line) 15% 85%, transparent 85%); }
@@ -393,6 +393,11 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .toast.ok { background: var(--ok); color: #06120c; }
 .toast.err { background: var(--danger); color: #fff; }
 
+/* Dos columnas (celular, tablet y compu) */
+.song.cols-2 .song-body { column-count: 2; column-gap: 18px; column-rule: 1px solid var(--line); }
+.song.cols-2 .blk { break-inside: avoid; }
+.song.cols-2 .ln-full .wg { max-width: 100%; }
+
 /* ---------- Tablet y escritorio ---------- */
 @media (min-width: 700px) {
   .view { padding: 20px 24px 30px; }
@@ -401,7 +406,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
   .bar { justify-content: center; }
   .bbtn { max-width: 130px; }
   .bbtn.accent { max-width: 170px; }
-  .song.cols-2 .song-body { column-count: 2; column-gap: 48px; column-rule: 1px solid var(--line); }
+  .song.cols-2 .song-body { column-gap: 48px; }
   .keygrid { grid-template-columns: repeat(6, 1fr); }
 }
 @media (min-width: 1100px) {
