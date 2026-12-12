@@ -138,18 +138,19 @@ const NEUTRAL_RE = /^(\||\|\||:\||\|:|x\s?\d+|\d+\s?x|\(x?\s?\d+\s?x?\)|%|-+|\/+
 
 export function parseSong(text) {
   const out = [];
-  for (const raw of String(text || '').replace(/\r/g, '').split('\n')) {
-    const line = raw.replace(/\s+$/, '');
-    if (!line.trim()) { out.push({ type: 'empty' }); continue; }
+  const src = String(text || '').replace(/\r/g, '').split('\n');
+  for (let ln = 0; ln < src.length; ln++) {
+    const line = src[ln].replace(/\s+$/, '');
+    if (!line.trim()) { out.push({ type: 'empty', ln }); continue; }
     const h = /^#\s*(.+)$/.exec(line.trim());
-    if (h) { out.push({ type: 'section', label: h[1].trim() }); continue; }
+    if (h) { out.push({ type: 'section', label: h[1].trim(), ln }); continue; }
     const d = SECTION_DIRECTIVE.exec(line.trim());
     if (d) {
       const name = d[1].toLowerCase();
-      if (['c', 'comment', 'ci', 'comment_italic', 'cb', 'comment_box'].includes(name) && d[2]) out.push({ type: 'section', label: d[2] });
-      else if (['soc', 'start_of_chorus'].includes(name)) out.push({ type: 'section', label: d[2] || 'Coro' });
-      else if (['sov', 'start_of_verse'].includes(name)) out.push({ type: 'section', label: d[2] || 'Verso' });
-      else if (['sob', 'start_of_bridge'].includes(name)) out.push({ type: 'section', label: d[2] || 'Puente' });
+      if (['c', 'comment', 'ci', 'comment_italic', 'cb', 'comment_box'].includes(name) && d[2]) out.push({ type: 'section', label: d[2], ln });
+      else if (['soc', 'start_of_chorus'].includes(name)) out.push({ type: 'section', label: d[2] || 'Coro', ln });
+      else if (['sov', 'start_of_verse'].includes(name)) out.push({ type: 'section', label: d[2] || 'Estrofa', ln });
+      else if (['sob', 'start_of_bridge'].includes(name)) out.push({ type: 'section', label: d[2] || 'Puente', ln });
       continue; // metadatos y fin de sección se ignoran
     }
     const segs = [];
@@ -165,9 +166,42 @@ export function parseSong(text) {
     if (pending !== null || tail) segs.push({ chord: pending, text: tail });
     const hasChords = segs.some((s) => s.chord);
     const chordsOnly = hasChords && segs.every((s) => !s.text.trim() || s.text.trim().split(/\s+/).every((t) => NEUTRAL_RE.test(t)));
-    out.push({ type: 'line', segs, hasChords, chordsOnly });
+    out.push({ type: 'line', segs, hasChords, chordsOnly, ln });
   }
   return out;
+}
+
+/**
+ * Agrupa en bloques: cada sección (# Coro) es un bloque; en las partes sin título,
+ * cada estrofa separada por línea en blanco es un bloque. Es la base del arreglo por instrumento.
+ */
+export function groupBlocks(lines) {
+  const groups = [];
+  let cur = null;
+  for (const L of lines) {
+    if (L.type === 'section') { cur = { label: L.label, ln: L.ln, items: [] }; groups.push(cur); continue; }
+    if (L.type === 'empty') {
+      const ls = cur ? cur.items.filter((x) => x.type === 'line') : [];
+      // Cierra el bloque si no tiene título o si era solo de acordes (Intro, Interludio)
+      if (cur && ls.length && (cur.label === null || ls.every((x) => x.chordsOnly))) cur = null;
+      else if (cur) cur.items.push(L);
+      continue;
+    }
+    if (!cur) { cur = { label: null, ln: L.ln, items: [] }; groups.push(cur); }
+    cur.items.push(L);
+  }
+  return groups;
+}
+
+/** Lista de bloques con un texto corto para reconocerlos */
+export function songSections(text) {
+  let n = 0;
+  return groupBlocks(parseSong(text)).map((g, i) => {
+    const lines = g.items.filter((x) => x.type === 'line');
+    const lyr = lines.map((x) => x.segs.map((s) => s.text).join('').replace(/\s+/g, ' ').trim()).find((t) => /\p{L}{2,}/u.test(t) && !lines.every((x) => x.chordsOnly)) || '';
+    const chords = lines.flatMap((x) => x.segs.filter((s) => s.chord).map((s) => s.chord)).slice(0, 4).join(' ');
+    return { i, label: g.label || `Bloque ${++n}`, named: !!g.label, preview: (lyr || chords).slice(0, 34) };
+  });
 }
 
 // ---------- Conversión "acordes sobre letra" → ChordPro ----------
@@ -418,41 +452,23 @@ export function renderSong(text, opts = {}) {
     if (bass && parseChord(ch)?.bass != null) t = t.slice(t.lastIndexOf('/') + 1);
     return esc(latin ? toLatin(t) : t);
   };
-  const lines = parseSong(text);
-  const blocks = [];
-  let cur = { label: null, html: '' };
-  const flush = () => { if (cur.label !== null || cur.html) blocks.push(cur); };
-
-  for (const L of lines) {
-    if (L.type === 'section') {
-      flush();
-      cur = { label: L.label, html: '' };
-      continue;
-    }
-    if (L.type === 'empty') {
-      if (mode !== 'chords' && cur.html && !cur.html.endsWith('<div class="gap"></div>')) cur.html += '<div class="gap"></div>';
-      continue;
-    }
+  const lineHTML = (L) => {
+    const dl = ` data-ln="${L.ln}"`;
     if (mode === 'lyrics') {
-      if (L.chordsOnly) continue;
+      if (L.chordsOnly) return '';
       const t = L.segs.map((s) => s.text).join('').replace(/\s{2,}/g, ' ').trim();
-      if (t) cur.html += `<div class="ln ln-lyr">${esc(t)}</div>`;
-      continue;
+      return t ? `<div class="ln ln-lyr"${dl}>${esc(t)}</div>` : '';
     }
     if (mode === 'chords' || L.chordsOnly) {
-      if (!L.hasChords) continue;
+      if (!L.hasChords) return '';
       let h = '';
       for (const s of L.segs) {
         if (s.chord) h += `<b class="c">${fmt(s.chord)}</b>`;
         if (L.chordsOnly && s.text.trim()) h += `<i class="sym">${esc(s.text.trim())}</i>`;
       }
-      cur.html += `<div class="ln ln-chords">${h}</div>`;
-      continue;
+      return `<div class="ln ln-chords"${dl}>${h}</div>`;
     }
-    if (!L.hasChords) {
-      cur.html += `<div class="ln ln-lyr">${esc(L.segs.map((s) => s.text).join(''))}</div>`;
-      continue;
-    }
+    if (!L.hasChords) return `<div class="ln ln-lyr"${dl}>${esc(L.segs.map((s) => s.text).join(''))}</div>`;
     // Línea con acordes y letra: trozos acorde+sílaba agrupados por palabra
     const chunks = [];
     for (const s of L.segs) {
@@ -470,12 +486,20 @@ export function renderSong(text, opts = {}) {
       if (endsWord) { h += `<span class="wg">${group}</span>`; group = ''; }
     });
     if (group) h += `<span class="wg">${group}</span>`;
-    cur.html += `<div class="ln ln-full">${h}</div>`;
-  }
-  flush();
-  return blocks
-    .map((b) => `<section class="blk">${b.label !== null ? `<h3 class="sec">${esc(b.label)}</h3>` : ''}${b.html.replace(/(<div class="gap"><\/div>)+$/, '')}</section>`)
-    .join('');
+    return `<div class="ln ln-full"${dl}>${h}</div>`;
+  };
+  return groupBlocks(parseSong(text)).map((g, i) => {
+    let html = '';
+    for (const L of g.items) {
+      if (L.type === 'empty') {
+        if (mode !== 'chords' && html && !html.endsWith('<div class="gap"></div>')) html += '<div class="gap"></div>';
+        continue;
+      }
+      html += lineHTML(L);
+    }
+    html = html.replace(/(<div class="gap"><\/div>)+$/, '');
+    return `<section class="blk" data-i="${i}">${g.label !== null ? `<h3 class="sec" data-sec="${i}">${esc(g.label)}</h3>` : ''}${html}</section>`;
+  }).join('');
 }
 
 /** Lista de acordes únicos (para resumen) */

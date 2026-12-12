@@ -420,3 +420,76 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 }
 
 .btn.admin-all { border-color: var(--chord-line); color: var(--chord); }
+
+/* ---------- Arreglo: barras por instrumento ---------- */
+.legend { display: flex; gap: 6px; overflow-x: auto; margin: -6px -14px 14px; padding: 0 14px; scrollbar-width: none; }
+.legend::-webkit-scrollbar { display: none; }
+.lg { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font: 600 12.5px var(--ui); color: var(--text); }
+.lg b { width: 9px; height: 9px; border-radius: 50%; }
+.lg.sw, .lg.add { color: var(--chord); }
+.lg.add svg { width: 16px; height: 16px; }
+.blk.arr { position: relative; padding-left: var(--gw); }
+.blk.arr > .bars { position: absolute; left: 0; top: 2px; bottom: 2px; display: flex; gap: 3px; }
+.blk.arr > .bars i { width: 4px; border-radius: 3px; display: block; }
+.blk.arr > .bars i.off { opacity: 0.12; }
+.blk.mine-off { opacity: 0.4; }
+.blk.mine-on { background: linear-gradient(90deg, var(--chord-bg), transparent 75%); border-radius: 10px; padding-top: 6px; padding-bottom: 4px; }
+.blk.mine-on > .bars { top: 6px; bottom: 6px; left: 4px; }
+.blk.mine-on { padding-left: calc(var(--gw) + 4px); }
+.tacet { display: inline-block; font: 600 0.55em var(--ui); color: var(--muted); border: 1px dashed var(--line); border-radius: 6px; padding: 1px 7px; margin: 0 0 6px 6px; vertical-align: middle; }
+.enter { font: 700 13px var(--ui); color: var(--chord); margin: -8px 0 12px 4px; }
+
+/* Editor del arreglo */
+.arr-t { margin: 4px 0 2px; font-size: 21px; }
+.seg.scope { margin: 12px 0; }
+.inst-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+.chip.inst { display: inline-flex; align-items: center; gap: 7px; color: var(--text); }
+.chip.inst b { width: 12px; height: 12px; border-radius: 50%; }
+.chip.inst small { color: var(--muted); font-weight: 500; }
+.chip.add { display: inline-flex; align-items: center; gap: 4px; color: var(--chord); border-style: dashed; }
+.chip.add svg { width: 16px; height: 16px; }
+.mx-wrap { overflow-x: auto; margin: 0 -14px; padding: 0 14px; }
+.mx { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+.mx th { font: 700 10.5px var(--ui); color: var(--muted); padding: 0 2px 4px; cursor: pointer; min-width: 44px; }
+.mx th b { width: 28px; height: 28px; margin: 0 auto 4px; border-radius: 50%; display: grid; place-items: center; color: #0e0e10; font: 800 11px var(--ui); }
+.mx td { background: var(--surface); text-align: center; padding: 8px 2px; }
+.mx td:first-child { text-align: left; padding-left: 12px; border-radius: 12px 0 0 12px; min-width: 110px; }
+.mx td:first-child b { display: block; font: 600 14px var(--ui); }
+.mx td:first-child small { display: block; color: var(--muted); font-size: 11.5px; max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mx td:last-child { border-radius: 0 12px 12px 0; padding-right: 8px; }
+.dot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); background: transparent; padding: 0; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.dot.on { background: var(--c); border-color: var(--c); }
+.bbtn.wide { flex: 2.2; font-weight: 700; font-size: 15px; }
+.pick-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.swatch { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.swatch.on { box-shadow: 0 0 0 3px var(--text); }
+
+/* ---------- Notas personales ---------- */
+.penfab { position: fixed; right: 12px; top: calc(var(--top-h) + var(--st) + 10px); z-index: 18; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); color: var(--text); box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+.penfab.on { top: calc(var(--top-h) + var(--st) + 58px); background: var(--accent); border-color: var(--accent); color: #fff; }
+.penfab .nb { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: #fff; font: 700 11px/18px var(--ui); }
+.penfab .nb:empty, .penfab.on .nb { display: none; }
+.notebar { position: fixed; left: 0; right: 0; top: calc(var(--top-h) + var(--st)); z-index: 19; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; background: var(--accent); color: #fff; font: 600 13.5px var(--ui); }
+.notebar .btn { background: #fff; color: #c23b12; border: 0; }
+.song.notemode .ln, .song.notemode .sec { cursor: pointer; border-radius: 6px; outline: 1px dashed transparent; }
+.song.notemode .ln:hover, .song.notemode .ln:active { outline-color: var(--chord-line); background: var(--chord-bg); }
+.song-view .song-head { padding-right: 52px; }
+.note { margin: 0.15em 0 0.5em; padding: 6px 10px 7px; border-radius: 4px 12px 12px 12px; font: 600 max(13px, 0.68em)/1.3 var(--ui); color: #1f1300; width: fit-content; max-width: 100%; box-shadow: 0 3px 10px rgba(0,0,0,.25); cursor: pointer; break-inside: avoid; }
+.n-yellow { background: #FDE68A; } .n-blue { background: #BAE6FD; } .n-green { background: #BBF7D0; } .n-pink { background: #FBCFE8; }
+.ln.hl { border-radius: 5px; }
+.ln.hl-yellow { background: rgba(250, 204, 21, 0.22); } .ln.hl-blue { background: rgba(56, 189, 248, 0.2); } .ln.hl-green { background: rgba(74, 222, 128, 0.2); } .ln.hl-pink { background: rgba(244, 114, 182, 0.22); }
+.sw-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.note-anchor { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+.note-anchor b { color: var(--text); }
+
+/* ---------- Interlineado compacto ---------- */
+.song.dense .song-body { line-height: 1.12; }
+.song.dense .ck .c { min-height: 1.08em; line-height: 1.08; font-size: 0.8em; }
+.song.dense.box .ck:not(.nc) .c { padding: 0 0.22em; margin: 0 0.25em 0.03em 0; }
+.song.dense .ln { margin-bottom: 0.03em; }
+.song.dense .gap { height: 0.4em; }
+.song.dense .blk { margin-bottom: 0.75em; }
+.song.dense .sec { margin-bottom: 0.3em; }
+.song.dense .ln-chords { margin: 0.08em 0 0.2em; }
+.song-view .banner { margin-right: 54px; }

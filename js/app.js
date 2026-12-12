@@ -1,10 +1,10 @@
 // Acordes Martelli — app principal (SPA, rutas por hash)
-import * as C from './chords.js?v=1.4.0';
-import * as S from './store.js?v=1.4.0';
-import { extractSongs } from './importer.js?v=1.4.0';
-import { buildShareFiles, assignSlugs, shareLink, dateLong } from './share.js?v=1.4.0';
+import * as C from './chords.js?v=1.5.0';
+import * as S from './store.js?v=1.5.0';
+import { extractSongs } from './importer.js?v=1.5.0';
+import { buildShareFiles, assignSlugs, shareLink, dateLong } from './share.js?v=1.5.0';
 
-export const APP_VERSION = '1.4.0';
+export const APP_VERSION = '1.5.0';
 
 const app = document.getElementById('app');
 const $ = (s, r = document) => r.querySelector(s);
@@ -48,6 +48,8 @@ const I = {
   cloud: svg('<path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/><path d="M12 12v6M9 15l3-3 3 3"/>'),
   share: svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>'),
   paste: svg('<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>'),
+  pen: svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
+  layers: svg('<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="1.6" fill="currentColor"/><circle cx="14" cy="12" r="1.6" fill="currentColor"/><circle cx="10" cy="18" r="1.6" fill="currentColor"/>'),
   sparkle: svg('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'),
 };
 const LOGO = `<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3C17 3 5 8.5 5 20c0 14.5 14.5 33 27 41 12.5-8 27-26.5 27-41C59 8.5 47 3 32 3z" fill="var(--accent)"/><text x="32" y="34" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="20" fill="#fff">AM</text></svg>`;
@@ -227,6 +229,7 @@ function leaveView() {
   stopScroll();
   releaseWake();
   closeSheet(true);
+  $('#notebar')?.remove();
   ACT = {};
   state.onKey = null;
   if (state.onScroll) { window.removeEventListener('scroll', state.onScroll); state.onScroll = null; }
@@ -253,6 +256,7 @@ function route() {
     if (a === 'song' && b === 'new') return isAdmin() ? viewSongEdit(null, q) : viewSongs();
     if (a === 'song' && c === 'edit') return isAdmin() ? viewSongEdit(b, q) : viewSong(b, q);
     if (a === 'song' && c === 'mine') return viewMine(b, q);
+    if (a === 'song' && c === 'arr') return isAdmin() ? viewArr(b, q) : viewSong(b, q);
     if (a === 'song') return viewSong(b, q);
     if (a === 'settings') return viewSettings();
     viewServices();
@@ -550,6 +554,234 @@ function songHTML(ctx) {
   return C.renderSong(ctx.content, { semis: ctx.semis, flat: ctx.flat, latin: p.latin, mode: p.mode, bass: bassView() });
 }
 
+// =====================================================================
+// ARREGLO (quién toca en cada parte) y NOTAS personales
+// =====================================================================
+const ARR_COLORS = ['#3B82F6', '#22C55E', '#A855F7', '#EAB308', '#14B8A6', '#F472B6', '#F97316', '#06B6D4', '#84CC16', '#E879F9', '#94A3B8', '#FB7185'];
+const INST_CATALOG = ['Guitarra 1', 'Guitarra 2', 'Guitarra eléctrica', 'Bajo', 'Piano', 'Teclado', 'Batería', 'Cajón', 'Percusión', 'Violín', 'Melódica', 'Flauta', 'Voz principal', 'Coros'];
+const effArr = (song, svc, idx) => (svc && svc.songs[idx]?.arr) || song.arr || null;
+const userName = (uid) => state.db.users.find((u) => u.id === uid)?.name || '';
+const instAbbr = (n) => { const d = /\d+/.exec(n); return (n.trim()[0] + (d ? d[0] : (n.trim()[1] || ''))).toUpperCase(); };
+function myInstIds(arr) {
+  if (!arr?.inst?.length || !state.user) return [];
+  const own = arr.inst.filter((x) => x.who === state.user.id).map((x) => x.id);
+  if (own.length) return own;
+  const roles = fold(state.user.role || '').split(/[,;/]|\sy\s/).map((r) => r.trim()).filter(Boolean);
+  const base = (n) => fold(n).replace(/\s*\d+$/, '').trim();
+  return arr.inst.filter((x) => !x.who && roles.some((r) => base(x.name) === r || base(x.name).startsWith(r) || r.startsWith(base(x.name))))
+    .filter((x) => arr.inst.filter((y) => base(y.name) === base(x.name)).length === 1).map((x) => x.id);
+}
+function decorateArr(arr, secs, songId) {
+  const leg = $('#legend'), body = $('#sbody');
+  if (!leg) return;
+  if (!arr?.inst?.length) {
+    leg.hidden = !isAdmin();
+    leg.innerHTML = isAdmin() ? `<a class="lg add" href="#/song/${songId}/arr${location.hash.includes('?') ? '?' + location.hash.split('?')[1] : ''}">${I.layers}Armar arreglo</a>` : '';
+    return;
+  }
+  const mineIds = myInstIds(arr);
+  const view = mineIds.length && (state.prefs.arrView || 'mine') === 'mine' ? 'mine' : 'all';
+  const shown = view === 'mine' ? arr.inst.filter((x) => mineIds.includes(x.id)) : arr.inst;
+  const plays = (x, i) => (arr.parts[x.id] || []).includes(i);
+  leg.hidden = false;
+  leg.innerHTML = shown.map((x) => `<span class="lg"><b style="background:${x.color}"></b>${esc(x.name)}${x.who ? ` · ${esc(userName(x.who))}` : ''}${view === 'mine' ? ' · vos' : ''}</span>`).join('')
+    + (mineIds.length ? `<button class="lg sw" data-act="arrView">${view === 'mine' ? 'Ver todos' : 'Solo lo mío'}</button>` : '');
+  const blocks = $$('.blk', body);
+  blocks.forEach((b, k) => {
+    const i = +b.dataset.i;
+    b.classList.add('arr');
+    b.style.setProperty('--gw', shown.length * 7 + 9 + 'px');
+    b.insertAdjacentHTML('afterbegin', `<div class="bars" aria-hidden="true">${shown.map((x) => `<i style="background:${x.color}"${plays(x, i) ? '' : ' class="off"'}></i>`).join('')}</div>`);
+    if (view !== 'mine') return;
+    const on = shown.some((x) => plays(x, i));
+    b.classList.add(on ? 'mine-on' : 'mine-off');
+    if (!on) {
+      const tag = '<span class="tacet">No tocás</span>';
+      const h = b.querySelector('.sec');
+      if (h) h.insertAdjacentHTML('afterend', tag); else b.querySelector('.bars').insertAdjacentHTML('afterend', tag);
+      const nb = blocks[k + 1];
+      if (nb && shown.some((x) => plays(x, +nb.dataset.i))) b.insertAdjacentHTML('afterend', `<div class="enter">▼ Entrás en ${esc(secs[+nb.dataset.i]?.label || 'la parte siguiente')}</div>`);
+    }
+  });
+}
+
+const NOTE_COLORS = { yellow: 'Amarillo', blue: 'Celeste', green: 'Verde', pink: 'Rosa' };
+const stripChords = (t) => String(t || '').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+const lineSnip = (content, ln) => stripChords(String(content).split('\n')[ln] || '').slice(0, 60);
+function applyNotes(songId, content) {
+  const notes = S.getNotes(state.user.id, songId);
+  const badge = $('#nbadge');
+  if (badge) badge.textContent = notes.length || '';
+  if (!notes.length) return;
+  const body = $('#sbody');
+  const src = String(content).split('\n');
+  for (const n of notes) {
+    let el = null;
+    if (n.sec != null) el = body.querySelector(`.sec[data-sec="${n.sec}"]`);
+    else {
+      let ln = n.ln;
+      // Si la canción cambió, re-ubica la nota buscando el mismo renglón
+      if (n.snip && stripChords(src[ln] || '').slice(0, 60) !== n.snip) {
+        const j = src.findIndex((l) => stripChords(l).slice(0, 60) === n.snip);
+        if (j >= 0) ln = j;
+      }
+      el = body.querySelector(`[data-ln="${ln}"]`);
+    }
+    if (!el) continue;
+    if (n.hl) el.classList.add('hl', 'hl-' + (n.color || 'yellow'));
+    if (n.text) el.insertAdjacentHTML('afterend', `<div class="note n-${n.color || 'yellow'}" data-note="${n.id}">${esc(n.text)}</div>`);
+  }
+}
+function openNote(songId, noteId, anchor, after) {
+  const list = S.getNotes(state.user.id, songId);
+  const n = noteId ? list.find((x) => x.id === noteId) : { id: S.uid(), ...anchor, text: '', color: 'yellow', hl: false };
+  if (!n) return;
+  let color = n.color || 'yellow';
+  openSheet(noteId ? 'Editar nota' : 'Nueva nota', () => `
+    <p class="note-anchor">${n.sec != null ? 'Sección: ' : ''}<b>${esc(n.snip || '')}</b></p>
+    <textarea id="ntext" rows="3" placeholder="Ej.: entrar suave · rasgueo abajo · repetir 2 veces">${esc(n.text || '')}</textarea>
+    <div class="ctl col"><span>Color</span><div class="seg">${Object.entries(NOTE_COLORS).map(([k, v]) => `<button class="${k === color ? 'on' : ''}" data-act="ncolor" data-c="${k}"><i class="sw-dot n-${k}"></i>${v}</button>`).join('')}</div></div>
+    ${n.sec == null ? `<label class="check"><input type="checkbox" id="nhl" ${n.hl ? 'checked' : ''}> Resaltar este renglón</label>` : ''}
+    <div class="form-actions">
+      ${noteId ? '<button class="btn danger" data-act="ndel">Borrar</button>' : ''}
+      <button class="btn primary grow" data-act="nsave">Guardar nota</button>
+    </div>`, (root) => { const t = $('#ntext', root); if (!noteId) setTimeout(() => t.focus(), 250); });
+  ACT.ncolor = (el) => {
+    const txt = $('#ntext').value, hl = $('#nhl')?.checked;
+    color = el.dataset.c; n.text = txt; n.hl = hl; refreshSheet();
+  };
+  ACT.nsave = () => {
+    n.text = $('#ntext').value.trim();
+    n.hl = !!$('#nhl')?.checked;
+    n.color = color;
+    const rest = list.filter((x) => x.id !== n.id);
+    if (n.text || n.hl) rest.push(n);
+    S.setNotes(state.user.id, songId, rest);
+    closeSheet(); after(); toast('Nota guardada ✓', 'ok');
+  };
+  ACT.ndel = () => { S.setNotes(state.user.id, songId, list.filter((x) => x.id !== n.id)); closeSheet(); after(); toast('Nota borrada'); };
+}
+
+function viewArr(id, q) {
+  const song = songById(id);
+  if (!song) return viewSongs();
+  const svc = q.svc ? state.db.services.find((s) => s.id === q.svc) : null;
+  const idx = svc ? +q.i || 0 : -1;
+  const item = svc?.songs[idx];
+  const secs = C.songSections(song.content);
+  const qs = location.hash.includes('?') ? '?' + location.hash.split('?')[1] : '';
+  let scope = item && (item.arr || !song.arr) ? 'svc' : 'song';
+  let ed = structuredClone((scope === 'svc' ? item?.arr || song.arr : song.arr) || { inst: [], parts: {} });
+  ed.parts ||= {};
+  const has = (x, i) => (ed.parts[x.id] || []).includes(i);
+  const set = (x, i, v) => { const a = new Set(ed.parts[x.id] || []); v ? a.add(i) : a.delete(i); ed.parts[x.id] = [...a].sort((p, r) => p - r); };
+
+  const draw = () => {
+    $('#scope') && ($('#scope').innerHTML = `<button class="${scope === 'svc' ? 'on' : ''}" data-act="scope" data-v="svc">Solo este servicio</button><button class="${scope === 'song' ? 'on' : ''}" data-act="scope" data-v="song">Siempre en esta canción</button>`);
+    $('#instrow').innerHTML = ed.inst.map((x) => `<button class="chip inst" data-act="instEdit" data-k="${x.id}"><b style="background:${x.color}"></b>${esc(x.name)}${x.who ? ` <small>${esc(userName(x.who))}</small>` : ''}</button>`).join('')
+      + `<button class="chip add" data-act="instAdd">${I.plus}Instrumento</button>`;
+    $('#grid').innerHTML = !ed.inst.length
+      ? '<p class="muted pad center">Agregá los instrumentos que tocan en esta canción. Solo aparecen los que agregues.</p>'
+      : `<div class="mx-wrap"><table class="mx"><tr><th></th>${ed.inst.map((x) => `<th data-act="colTog" data-k="${x.id}"><b style="background:${x.color}">${esc(instAbbr(x.name))}</b>${esc(x.name.length > 8 ? x.name.slice(0, 7) + '…' : x.name)}</th>`).join('')}</tr>
+        ${secs.map((s) => `<tr><td><b>${esc(s.label)}</b><small>${esc(s.preview)}</small></td>${ed.inst.map((x) => `<td><button class="dot${has(x, s.i) ? ' on' : ''}" style="--c:${x.color}" data-act="tog" data-k="${x.id}" data-i="${s.i}" aria-label="${esc(x.name)} en ${esc(s.label)}"></button></td>`).join('')}</tr>`).join('')}
+      </table></div>`;
+  };
+  const body = `
+    <h2 class="arr-t">${esc(songLabel(song))}</h2>
+    <p class="muted m0">${svc ? esc(fmtDate(svc.date)) + ' · ' : ''}tocá un círculo para marcar quién toca</p>
+    ${item ? '<div class="seg scope" id="scope"></div>' : ''}
+    <div class="inst-row" id="instrow"></div>
+    <div id="grid"></div>
+    <p class="hint">Mantené apretado un círculo para marcar o desmarcar desde ahí hasta el final. Tocá el nombre de un instrumento (arriba de la columna) para marcarlo en toda la canción.</p>`;
+  shell({
+    title: 'Arreglo', back: `#/song/${id}${qs}`, body,
+    bar: `<nav class="bar"><button class="bbtn" data-act="arrClear">Quitar</button><button class="bbtn accent wide" data-act="arrSave">Guardar arreglo</button></nav>`,
+  });
+  draw();
+
+  let longDone = false, timer = 0;
+  const grid = $('#grid');
+  grid.addEventListener('pointerdown', (e) => {
+    const d = e.target.closest('.dot');
+    if (!d) return;
+    longDone = false;
+    timer = setTimeout(() => {
+      longDone = true;
+      const x = ed.inst.find((y) => y.id === d.dataset.k), i = +d.dataset.i, v = !has(x, i);
+      secs.filter((s) => s.i >= i).forEach((s) => set(x, s.i, v));
+      navigator.vibrate?.(25);
+      draw();
+      toast(v ? `${x.name}: desde ${secs[i].label} hasta el final` : `${x.name}: sin tocar desde ${secs[i].label}`);
+    }, 450);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => grid.addEventListener(ev, () => clearTimeout(timer)));
+  grid.addEventListener('contextmenu', (e) => e.preventDefault());
+  ACT.tog = (el) => {
+    if (longDone) { longDone = false; return; }
+    const x = ed.inst.find((y) => y.id === el.dataset.k);
+    set(x, +el.dataset.i, !has(x, +el.dataset.i));
+    draw();
+  };
+  ACT.colTog = (el) => {
+    const x = ed.inst.find((y) => y.id === el.dataset.k);
+    const all = secs.every((s) => has(x, s.i));
+    secs.forEach((s) => set(x, s.i, !all));
+    draw();
+  };
+  ACT.scope = (el) => {
+    scope = el.dataset.v;
+    const stored = scope === 'svc' ? item?.arr : song.arr;
+    if (stored) ed = structuredClone(stored);
+    draw();
+  };
+  const instSheet = (x) => {
+    const isNew = !x;
+    const used = new Set(ed.inst.map((y) => y.name));
+    let color = x?.color || ARR_COLORS.find((c) => !ed.inst.some((y) => y.color === c)) || ARR_COLORS[ed.inst.length % ARR_COLORS.length];
+    openSheet(isNew ? 'Agregar instrumento' : 'Instrumento', () => `
+      ${isNew ? `<div class="pick-chips">${INST_CATALOG.filter((n) => !used.has(n)).map((n) => `<button class="chip" data-act="instPick" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div><div class="or"><span>u otro nombre</span></div>` : ''}
+      <label>Nombre<input id="iname" value="${esc(x?.name || '')}" placeholder="Ej.: Guitarra acústica"></label>
+      <label>Quién lo toca <small class="muted">(opcional: así le aparece resaltado)</small><select id="iwho"><option value="">—</option>${state.db.users.map((u) => `<option value="${u.id}" ${x?.who === u.id ? 'selected' : ''}>${esc(u.name)}${u.role ? ' · ' + esc(u.role) : ''}</option>`).join('')}</select></label>
+      <div class="ctl col"><span>Color</span><div class="swatches">${ARR_COLORS.map((c) => `<button class="swatch${c === color ? ' on' : ''}" style="background:${c}" data-act="icolor" data-c="${c}" aria-label="Color"></button>`).join('')}</div></div>
+      <div class="form-actions">${isNew ? '' : '<button class="btn danger" data-act="instDel">Quitar</button>'}<button class="btn primary grow" data-act="instOk">${isNew ? 'Agregar' : 'Listo'}</button></div>`);
+    const val = () => ({ name: $('#iname').value.trim(), who: $('#iwho').value });
+    ACT.icolor = (el) => { const v = val(); color = el.dataset.c; refreshSheet(); $('#iname').value = v.name; $('#iwho').value = v.who; };
+    const commitInst = (name, who) => {
+      if (!name) return toast('Poné un nombre', 'err');
+      if (isNew) {
+        const nx = { id: S.uid(), name, color, who };
+        ed.inst.push(nx);
+        ed.parts[nx.id] = secs.map((s) => s.i);
+      } else Object.assign(x, { name, color, who });
+      closeSheet(); draw();
+    };
+    ACT.instPick = (el) => commitInst(el.dataset.n, $('#iwho').value);
+    ACT.instOk = () => { const v = val(); commitInst(v.name, v.who); };
+    ACT.instDel = () => { ed.inst = ed.inst.filter((y) => y.id !== x.id); delete ed.parts[x.id]; closeSheet(); draw(); };
+  };
+  ACT.instAdd = () => instSheet(null);
+  ACT.instEdit = (el) => instSheet(ed.inst.find((y) => y.id === el.dataset.k));
+  ACT.arrSave = async () => {
+    const data = ed.inst.length ? { ...ed, sig: secs.map((s) => s.label).join('|') } : null;
+    const ref = state.db.songs.find((x) => x.id === id);
+    if (scope === 'svc' && item) {
+      if (data) item.arr = data; else delete item.arr;
+      touch(svc);
+    } else {
+      if (data) ref.arr = data; else delete ref.arr;
+      touch(ref);
+      if (item?.arr) { delete item.arr; touch(svc); }
+    }
+    location.hash = `#/song/${id}${qs}`;
+    await commit('Arreglo guardado');
+  };
+  ACT.arrClear = async () => {
+    if (!confirm(scope === 'svc' ? '¿Quitar el arreglo de este servicio?' : '¿Quitar el arreglo de esta canción?')) return;
+    ed = { inst: [], parts: {} };
+    await ACT.arrSave();
+  };
+}
+
 function viewSong(id, q) {
   const ctx0 = songCtx(id, q);
   if (!ctx0) return shell({ title: 'Canción', back: '#/songs', body: '<div class="empty"><p>Canción no encontrada.</p></div>' });
@@ -580,6 +812,7 @@ function viewSong(id, q) {
         <h2>${song.num ? `<span class="snum">${esc(song.num)}</span>` : ''}${esc(song.title)}</h2>
         <p class="song-meta" id="smeta"></p>
       </header>
+      <div class="legend" id="legend" hidden></div>
       <div class="song-body" id="sbody"></div>
       <footer class="song-end">
         ${nextSong ? `<a class="btn primary big block" href="${next}">Siguiente: ${esc(nextSong.title)} ${I.next}</a>` : svc ? '<p class="muted center">Fin del servicio 🙌</p>' : ''}
@@ -590,17 +823,20 @@ function viewSong(id, q) {
     title: svc ? `<span class="pos">${idx + 1}/${total}</span>` : '',
     back,
     actions: `<button class="ibtn" data-act="shareSong" aria-label="Compartir canción">${I.share}</button><button class="ibtn" data-act="songMenu" aria-label="Más opciones">${I.more}</button>`,
-    body,
+    body: body + `<button class="penfab" data-act="noteMode" aria-label="Notas" id="penfab">${I.pen}<span class="nb" id="nbadge"></span></button>`,
     bar,
     cls: 'song-view',
   });
 
+  let noteMode = false;
   const paint = () => {
     const ctx = songCtx(id, q);
     const p = state.prefs;
     const el = $('#song');
-    el.className = `song mode-${p.mode} ${p.box ? 'box' : 'nobox'} cols-${p.cols}`;
+    el.className = `song mode-${p.mode} ${p.box ? 'box' : 'nobox'} cols-${p.cols}${p.dense ? ' dense' : ''}${noteMode ? ' notemode' : ''}`;
     $('#sbody').innerHTML = songHTML(ctx);
+    decorateArr(effArr(song, svc, idx), C.songSections(ctx.content), id);
+    applyNotes(id, ctx.content);
     $('#kbtn').textContent = keyLabel(ctx.target) + (ctx.capo ? ` · c${ctx.capo}` : '');
     const meta = [
       song.artist ? esc(song.artist) : '',
@@ -615,6 +851,25 @@ function viewSong(id, q) {
   };
   paint();
   requestWake();
+
+  // ---- Notas ----
+  ACT.noteMode = () => {
+    noteMode = !noteMode;
+    $('#penfab').classList.toggle('on', noteMode);
+    $('#notebar')?.remove();
+    if (noteMode) document.body.insertAdjacentHTML('beforeend', `<div class="notebar" id="notebar"><span>Tocá un renglón o una sección para anotar</span><button class="btn sm" data-act="noteMode">Listo</button></div>`);
+    paint();
+  };
+  $('#sbody').addEventListener('click', (e) => {
+    const n = e.target.closest('[data-note]');
+    if (n) return openNote(id, n.dataset.note, null, paint);
+    if (!noteMode) return;
+    const sec = e.target.closest('.sec');
+    const ln = e.target.closest('[data-ln]');
+    if (sec) openNote(id, null, { sec: +sec.dataset.sec, snip: sec.textContent }, paint);
+    else if (ln) openNote(id, null, { ln: +ln.dataset.ln, snip: lineSnip(songCtx(id, q).content, +ln.dataset.ln) }, paint);
+  });
+  ACT.arrView = () => { savePrefs({ arrView: (state.prefs.arrView || 'mine') === 'mine' ? 'all' : 'mine' }); paint(); };
 
   // Página / auto-scroll
   const pgIcon = () => { const b = $('#pgbtn'); if (b) b.innerHTML = atBottom() ? I.up : I.down; };
@@ -694,7 +949,10 @@ function viewSong(id, q) {
   ACT.songMenu = () => openSheet(song.title, () => `
     <a class="menu-item" href="#/song/${id}/mine${location.hash.includes('?') ? '?' + location.hash.split('?')[1] : ''}">${I.edit}<span><b>Editar mi versión</b><small>Cambiá acordes o letra solo para vos</small></span></a>
     ${S.getMine(state.user.id, id) ? `<button class="menu-item" data-act="resetMine">${I.trash}<span><b>Volver a la versión original</b><small>Borra tu tono y tus cambios</small></span></button>` : ''}
-    ${isAdmin() ? `<a class="menu-item" href="#/song/${id}/edit">${I.gear}<span><b>Editar canción (para todos)</b><small>Solo administradores</small></span></a>` : ''}`);
+    <button class="menu-item" data-act="noteMenu">${I.pen}<span><b>Mis notas</b><small>Notas y resaltados solo para vos, sin tocar la canción</small></span></button>
+    ${isAdmin() ? `<a class="menu-item" href="#/song/${id}/arr${location.hash.includes('?') ? '?' + location.hash.split('?')[1] : ''}">${I.layers}<span><b>Arreglo: quién toca</b><small>Marcá en qué partes entra cada instrumento</small></span></a>
+    <a class="menu-item" href="#/song/${id}/edit">${I.gear}<span><b>Editar canción (para todos)</b><small>Solo administradores</small></span></a>` : ''}`);
+  ACT.noteMenu = () => { closeSheet(); ACT.noteMode(); };
   ACT.resetMine = () => {
     if (!confirm('¿Borrar tu versión de esta canción?')) return;
     S.setMine(state.user.id, id, null);
@@ -718,6 +976,7 @@ function prefsControls() {
     <div class="ctl col"><span>Tema</span>${seg('theme', p.theme, [['dark', 'Oscuro'], ['light', 'Claro']])}</div>
     <div class="ctl col"><span>Vista de bajo <small>(en C/E muestra solo E)</small></span>${seg('bass', bassView(), [[true, 'Sí'], [false, 'No']])}</div>
     <div class="ctl col"><span>Columnas</span>${seg('cols', p.cols, [[1, '1 columna'], [2, '2 columnas']])}</div>
+    <div class="ctl col"><span>Interlineado</span>${seg('dense', !!p.dense, [[false, 'Normal'], [true, 'Compacto']])}</div>
     <div class="ctl"><span>Velocidad de auto-scroll</span>
       <div class="stepper"><button class="btn" data-act="spd" data-d="-1" aria-label="Más lento">−</button><b>${p.speed}</b><button class="btn" data-act="spd" data-d="1" aria-label="Más rápido">+</button></div></div>`;
 }

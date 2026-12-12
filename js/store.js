@@ -59,6 +59,14 @@ export function setMine(u, songId, patch) {
   write(LS.mine(u), all);
 }
 
+// ---------- Notas personales (por usuario y canción, en este dispositivo) ----------
+export const getNotes = (u, songId) => read(`am_notes_${u}`, {})[songId] || [];
+export function setNotes(u, songId, list) {
+  const all = read(`am_notes_${u}`, {});
+  if (list && list.length) all[songId] = list; else delete all[songId];
+  write(`am_notes_${u}`, all);
+}
+
 // ---------- Base de datos ----------
 const EMPTY = { version: 1, updatedAt: 0, users: [], songs: [], services: [] };
 
