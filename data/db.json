@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1797037264630,
+ "updatedAt": 1797163308953,
  "users": [
   {
    "id": "ammiel",
@@ -3948,6 +3948,18 @@
    "cat": "",
    "updatedAt": 1796499205263,
    "slug": "senor-eres-fiel"
+  },
+  {
+   "id": "mxlsctc3c241q",
+   "title": "Himno 514: Cuando combatido por la adversidad",
+   "artist": "",
+   "key": "G",
+   "bpm": null,
+   "content": "# Intro\n[G][C][G][C][G][C][G][C][G]\n# Estrofa 1\n# G[cuando combatido por la ad[am\nversidad\n[D]Creas ya perdida tu fe[G]licidad,\n[G]Mira lo que el cielo para [Am]ti guardó,\n[D]Cuenta las riquezas que el Se[C]ñor [D]te [G]dio.\n\n# Coro\n¡Bendiciones, cuántas tienes ya!\nBendiciones, Dios te manda más,\nBendiciones, te sorprenderás\nCuando veas lo que Dios por ti hará.\n\n¿Andas agobiado por algún pesar?\n¿Duro te parece amarga cruz llevar?\nCuenta las promesas del Señor Jesús,\nY de las tinieblas nacerá la luz.\n\nCuando de otros veas la prosperidad,\nY tus pies claudiquen tras de su maldad,\nCuenta las riquezas que tendrás por fe,\nDonde el oro es polvo que hollará tu pie.",
+   "num": "",
+   "cat": "",
+   "updatedAt": 1797163307663,
+   "slug": "himno-514-cuando-combatido-por-la-adversidad"
   }
  ],
  "services": [
