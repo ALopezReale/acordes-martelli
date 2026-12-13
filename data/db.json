@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1797165532488,
+ "updatedAt": 1797165564482,
  "users": [
   {
    "id": "ammiel",
@@ -3691,8 +3691,127 @@
    "bpm": null,
    "content": "# Intro\n[C]\n# Estrofa 1\n[F]Por mucho tiempo bus[C]qué,\n[F]Una razón de vi[C]vir\n[F]En medio [G]de mil pre[Am]guntas,\nTu [Fm]amor me respon[G]dió\n# Estrofa 2\n[F]Ahora veo la [C]luz,\n[F]Y ya no tengo te[C]mor\n[F]Tu reino [G]vino a mi [Am]vida\nY ahora [F]vivo para [G]ti\n# Coro\n/ Canta[C]ré de tu a[G]mor,\nRendi[Am]ré mi cora[G]zón ante [F]ti\nTú se[C]rás mi can[G]ción,\nY mis [Am]pasos se guia[G]rán por tu [F]voz\nMi Je[Dm]sús y mi [G]Rey\nDe tu [F]gran amor canta[G]ré. /\nCanta[F]ré",
    "cat": "tradicional",
-   "updatedAt": 1797165531146,
-   "slug": "275-por-mucho-tiempo-busque"
+   "updatedAt": 1797165563661,
+   "slug": "275-por-mucho-tiempo-busque",
+   "arr": {
+    "inst": [
+     {
+      "id": "i-garr",
+      "name": "Guitarra arreglos",
+      "who": "ammiel",
+      "color": "#3B82F6",
+      "hidden": false
+     },
+     {
+      "id": "i-gbase",
+      "name": "Guitarra base",
+      "who": "silvio",
+      "color": "#22C55E",
+      "hidden": false
+     },
+     {
+      "id": "i-piano",
+      "name": "Piano",
+      "who": "",
+      "color": "#EAB308",
+      "hidden": false
+     },
+     {
+      "id": "i-pad",
+      "name": "Pad",
+      "who": "",
+      "color": "#06B6D4",
+      "hidden": false
+     },
+     {
+      "id": "i-bajo",
+      "name": "Bajo",
+      "who": "",
+      "color": "#A855F7",
+      "hidden": false
+     },
+     {
+      "id": "i-cajon",
+      "name": "Cajón",
+      "who": "",
+      "color": "#14B8A6",
+      "hidden": false
+     },
+     {
+      "id": "i-violin",
+      "name": "Violín",
+      "who": "",
+      "color": "#F472B6",
+      "hidden": true
+     },
+     {
+      "id": "i-melodica",
+      "name": "Melódica",
+      "who": "",
+      "color": "#84CC16",
+      "hidden": true
+     },
+     {
+      "id": "i-guitarra",
+      "name": "Guitarra",
+      "who": "",
+      "color": "#94A3B8",
+      "hidden": true
+     }
+    ],
+    "parts": {
+     "i-garr": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "i-gbase": [
+      2,
+      3
+     ],
+     "i-piano": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "i-pad": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "i-bajo": [
+      2,
+      3
+     ],
+     "i-cajon": [
+      1,
+      2,
+      3
+     ],
+     "i-violin": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "i-melodica": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "i-guitarra": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "sig": "Intro|Estrofa 1|Estrofa 2|Coro"
+   }
   },
   {
    "id": "t276",
