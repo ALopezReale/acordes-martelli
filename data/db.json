@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1797165564482,
+ "updatedAt": 1797171750215,
  "users": [
   {
    "id": "ammiel",
@@ -1845,9 +1845,9 @@
    "artist": "",
    "key": "G",
    "bpm": null,
-   "content": "En la [G]tierra ha[D]brá conoci[C]miento\nDe la [G]gloria del Se[C]ñor.\nComo las [G]aguas [Am]cubren el [D]mar.\n\nEn la [G]tierra ha[D]brá conoci[C]miento\nDe la [G]gloria del Se[C]ñor.\nComo las [G]aguas [Am]cubren [D]el [G]mar.\n\n[C]Ven procláma[D]lo entre las na[G]ciones\nY [Am]da a cono[D]cer de su [G]reino\nSu [C]pueblo [D]sin te[G]mor pro[C]clama [D]al Se[G]ñor\nY la [Am]tierra de [C]gloria llena[D]rá.\n\nEn la [G]tierra ha[D]brá conoci[C]miento\nDe la [G]gloria del Se[C]ñor.\nComo las [G]aguas [Am]cubren el [D]mar.\n\nEn la [G]tierra ha[D]brá conoci[C]miento\nDe la [G]gloria del Se[C]ñor.\nComo las [G]aguas [Am]cubren [D]el [G]mar. [Am] [D] [G]",
+   "content": "# Intro\n[G][C]\n# Estrofa 1\nEn la [G]tierra ha[D]brá conoci[C]miento\nDe la [G]gloria del Se[C]ñor.\nComo las [G]aguas [Am]cubren el [D]mar.\n#Esteofa 2\nEn la [G]tierra ha[D]brá conoci[C]miento\nDe la [G]gloria del Se[C]ñor.\nComo las [G]aguas [Am]cubren [D]el [G]mar.\n# Coro\n[C]Ven procláma[D]lo entre las na[G]ciones\nY [Am]da a cono[D]cer de su [G]reino\nSu [C]pueblo [D]sin te[G]mor pro[C]clama [D]al Se[G]ñor\nY la [Am]tierra de [C]gloria llena[D]rá.\n# Estrofa 3\nEn la [G]tierra ha[D]brá conoci[C]miento\nDe la [G]gloria del Se[C]ñor.\nComo las [G]aguas [Am]cubren el [D]mar.\n# Estrofa 4\nEn la [G]tierra ha[D]brá conoci[C]miento\nDe la [G]gloria del Se[C]ñor.\nComo las [G]aguas [Am]cubren [D]el [G]mar. [Am] [D] [G]",
    "cat": "tradicional",
-   "updatedAt": 1796167994330,
+   "updatedAt": 1797171748845,
    "slug": "132-en-la-tierra-habra-conocimiento"
   },
   {
@@ -4321,12 +4321,12 @@
    "id": "mxlsctc3c241q",
    "title": "Himno 514: Cuando combatido por la adversidad",
    "artist": "",
-   "key": "G",
+   "key": "C",
    "bpm": null,
-   "content": "# Intro\n[G][C][G][C][G][C][G][C][G]\n# Estrofa 1\n[G]Cuando combatido por la ad[Am]versidad\n[D]Creas ya perdida tu fe[G]licidad,\n[G]Mira lo que el cielo para [Am]ti guardó,\n[D]Cuenta las riquezas que el Se[C]ñor [D]te [G]dio.\n\n# Coro\n¡[G]Bendiciones, cuántas [Am]tienes ya!\n[D]Bendiciones, Dios te [G]manda más,\n[G]Bendi[C]ciones, [D]te sorprende[G]rás\n[D]Cuando veas [G]lo que Dios por [D]ti [C]ha[G]rá.\n\n# Estrofa 2\n¿[G]Andas agobiado por al[Am]gún pesar?\n¿[D]Duro te parece amarga [G]cruz llevar?\n[G]Cuenta las promesas del Se[Am]ñor Jesús,\n[D]Y de las tinieblas nace[C]rá [D]la [G]luz.\n\n# Estrofa 3\n[G]Cuando de otros veas la pros[Am]peridad,\n[D]Y tus pies claudiquen tras de [G]su maldad,\n[G]Cuenta las riquezas que ten[Am]drás por fe,\n[D]Donde el oro es polvo que holla[C]rá [D]tu [G]pie.",
+   "content": "# Intro\n[C][F][C][F][C][F][C][F][C]\n# Estrofa 1\n[C]Cuando combatido por la ad[Dm]versidad\n[G]Creas ya perdida tu fe[C]licidad,\n[C]Mira lo que el cielo para [Dm]ti guardó,\n[G]Cuenta las riquezas que el Se[F]ñor [G]te [C]dio.\n\n# Coro\n¡[C]Bendiciones, cuántas [Dm]tienes ya!\n[G]Bendiciones, Dios te [C]manda más,\n[C]Bendi[F]ciones, [G]te sorprende[C]rás\n[G]Cuando veas [C]lo que Dios por [G]ti [F]ha[C]rá.\n\n# Estrofa 2\n¿[C]Andas agobiado por al[Dm]gún pesar?\n¿[G]Duro te parece amarga [C]cruz llevar?\n[C]Cuenta las promesas del Se[Dm]ñor Jesús,\n[G]Y de las tinieblas nace[F]rá [G]la [C]luz.\n\n# Estrofa 3\n[C]Cuando de otros veas la pros[Dm]peridad,\n[G]Y tus pies claudiquen tras de [C]su maldad,\n[C]Cuenta las riquezas que ten[Dm]drás por fe,\n[G]Donde el oro es polvo que holla[F]rá [G]tu [C]pie.",
    "num": "",
    "cat": "",
-   "updatedAt": 1797163956544,
+   "updatedAt": 1797171420459,
    "slug": "himno-514-cuando-combatido-por-la-adversidad",
    "arr": {
     "inst": [
