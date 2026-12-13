@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1797164015188,
+ "updatedAt": 1797164290062,
  "users": [
   {
    "id": "ammiel",
@@ -764,9 +764,9 @@
    "artist": "",
    "key": "D",
    "bpm": null,
-   "content": "¡Oh qué re[D]galo precioso Cristo me [Em]dio!\nLlenó mi [A7]alma de gozo, y me sal[D]vó.\nAhora [D7]puedo cantar en alta [G]voz,\ny puedo [D]testificar que él [G]me [A]sal[D]vó. [G] [D]\n¡Qué bendición tan gloriosa Dios nos mostró!\nLlamónos para su reino, nos redimió.\nPodemos ahora vivir en su verdad,\nPuesto que en Cristo tenemos la libertad.\n\nCristo nos libra del odio y del rencor;\nNos reconcilia a la vida, nos da su amor.\nNos llena de su presencia con su poder,\npara que aquí le sirvamos hasta El volver.",
+   "content": "# Estrofa 1\n¡Oh qué re[D]galo precioso Cristo me [Em]dio!\nLlenó mi [A7]alma de gozo, y me sal[D]vó.\nAhora [D7]puedo cantar en alta [G]voz,\ny puedo [D]testificar que él [G]me [A]sal[D]vó. [G] [D]\n\n# Estrofa 2\n¡Qué bendi[D]ción tan gloriosa Dios nos mos[Em]tró!\nLlamónos [A7]para su reino, nos redi[D]mió.\nPodemos a[D7]hora vivir en su ver[G]dad,\nPuesto que en [D]Cristo tenemos la [G]li[A]ber[D]tad. [G] [D]\n\n# Estrofa 3\nCristo nos [D]libra del odio y del ren[Em]cor;\nNos recon[A7]cilia a la vida, nos da su a[D]mor.\nNos llena [D7]de su presencia con su po[G]der,\npara que a[D]quí le sirvamos hasta [G]El [A]vol[D]ver. [G] [D]",
    "cat": "tradicional",
-   "updatedAt": 1796167994330,
+   "updatedAt": 1797164288794,
    "slug": "55-oh-que-regalo-precioso"
   },
   {
