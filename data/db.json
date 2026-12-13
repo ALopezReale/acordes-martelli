@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1797163719742,
+ "updatedAt": 1797163922560,
  "users": [
   {
    "id": "ammiel",
@@ -3958,8 +3958,135 @@
    "content": "# Intro\n[G][C][G][C][G][C][G][C][G]\n# Estrofa 1\n[G]Cuando combatido por la ad[Am]versidad\n[D]Creas ya perdida tu fe[G]licidad,\n[G]Mira lo que el cielo para [Am]ti guardó,\n[D]Cuenta las riquezas que el Se[C]ñor [D]te [G]dio.\n\n# Coro\n¡[G]Bendiciones, cuántas [Am]tienes ya!\n[D]Bendiciones, Dios te [G]manda más,\n[G]Bendi[C]ciones, [D]te sorprende[G]rás\n[D]Cuando veas [G]lo que Dios por [D]ti [C]ha[G]rá.\n\n# Estrofa 2\n¿[G]Andas agobiado por al[Am]gún pesar?\n¿[D]Duro te parece amarga [G]cruz llevar?\n[G]Cuenta las promesas del Se[Am]ñor Jesús,\n[D]Y de las tinieblas nace[C]rá [D]la [G]luz.\n\n# Estrofa 3\n[G]Cuando de otros veas la pros[Am]peridad,\n[D]Y tus pies claudiquen tras de [G]su maldad,\n[G]Cuenta las riquezas que ten[Am]drás por fe,\n[D]Donde el oro es polvo que holla[C]rá [D]tu [G]pie.",
    "num": "",
    "cat": "",
-   "updatedAt": 1797163718677,
-   "slug": "himno-514-cuando-combatido-por-la-adversidad"
+   "updatedAt": 1797163921396,
+   "slug": "himno-514-cuando-combatido-por-la-adversidad",
+   "arr": {
+    "inst": [
+     {
+      "id": "i-garr",
+      "name": "Guitarra arreglos",
+      "who": "ammiel",
+      "color": "#3B82F6",
+      "hidden": false
+     },
+     {
+      "id": "i-gbase",
+      "name": "Guitarra base",
+      "who": "silvio",
+      "color": "#22C55E",
+      "hidden": false
+     },
+     {
+      "id": "i-piano",
+      "name": "Piano",
+      "who": "",
+      "color": "#EAB308",
+      "hidden": false
+     },
+     {
+      "id": "i-pad",
+      "name": "Pad",
+      "who": "",
+      "color": "#06B6D4",
+      "hidden": true
+     },
+     {
+      "id": "i-bajo",
+      "name": "Bajo",
+      "who": "",
+      "color": "#A855F7",
+      "hidden": false
+     },
+     {
+      "id": "i-cajon",
+      "name": "Cajón",
+      "who": "",
+      "color": "#14B8A6",
+      "hidden": false
+     },
+     {
+      "id": "i-violin",
+      "name": "Violín",
+      "who": "",
+      "color": "#F472B6",
+      "hidden": true
+     },
+     {
+      "id": "i-melodica",
+      "name": "Melódica",
+      "who": "",
+      "color": "#84CC16",
+      "hidden": false
+     },
+     {
+      "id": "i-guitarra",
+      "name": "Guitarra",
+      "who": "",
+      "color": "#94A3B8",
+      "hidden": true
+     }
+    ],
+    "parts": {
+     "i-garr": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "i-gbase": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "i-piano": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "i-pad": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "i-bajo": [
+      2,
+      3,
+      4
+     ],
+     "i-cajon": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "i-violin": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "i-melodica": [
+      1,
+      2,
+      3
+     ],
+     "i-guitarra": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "sig": "Intro|Estrofa 1|Coro|Estrofa 2|Estrofa 3"
+   }
   }
  ],
  "services": [
