@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1797165263788,
+ "updatedAt": 1797165514642,
  "users": [
   {
    "id": "ammiel",
@@ -2601,9 +2601,9 @@
    "artist": "",
    "key": "C",
    "bpm": null,
-   "content": "# Intro\n(melodía de Aleluya, aleluya)\n[C][G/B][Am][Am][F][C/E][G][F]\n\n# Estrofa 1\n[C]Buscad pri[G/B]mero el [Am]reino de [Em]Dios\n[F]Y su per[C]fecta jus[G]ticia,\n[C]Y lo de[G/B]más, aña[Am]dido se[Em]rá.\n[F]Alelu[C]ya... Ale[G]lu[F]ya!\n\n# Estrofa 2\n[C]A   [G/B]le   [Am]lu   [Em]ya\n[F]A   [C]le   [G]lu   [G]ya\n[Am]A   [G]le   [F]lu   [C]ya\n[F]Alelu[C]ya, Ale[G]lu[F]ya\n\n# Estrofa 3\n[C]No sólo de [G/B]pan, el [Am]hombre vivi[Em]rá\n[F]Sino de [C]toda Pa[G]labra\n[C]Que sale [G/B]de la [Am]boca de [Em]Dios.\n[F]Alelu[C]ya, Ale[G]lu[F]ya!\n\n# Estrofa 4\n[C]Pedid, pe[G/B]did, y [Am]se os da[Em]rá,\n[F]Bus[C]cad y halla[G]réis.\n[C]Llamad, lla[G/B]mad, y [Am]se os abri[Em]rá.\n[F]Alelu[C]ya, Ale[G]lu[C]ya!",
+   "content": "# Intro\n(melodía de Aleluya, aleluya)\n[C][G/B][Am][Am][F][C/E][G][F]\n\n# Estrofa 1\n[C]Buscad pri[G/B]mero el [Am]reino de [Em]Dios\n[F]Y su per[C]fecta jus[G]ticia,\n[C]Y lo de[G/B]más, aña[Am]dido se[Em]rá.\n[F]Alelu[C]ya... Ale[G]lu[F]ya!\n\n# Estrofa 2\n[C]A   [G/B]le   [Am]lu   [Em]ya\n[F]A   [C]le   [G]lu   [G]ya\n[Am]A   [G]le   [F]lu   [C]ya\n[F]Alelu[C]ya, Ale[G]lu[F]ya\n\n# Estrofa 3\n[C]No sólo de [G/B]pan, el [Am]hombre vivi[Em]rá\n[F]Sino de [C]toda Pa[G]labra\n[C]Que sale [G/B]de la [Am]boca de [Em]Dios.\n[F]Alelu[C]ya, Ale[G]lu[F]ya!\n\n# Estrofa 4\n[C]Pedid, pe[G/B]did, y [Am]se os da[Em]rá,\n[F]Buscad [C]y halla[G]réis.\n[C]Llamad, lla[G/B]mad, y [Am]se os abri[Em]rá.\n[F]Alelu[C]ya, Ale[G]lu[C]ya!",
    "cat": "tradicional",
-   "updatedAt": 1797165262650,
+   "updatedAt": 1797165292621,
    "slug": "195-buscad-primero-el-reino-de-dios",
    "arr": {
     "inst": [
@@ -4465,10 +4465,123 @@
     {
      "songId": "t275",
      "key": "",
-     "notes": ""
+     "notes": "",
+     "arr": {
+      "inst": [
+       {
+        "id": "i-garr",
+        "name": "Guitarra arreglos",
+        "who": "ammiel",
+        "color": "#3B82F6",
+        "hidden": false
+       },
+       {
+        "id": "i-gbase",
+        "name": "Guitarra base",
+        "who": "silvio",
+        "color": "#22C55E",
+        "hidden": false
+       },
+       {
+        "id": "i-piano",
+        "name": "Piano",
+        "who": "",
+        "color": "#EAB308",
+        "hidden": false
+       },
+       {
+        "id": "i-pad",
+        "name": "Pad",
+        "who": "",
+        "color": "#06B6D4",
+        "hidden": false
+       },
+       {
+        "id": "i-bajo",
+        "name": "Bajo",
+        "who": "",
+        "color": "#A855F7",
+        "hidden": false
+       },
+       {
+        "id": "i-cajon",
+        "name": "Cajón",
+        "who": "",
+        "color": "#14B8A6",
+        "hidden": false
+       },
+       {
+        "id": "i-violin",
+        "name": "Violín",
+        "who": "",
+        "color": "#F472B6",
+        "hidden": true
+       },
+       {
+        "id": "i-melodica",
+        "name": "Melódica",
+        "who": "",
+        "color": "#84CC16",
+        "hidden": true
+       },
+       {
+        "id": "i-guitarra",
+        "name": "Guitarra",
+        "who": "",
+        "color": "#94A3B8",
+        "hidden": true
+       }
+      ],
+      "parts": {
+       "i-garr": [
+        0,
+        1,
+        2
+       ],
+       "i-gbase": [
+        0,
+        1,
+        2
+       ],
+       "i-piano": [
+        0,
+        1,
+        2
+       ],
+       "i-pad": [
+        0,
+        1,
+        2
+       ],
+       "i-bajo": [
+        1,
+        2
+       ],
+       "i-cajon": [
+        1,
+        2
+       ],
+       "i-violin": [
+        0,
+        1,
+        2
+       ],
+       "i-melodica": [
+        0,
+        1,
+        2
+       ],
+       "i-guitarra": [
+        0,
+        1,
+        2
+       ]
+      },
+      "sig": "Intro|Estrofa 1|Coro"
+     }
     }
    ],
-   "updatedAt": 1797164013714,
+   "updatedAt": 1797165513515,
    "slug": "domingo-13-de-diciembre-2026",
    "slugDate": "2026-12-13"
   }
