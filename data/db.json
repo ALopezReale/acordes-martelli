@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1797171870221,
+ "updatedAt": 1797171910145,
  "users": [
   {
    "id": "ammiel",
@@ -4913,30 +4913,36 @@
        "i-garr": [
         0,
         1,
-        2
+        2,
+        3
        ],
        "i-gbase": [
         0,
         1,
-        2
+        2,
+        3
        ],
        "i-piano": [
         0,
         1,
-        2
+        2,
+        3
        ],
        "i-pad": [
         0,
         1,
-        2
+        2,
+        3
        ],
        "i-bajo": [
         1,
-        2
+        2,
+        3
        ],
        "i-cajon": [
         1,
-        2
+        2,
+        3
        ],
        "i-violin": [
         0,
@@ -4954,11 +4960,11 @@
         2
        ]
       },
-      "sig": "Intro|Estrofa 1|Coro"
+      "sig": "Intro|Estrofa 1|Estrofa 2|Coro"
      }
     }
    ],
-   "updatedAt": 1797165513515,
+   "updatedAt": 1797171909077,
    "slug": "domingo-13-de-diciembre-2026",
    "slugDate": "2026-12-13"
   }
