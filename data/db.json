@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1797164578257,
+ "updatedAt": 1797164687120,
  "users": [
   {
    "id": "ammiel",
@@ -2601,9 +2601,9 @@
    "artist": "",
    "key": "C",
    "bpm": null,
-   "content": "# Intro\n(melodía de Aleluya, aleluya)\n[F]Alelu[C]ya...Ale[G]lu[F]ya!\n\n# Estrofa 1\n[C]Buscad pri[G]mero el [Am]reino de [Em]Dios\n[F]Y su per[C]fecta jus[G]ticia,\n[C]Y lo de[G]más, aña[Am]dido se[Em]rá.\n[F]Alelu[C]ya...Ale[G]lu[F]ya!\n\n# Estrofa 2\n[C]A   [G]le   [Am]lu   [Em]ya\n[F]A   [C]le   [G]lu   [G]ya\n[Am]A    [G]le   [F]lu   [C]ya\n[F]Alelu[C]ya, Ale[G]lu[F]ya\n\n# Estrofa 2\nNo sólo de pan, el hombre vivirá\nSino de toda Palabra\nQue sale de la boca de Dios.\n[F]Alelu[C]ya, Ale[G]lu[F]ya!\n\n# Estrofa 3\nPedid, pedid, y se os dará,\nBuscad y hallareis.\nLlamad. Llamad, y se os abrirá.\n[F]Alelu[C]ya, Ale[G]lu[C]ya!",
+   "content": "# Intro\n(melodía de Aleluya, aleluya)\n[C][G/B][Am][Am][F][C/E][G][F]\n\n# Estrofa 1\n[C]Buscad pri[G]mero el [Am]reino de [Em]Dios\n[F]Y su per[C]fecta jus[G]ticia,\n[C]Y lo de[G]más, aña[Am]dido se[Em]rá.\n[F]Alelu[C]ya...Ale[G]lu[F]ya!\n\n# Estrofa 2\n[C]A   [G]le   [Am]lu   [Em]ya\n[F]A   [C]le   [G]lu   [G]ya\n[Am]A    [G]le   [F]lu   [C]ya\n[F]Alelu[C]ya, Ale[G]lu[F]ya\n\n# Estrofa 2\nNo sólo de pan, el hombre vivirá\nSino de toda Palabra\nQue sale de la boca de Dios.\n[F]Alelu[C]ya, Ale[G]lu[F]ya!\n\n# Estrofa 3\nPedid, pedid, y se os dará,\nBuscad y hallareis.\nLlamad. Llamad, y se os abrirá.\n[F]Alelu[C]ya, Ale[G]lu[C]ya!",
    "cat": "tradicional",
-   "updatedAt": 1797164576962,
+   "updatedAt": 1797164685395,
    "slug": "195-buscad-primero-el-reino-de-dios",
    "arr": {
     "inst": [
