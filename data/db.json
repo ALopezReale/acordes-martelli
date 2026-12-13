@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1797171750215,
+ "updatedAt": 1797171765507,
  "users": [
   {
    "id": "ammiel",
@@ -1847,8 +1847,150 @@
    "bpm": null,
    "content": "# Intro\n[G][C]\n# Estrofa 1\nEn la [G]tierra ha[D]brá conoci[C]miento\nDe la [G]gloria del Se[C]ñor.\nComo las [G]aguas [Am]cubren el [D]mar.\n#Esteofa 2\nEn la [G]tierra ha[D]brá conoci[C]miento\nDe la [G]gloria del Se[C]ñor.\nComo las [G]aguas [Am]cubren [D]el [G]mar.\n# Coro\n[C]Ven procláma[D]lo entre las na[G]ciones\nY [Am]da a cono[D]cer de su [G]reino\nSu [C]pueblo [D]sin te[G]mor pro[C]clama [D]al Se[G]ñor\nY la [Am]tierra de [C]gloria llena[D]rá.\n# Estrofa 3\nEn la [G]tierra ha[D]brá conoci[C]miento\nDe la [G]gloria del Se[C]ñor.\nComo las [G]aguas [Am]cubren el [D]mar.\n# Estrofa 4\nEn la [G]tierra ha[D]brá conoci[C]miento\nDe la [G]gloria del Se[C]ñor.\nComo las [G]aguas [Am]cubren [D]el [G]mar. [Am] [D] [G]",
    "cat": "tradicional",
-   "updatedAt": 1797171748845,
-   "slug": "132-en-la-tierra-habra-conocimiento"
+   "updatedAt": 1797171764118,
+   "slug": "132-en-la-tierra-habra-conocimiento",
+   "arr": {
+    "inst": [
+     {
+      "id": "i-garr",
+      "name": "Guitarra arreglos",
+      "who": "ammiel",
+      "color": "#3B82F6",
+      "hidden": false
+     },
+     {
+      "id": "i-gbase",
+      "name": "Guitarra base",
+      "who": "silvio",
+      "color": "#22C55E",
+      "hidden": false
+     },
+     {
+      "id": "i-piano",
+      "name": "Piano",
+      "who": "",
+      "color": "#EAB308",
+      "hidden": false
+     },
+     {
+      "id": "i-pad",
+      "name": "Pad",
+      "who": "",
+      "color": "#06B6D4",
+      "hidden": false
+     },
+     {
+      "id": "i-bajo",
+      "name": "Bajo",
+      "who": "",
+      "color": "#A855F7",
+      "hidden": false
+     },
+     {
+      "id": "i-cajon",
+      "name": "Cajón",
+      "who": "",
+      "color": "#14B8A6",
+      "hidden": false
+     },
+     {
+      "id": "i-violin",
+      "name": "Violín",
+      "who": "",
+      "color": "#F472B6",
+      "hidden": true
+     },
+     {
+      "id": "i-melodica",
+      "name": "Melódica",
+      "who": "",
+      "color": "#84CC16",
+      "hidden": true
+     },
+     {
+      "id": "i-guitarra",
+      "name": "Guitarra",
+      "who": "",
+      "color": "#94A3B8",
+      "hidden": true
+     }
+    ],
+    "parts": {
+     "i-garr": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "i-gbase": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "i-piano": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "i-pad": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "i-bajo": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "i-cajon": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "i-violin": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "i-melodica": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "i-guitarra": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "sig": "Intro|Estrofa 1|Esteofa 2|Coro|Estrofa 3|Estrofa 4"
+   }
   },
   {
    "id": "t133",
