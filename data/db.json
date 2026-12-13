@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1797164404006,
+ "updatedAt": 1797164439812,
  "users": [
   {
    "id": "ammiel",
@@ -766,8 +766,129 @@
    "bpm": null,
    "content": "# Estrofa 1\n¡Oh qué re[D]galo precioso Cristo me [Em]dio!\nLlenó mi [A7]alma de gozo, y me sal[D]vó.\nAhora [D7]puedo cantar en alta [G]voz,\ny puedo [D]testificar que él [G]me [A]sal[D]vó. [G] [D]\n\n# Coro\nSolamente en [D]Cristo, solamente en [A7]él.\nLa salvación se encuentra en [D]él. [D7]\nNo hay otro [G]nombre dado a los [D]hom[Bm]bres.\nSolamente en [Em]Cristo, [A7]solamente en [D]él. [G] [D]\n\n# Estrofa 2\n¡Qué bendi[D]ción tan gloriosa Dios nos mos[Em]tró!\nLlamónos [A7]para su reino, nos redi[D]mió.\nPodemos a[D7]hora vivir en su ver[G]dad,\nPuesto que en [D]Cristo tenemos la [G]li[A]ber[D]tad. [G] [D]\n\n# Estrofa 3\nCristo nos [D]libra del odio y del ren[Em]cor;\nNos recon[A7]cilia a la vida, nos da su a[D]mor.\nNos llena [D7]de su presencia con su po[G]der,\npara que a[D]quí le sirvamos hasta [G]El [A]vol[D]ver. [G] [D]",
    "cat": "tradicional",
-   "updatedAt": 1797164402399,
-   "slug": "55-oh-que-regalo-precioso"
+   "updatedAt": 1797164439186,
+   "slug": "55-oh-que-regalo-precioso",
+   "arr": {
+    "inst": [
+     {
+      "id": "i-garr",
+      "name": "Guitarra arreglos",
+      "who": "ammiel",
+      "color": "#3B82F6",
+      "hidden": false
+     },
+     {
+      "id": "i-gbase",
+      "name": "Guitarra base",
+      "who": "silvio",
+      "color": "#22C55E",
+      "hidden": false
+     },
+     {
+      "id": "i-piano",
+      "name": "Piano",
+      "who": "",
+      "color": "#EAB308",
+      "hidden": false
+     },
+     {
+      "id": "i-pad",
+      "name": "Pad",
+      "who": "",
+      "color": "#06B6D4",
+      "hidden": true
+     },
+     {
+      "id": "i-bajo",
+      "name": "Bajo",
+      "who": "",
+      "color": "#A855F7",
+      "hidden": false
+     },
+     {
+      "id": "i-cajon",
+      "name": "Cajón",
+      "who": "",
+      "color": "#14B8A6",
+      "hidden": false
+     },
+     {
+      "id": "i-violin",
+      "name": "Violín",
+      "who": "",
+      "color": "#F472B6",
+      "hidden": true
+     },
+     {
+      "id": "i-melodica",
+      "name": "Melódica",
+      "who": "",
+      "color": "#84CC16",
+      "hidden": false
+     },
+     {
+      "id": "i-guitarra",
+      "name": "Guitarra",
+      "who": "",
+      "color": "#94A3B8",
+      "hidden": true
+     }
+    ],
+    "parts": {
+     "i-garr": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "i-gbase": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "i-piano": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "i-pad": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "i-bajo": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "i-cajon": [
+      0,
+      1,
+      2
+     ],
+     "i-violin": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "i-melodica": [
+      1,
+      2
+     ],
+     "i-guitarra": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "sig": "Estrofa 1|Coro|Estrofa 2|Estrofa 3"
+   }
   },
   {
    "id": "t55b",
