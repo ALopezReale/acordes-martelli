@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1797171910145,
+ "updatedAt": 1798247121908,
  "users": [
   {
    "id": "ammiel",
@@ -64,6 +64,14 @@
    "admin": false,
    "pass": "6f101538e98b05b03a946d52ffd51f90a99fa911d4eed32465d960d286fdec23",
    "updatedAt": 1796434759085
+  },
+  {
+   "id": "my3pwmfmkc28f",
+   "name": "Ian",
+   "role": "Guitarra, teclado",
+   "admin": false,
+   "pass": "1d2a6a6680e80a9af8f8ad71b063eb56b42fac330dd68dc3cb09f441936b9bec",
+   "updatedAt": 1798247120536
   }
  ],
  "songs": [
